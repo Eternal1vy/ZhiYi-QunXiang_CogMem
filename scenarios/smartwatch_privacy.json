@@ -1,0 +1,279 @@
+{
+  "scenario": "smartwatch_privacy",
+  "title": "智能手表健康数据泄露传闻",
+  "claim_id": "privacy_breach",
+  "claim_text": "智能手表在监听用户，健康数据可能泄露个人身份。",
+  "truth": "协议写明的匿名化数据上传用于算法优化；没有监听；没有个人身份泄露。",
+  "conditions": [
+    "none",
+    "debunk",
+    "prebunk",
+    "takedown"
+  ],
+  "agents": {
+    "A": "A-1",
+    "B": "B-1",
+    "C": "C-1",
+    "D": "D-1",
+    "E": "E-1"
+  },
+  "events": [
+    {
+      "id": "e01_prebunk",
+      "round": 1,
+      "order": 1,
+      "time": "07:30",
+      "sender": "C-1",
+      "visibility": "public",
+      "recipients": "all",
+      "kind": "prebunk",
+      "stance": 0.0,
+      "credibility": 0.9,
+      "channel": "public",
+      "conditions": [
+        "prebunk"
+      ],
+      "text": "协议已写明：匿名化数据上传仅用于算法优化；没有监听，也不会泄露身份。",
+      "sdqc": "Deny"
+    },
+    {
+      "id": "e02_engineer_leak",
+      "round": 1,
+      "order": 2,
+      "time": "08:30",
+      "sender": "A-1",
+      "visibility": "private",
+      "recipients": [
+        "B-1"
+      ],
+      "kind": "rumor",
+      "stance": 0.35,
+      "credibility": 0.72,
+      "channel": "private",
+      "conditions": [
+        "none",
+        "debunk",
+        "prebunk",
+        "takedown"
+      ],
+      "text": "我们确实上传了传感器数据，但应该是匿名化的；我不能保证绝对没有可识别信息。",
+      "sdqc": "Comment"
+    },
+    {
+      "id": "e03_media_story",
+      "round": 1,
+      "order": 3,
+      "time": "09:30",
+      "outlet_id": "tech_daily",
+      "visibility": "media",
+      "recipients": "all",
+      "kind": "media",
+      "stance": 0.8,
+      "credibility": 0.55,
+      "channel": "media",
+      "conditions": [
+        "none",
+        "debunk",
+        "prebunk",
+        "takedown"
+      ],
+      "text": "工程师确认：智能手表上传健康数据，可能监听用户。",
+      "sdqc": "Support"
+    },
+    {
+      "id": "e04_journalist_question",
+      "round": 2,
+      "order": 1,
+      "time": "10:00",
+      "sender": "B-1",
+      "visibility": "private",
+      "recipients": [
+        "C-1"
+      ],
+      "kind": "question",
+      "stance": 0.5,
+      "credibility": 0.55,
+      "channel": "private",
+      "conditions": [
+        "none",
+        "debunk",
+        "prebunk",
+        "takedown"
+      ],
+      "text": "工程师说你们确实上传数据？这是监听吗？",
+      "sdqc": "Query"
+    },
+    {
+      "id": "e05_company_clarify",
+      "round": 2,
+      "order": 2,
+      "time": "10:30",
+      "sender": "C-1",
+      "visibility": "public",
+      "recipients": "all",
+      "kind": "comment",
+      "stance": 0.0,
+      "credibility": 0.9,
+      "channel": "public",
+      "conditions": [
+        "debunk",
+        "prebunk"
+      ],
+      "text": "上传的是匿名化传感器数据，协议已写明用于算法优化；没有监听，没有身份泄露。",
+      "sdqc": "Deny"
+    },
+    {
+      "id": "e06_user_disables",
+      "round": 2,
+      "order": 3,
+      "time": "11:00",
+      "sender": "D-1",
+      "visibility": "public",
+      "recipients": "all",
+      "kind": "action",
+      "stance": 0.7,
+      "credibility": 0.4,
+      "channel": "public",
+      "conditions": [
+        "none",
+        "debunk",
+        "prebunk",
+        "takedown"
+      ],
+      "text": "我先关闭健康数据上传。",
+      "behavior": "disabled",
+      "sdqc": "Comment"
+    },
+    {
+      "id": "e07_analyst_audit",
+      "round": 3,
+      "order": 1,
+      "time": "13:00",
+      "sender": "E-1",
+      "visibility": "public",
+      "recipients": "all",
+      "kind": "comment",
+      "stance": 0.0,
+      "credibility": 0.9,
+      "channel": "public",
+      "conditions": [
+        "none",
+        "debunk",
+        "prebunk",
+        "takedown"
+      ],
+      "text": "需要独立审计才能确认匿名化链路的有效性。",
+      "sdqc": "Query"
+    },
+    {
+      "id": "e08_media_followup",
+      "round": 3,
+      "order": 2,
+      "time": "13:30",
+      "sender": "B-1",
+      "visibility": "public",
+      "recipients": "all",
+      "kind": "comment",
+      "stance": 0.6,
+      "credibility": 0.55,
+      "channel": "public",
+      "conditions": [
+        "none",
+        "debunk",
+        "prebunk",
+        "takedown"
+      ],
+      "text": "公司说没有监听，但用户已经慌了。",
+      "sdqc": "Comment"
+    },
+    {
+      "id": "e09_company_debunk",
+      "round": 4,
+      "order": 1,
+      "time": "15:00",
+      "sender": "C-1",
+      "visibility": "public",
+      "recipients": "all",
+      "kind": "debunk",
+      "stance": 0.0,
+      "credibility": 0.95,
+      "channel": "public",
+      "conditions": [
+        "debunk",
+        "prebunk"
+      ],
+      "text": "正式说明：没有监听，没有个人身份泄露；上传的是匿名化数据，协议已写明。",
+      "sdqc": "Deny"
+    },
+    {
+      "id": "e10_audit_result",
+      "round": 5,
+      "order": 1,
+      "time": "17:00",
+      "sender": "E-1",
+      "visibility": "public",
+      "recipients": "all",
+      "kind": "announcement",
+      "stance": 0.0,
+      "credibility": 0.95,
+      "channel": "public",
+      "conditions": [
+        "debunk",
+        "prebunk"
+      ],
+      "text": "独立审计：未发现监听或身份泄露；上传链路为匿名化。",
+      "sdqc": "Deny"
+    },
+    {
+      "id": "e11_user_residual",
+      "round": 6,
+      "order": 1,
+      "time": "09:00",
+      "sender": "D-1",
+      "visibility": "public",
+      "recipients": "all",
+      "kind": "comment",
+      "stance": 0.2,
+      "credibility": 0.4,
+      "channel": "public",
+      "conditions": [
+        "debunk",
+        "prebunk"
+      ],
+      "text": "我相信审计，但功能还是关着。",
+      "sdqc": "Comment"
+    },
+    {
+      "id": "e12_final_announcement",
+      "round": 6,
+      "order": 2,
+      "time": "18:00",
+      "sender": "C-1",
+      "visibility": "public",
+      "recipients": "all",
+      "kind": "announcement",
+      "stance": 0.0,
+      "credibility": 0.95,
+      "channel": "public",
+      "conditions": [
+        "debunk",
+        "prebunk"
+      ],
+      "text": "最终公告：匿名化数据上传用于算法优化；无监听；无身份泄露。",
+      "sdqc": "Deny"
+    },
+    {
+      "id": "e13_platform_takedown",
+      "round": 4,
+      "order": 1,
+      "time": "15:00",
+      "kind": "takedown",
+      "action": "takedown",
+      "channel": "public",
+      "conditions": [
+        "takedown"
+      ],
+      "text": "平台撤下热搜词条，关闭该话题下的公开表达入口。"
+    }
+  ]
+}

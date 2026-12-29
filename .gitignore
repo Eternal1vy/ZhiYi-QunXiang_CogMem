@@ -1,0 +1,38 @@
+# Unity
+unity_viewer/Library/
+unity_viewer/Temp/
+unity_viewer/Obj/
+unity_viewer/Logs/
+unity_viewer/UserSettings/
+unity_viewer/Build/
+unity_viewer/*.log
+unity_viewer/*.csproj
+unity_viewer/*.sln
+*.pidb.meta
+*.pdb.meta
+*.mdb.meta
+crashlytics-build.properties
+sysinfo.txt
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.pytest_cache/
+
+# Local runtime artifacts (sandbox re-runs, job progress, LLM text layers)
+runs/sandbox/*
+!runs/sandbox/scenario_custom_seq_k8_s7.json
+*.tmp
+.env
+.env.local
+
+# Release packaging (uploaded to GitHub Releases, not committed)
+dist/
+
+# OS / editors
+.DS_Store
+Thumbs.db
+.vscode/*.local.json
+.idea/

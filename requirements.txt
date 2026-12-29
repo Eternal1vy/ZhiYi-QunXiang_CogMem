@@ -1,0 +1,8 @@
+# Runtime dependencies of the Python engine (src/cogmem + scripts/*.py)
+# Requires Python >= 3.11.  Install with:  pip install -r requirements.txt
+numpy>=1.26
+pydantic>=2.7
+networkx>=3.2
+
+# Optional: only needed for real LLM calls (scripts/realize_scenario_voice.py in --limit / batch mode)
+# httpx>=0.27
