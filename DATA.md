@@ -31,7 +31,7 @@
 | 库场景 seed-0 快照缓存 `runs/social_eval/scenario_*_seed0_rounds.json`（~30 MB/个） | 体积大，可由 `scripts/export_scenarios.py` 重建 | `PYTHONPATH=src python scripts/export_scenarios.py`（`.gitignore` 已忽略） |
 | 评测遥测 `eval/cogmem/results/b1b2/telem_{24,smoke,bge}.jsonl`（约 30 MB） | 体积大，早期检索遥测 | 历史记录；对应引用保留在 `EXPERIMENT_LOG.md` / `manifest/RESULTS_INDEX.csv` |
 | 内部机制实验面板 `runs/kernel_causal/`、`runs/experiments/` 等 | 未纳入 git | 用 `python -m cogmem exp` 重新生成 |
-| `dist/SmartwatchSociety-win64.zip`（~52 MB，537 条） | Windows 发布包，不入 git | 到 GitHub **Releases** 下载（需手动上传）；含观测台 Build、`src/` `plugins/` `tests/` `eval/` `docs/`（不含 `docs/presentation/` 与 Unity 工程源）；或按根 README「快速开始」从源码构建 |
+| `dist/SmartwatchSociety-win64.zip`（~52 MB，537 条） | Windows 发布包，不入 git | 到 GitHub **Releases** v0.1.0 下载；含观测台 Build、`src/` `plugins/` `tests/` `eval/` `docs/`（不含 `docs/presentation/` 与 Unity 工程源）；或按根 README「快速开始」从源码构建 |
 | 答辩 PPT 与演示视频（`知忆与群像_24组NLP期末答辩.pptx`、`SmartwatchStoryboard.mp4`、`SmartwatchLogDriven.mp4`） | 汇报材料，不入库、不随仓库分发 | 保留在原工作区 `docs/` 与 `unity_viewer/Build/` |
 | 旧 Storyboard 工程（`StoryboardDemo.cs` 等与构建产物） | 冻结资产、体积大、不入库 | 保留在原工作区，不随仓库分发 |
 | 框架版 PPT、中间截图、`scratch/`、`review_incoming/` | 非最终材料 | 不归档 |

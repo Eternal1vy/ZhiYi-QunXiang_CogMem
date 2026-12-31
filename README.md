@@ -19,7 +19,7 @@
 |---|---|
 | **群像引擎** | `src/cogmem/social/` + `scripts/scenario_runner.py`：50 agents / 5 组 / 3 出口 / 30 轮固定主循环；与剧情完全解耦（剧本包 `scenarios/packs/*.json` + 事实脚本 `scenarios/*.json`；内置 `smartwatch_privacy` 与最小示例 `example_rumor`） |
 | **群像台词** | 8 个内置场景全部真实 DeepSeek 台词：**2,861 条模型台词 + 96 条剧本原文，0 失败**（2026-12-31）。台词只接管离线文本层，不改变任何数值（`events / shots / rounds` 与模板版逐字节一致） |
-| **Unity 观测台** | 六模式：回放 / 观测 / 编辑（沙盒 A/B）/ 剧本 / 场景 / 导演；后台重跑 + F2 刷新；`--capture` 43 帧与 6 个 smoke 夹具为验收手段。Windows 包 `dist/SmartwatchSociety-win64.zip`（**需手动上传 GitHub Releases**，`dist/` 不入 git） |
+| **Unity 观测台** | 六模式：回放 / 观测 / 编辑（沙盒 A/B）/ 剧本 / 场景 / 导演；后台重跑 + F2 刷新；`--capture` 43 帧与 6 个 smoke 夹具为验收手段。Windows 包 `dist/SmartwatchSociety-win64.zip` 随 [Releases v0.1.0](https://github.com/Eternal1vy/ZhiYi-QunXiang_CogMem/releases/tag/v0.1.0) 发布（`dist/` 不入 git） |
 | **群像实验** | 修复 seed 转发 bug（2026-12-27）后的真 seeds 汇总在 `runs/social_eval/*.json`；PHEME/RumourEval 50-agent 对齐在 `runs/social_eval/pheme_alignment_demo50.json` |
 | **知忆内核** | `src/cogmem/`：core / kernel / memory / retrieval / affect / agent / schema（Kernel 主循环 + 6 个 stage hook + `plugin_state` + registry + snapshot/restore）+ `corpus/` + `experiments/`；`configs/default.toml`；`python -m cogmem doctor / demo / exp` |
 | **知忆插件** | 三个核心插件 `plugins/{motivated_reasoning,suppression_rebound,social_influence}/`（代码 + README + 测试 + 结果）；`plugin_template/`；`experimental/cross_session_reasoning/`（非核心） |
@@ -255,7 +255,7 @@ K1（B→R）、K2（R→Z）、K4（Z→R）、K5a、K6（Hook）通过；K3 �
 8. **修复 seed 转发 bug（2026-12-27）前**的多 seed 实验（`b_dose`、`ablation_50` 等）未纳入仓库、不作结论；`runs/social_eval/` 只放修复后的真 seeds 结果。
 9. **真实 DeepSeek 台词只接管离线文本层**（`text / text_source`），没有接管数值主循环：机制、轨迹与实验数字由规则 + 剧本包参数 + 种子决定；沙盒重跑的新场景默认是模板台词。
 10. 群像的个体层**没有启用** MR / SR / SI 插件；个体—社会桥接是社会层规则（选择性接触、微宏观耦合、群体规范），不是插件。
-11. 未纳入仓库（需自备或手动上传）：`dist/SmartwatchSociety-win64.zip` 需上传 GitHub Releases；PHEME 四臂逐轮快照（39–43 MB/臂）需放回 `unity_viewer/Assets/StreamingAssets/` 才能重跑对齐脚本；早期 `telem_*.jsonl` 遥测大文件；旧 Storyboard 工程、答辩 PPT 与演示视频（汇报材料，不入库，保留在原工作区）；框架版 PPT 与中间产物。
+11. 未纳入 git（部分见 Releases，其余需自备）：`dist/SmartwatchSociety-win64.zip` 见 GitHub Releases v0.1.0；PHEME 四臂逐轮快照（39–43 MB/臂）需放回 `unity_viewer/Assets/StreamingAssets/` 才能重跑对齐脚本；早期 `telem_*.jsonl` 遥测大文件；旧 Storyboard 工程、答辩 PPT 与演示视频（汇报材料，不入库，保留在原工作区）；框架版 PPT 与中间产物。
 
 ---
 
@@ -314,7 +314,7 @@ smartwatch-society/
 │   │   EVENT_SEQUENCE_IGNITION.md · EXTERNAL_IGNITION.md · MICRO_MACRO_COUPLING.md ·
 │   │   EXPOSURE_CALIBRATION.md · SEED_BUG_NOTE.md · REFERENCE_EVENT_ALIGNMENT.md · CALIBRATION_STATUS.md
 │   └── screenshots/              10 张界面截图
-└── dist/SmartwatchSociety-win64.zip   （.gitignore；上传 GitHub Releases）
+└── dist/SmartwatchSociety-win64.zip   （.gitignore；见 GitHub Releases v0.1.0）
 ```
 
 ---
