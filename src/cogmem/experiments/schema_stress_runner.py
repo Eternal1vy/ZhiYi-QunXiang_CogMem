@@ -116,6 +116,16 @@ def _report(summary: dict[str, Any], *, seeds: int) -> str:
                 f"{stats['p']:.4f}",
             ]
         )
+    summary_headers = [
+        "condition",
+        "final trust",
+        "\\|Δ trust\\|",
+        "max jump",
+        "path length",
+        "accommodations",
+        "components",
+        "edges",
+    ]
     return f"""# Schema stress: gradual vs abrupt violation
 
 * 3 conditions x {len(meta['seeds'])} seeds x {meta['steps']} events
@@ -128,10 +138,7 @@ def _report(summary: dict[str, Any], *, seeds: int) -> str:
 
 ## 1. Summary
 
-{_table(
-    ["condition", "final trust", "\\|Δ trust\\|", "max jump", "path length", "accommodations", "components", "edges"],
-    rows,
-)}
+{_table(summary_headers, rows)}
 
 ## 2. Abrupt - gradual (paired)
 
