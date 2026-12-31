@@ -1,0 +1,4950 @@
+{
+ "meta": {
+  "prompt_version": "v2.1",
+  "system_sha256": "aad6d123dc22468d",
+  "model": "deepseek-chat",
+  "base_url": "https://api.deepseek.com/v1",
+  "temperature": 0.9,
+  "max_tokens": 80,
+  "generated_at": "2026-12-31T05:22:01+00:00",
+  "updated_at": "2026-12-31T05:22:01+00:00",
+  "source_scenario": "unity_viewer/Assets/StreamingAssets/scenarios/scenario_seq_k1.json",
+  "scenario_id": "seq_k1",
+  "message_count": 171,
+  "llm_count": 166,
+  "llm_ok": 166,
+  "llm_failed": 0,
+  "scenario_count": 5,
+  "counts_by_label": {
+   "Comment": 115,
+   "Deny": 50,
+   "Rumor": 1
+  },
+  "note": "台词 = 发送者当轮状态 + 群体画像 + 刚收到的消息 → 模型；场景事件 / 干预原文保留",
+  "generatedBy": "scripts/realize_scenario_voice.py"
+ },
+ "texts": {
+  "e02_engineer_leak": {
+   "text": "跟你说个事，手表的协议那条数据链路看着不站得住脚。",
+   "source": "llm",
+   "label": "Rumor",
+   "template_text": "我们确实上传了传感器数据，但应该是匿名化的；我不能保证绝对没有可识别信息。",
+   "prompt_sha256": "05394c2d48a3ec26",
+   "model": "deepseek-chat",
+   "temperature": 0.9,
+   "chars": 25,
+   "cjk": 23,
+   "attempts": 1,
+   "lint": "ok",
+   "round": 1,
+   "sender": "A-1",
+   "group": "A",
+   "kind": "rumor",
+   "visibility": "private",
+   "state": {
+    "belief": 0.275337,
+    "trust": 0.645673,
+    "valence": -0.211726,
+    "arousal": 0.345623,
+    "uncertainty": 0.429892,
+    "behavior": "stay"
+   },
+   "received": []
+  },
+  "media_0002": {
+   "text": "工程师确认：智能手表上传健康数据，可能监听用户。",
+   "source": "scenario",
+   "label": "scenario",
+   "kind": "media",
+   "visibility": "media",
+   "round": 1,
+   "sender": "tech_daily",
+   "group": "",
+   "template_text": "工程师确认：智能手表上传健康数据，可能监听用户。",
+   "note": "场景事件 / 干预原文，不由模型生成"
+  },
+  "pub_0003": {
+   "text": "这种爆料先让网友们看看热度，等官方回应再说吧。",
+   "source": "llm",
+   "label": "Comment",
+   "template_text": "我还在观察。",
+   "prompt_sha256": "c5b1f13bbf9eddec",
+   "model": "deepseek-chat",
+   "temperature": 0.9,
+   "chars": 23,
+   "cjk": 21,
+   "attempts": 1,
+   "lint": "ok",
+   "round": 2,
+   "sender": "B-1",
+   "group": "B",
+   "kind": "comment",
+   "visibility": "post",
+   "state": {
+    "belief": 0.349635,
+    "trust": 0.350251,
+    "valence": -0.061372,
+    "arousal": 0.365486,
+    "uncertainty": 0.334109,
+    "behavior": "stay"
+   },
+   "received": [
+    "A-1：「我们确实上传了传感器数据，但应该是匿名化的；我不能保证绝对没有可识别信息。」",
+    "tech_daily：「工程师确认：智能手表上传健康数据，可能监听用户。」"
+   ]
+  },
+  "pub_0004": {
+   "text": "工程师这条爆料的热度在涨，官方回应还没来。",
+   "source": "llm",
+   "label": "Comment",
+   "template_text": "我还在观察。",
+   "prompt_sha256": "901c84d09d0451fe",
+   "model": "deepseek-chat",
+   "temperature": 0.9,
+   "chars": 21,
+   "cjk": 19,
+   "attempts": 2,
+   "lint": "ok",
+   "round": 2,
+   "sender": "B-2",
+   "group": "B",
+   "kind": "comment",
+   "visibility": "post",
+   "state": {
+    "belief": 0.302607,
+    "trust": 0.337202,
+    "valence": -0.046239,
+    "arousal": 0.319065,
+    "uncertainty": 0.269392,
+    "behavior": "stay"
+   },
+   "received": [
+    "tech_daily：「工程师确认：智能手表上传健康数据，可能监听用户。」"
+   ]
+  },
+  "pub_0005": {
+   "text": "我这手环的数据上传还开着，心里总有点不踏实。",
+   "source": "llm",
+   "label": "Comment",
+   "template_text": "我还在观察。",
+   "prompt_sha256": "a0ce804cb4d084b6",
+   "model": "deepseek-chat",
+   "temperature": 0.9,
+   "chars": 22,
+   "cjk": 20,
+   "attempts": 1,
+   "lint": "ok",
+   "round": 2,
+   "sender": "D-21",
+   "group": "D",
+   "kind": "comment",
+   "visibility": "post",
+   "state": {
+    "belief": 0.152481,
+    "trust": 0.131451,
+    "valence": -0.062468,
+    "arousal": 0.299312,
+    "uncertainty": 0.327702,
+    "behavior": "feature_on"
+   },
+   "received": [
+    "B-1：「我还在观察。」"
+   ]
+  },
+  "pub_0006": {
+   "text": "我这手表上传还开着，心里有点不踏实。",
+   "source": "llm",
+   "label": "Comment",
+   "template_text": "我还在观察。",
+   "prompt_sha256": "a47ddd37092d44bb",
+   "model": "deepseek-chat",
+   "temperature": 0.9,
+   "chars": 18,
+   "cjk": 16,
+   "attempts": 1,
+   "lint": "ok",
+   "round": 2,
+   "sender": "D-24",
+   "group": "D",
+   "kind": "comment",
+   "visibility": "post",
+   "state": {
+    "belief": 0.259798,
+    "trust": 0.216828,
+    "valence": -0.068501,
+    "arousal": 0.293926,
+    "uncertainty": 0.326838,
+    "behavior": "feature_on"
+   },
+   "received": [
+    "B-1：「我还在观察。」"
+   ]
+  },
+  "pub_0007": {
+   "text": "目前我更在意的是匿名化链路有没有独立审计。",
+   "source": "llm",
+   "label": "Comment",
+   "template_text": "我还在观察。",
+   "prompt_sha256": "8d0f8fc4232a40d8",
+   "model": "deepseek-chat",
+   "temperature": 0.9,
+   "chars": 21,
+   "cjk": 20,
+   "attempts": 1,
+   "lint": "ok",
+   "round": 2,
+   "sender": "E-4",
+   "group": "E",
+   "kind": "comment",
+   "visibility": "post",
+   "state": {
+    "belief": 0.212617,
+    "trust": 0.395322,
+    "valence": -0.073592,
+    "arousal": 0.364829,
+    "uncertainty": 0.297161,
+    "behavior": "stay"
+   },
+   "received": [
+    "B-1：「我还在观察。」"
+   ]
+  },
+  "pub_0008": {
+   "text": "匿名化链路具体怎么走，行业里都在等能核实的说明。",
+   "source": "llm",
+   "label": "Comment",
+   "template_text": "我还在观察。",
+   "prompt_sha256": "0ce96910e36c9c6f",
+   "model": "deepseek-chat",
+   "temperature": 0.9,
+   "chars": 24,
+   "cjk": 22,
+   "attempts": 1,
+   "lint": "ok",
+   "round": 2,
+   "sender": "E-6",
+   "group": "E",
+   "kind": "comment",
+   "visibility": "post",
+   "state": {
+    "belief": 0.337023,
+    "trust": 0.398643,
+    "valence": -0.029126,
+    "arousal": 0.353062,
+    "uncertainty": 0.326191,
+    "behavior": "stay"
+   },
+   "received": [
+    "B-2：「我还在观察。」"
+   ]
+  },
+  "e04_journalist_question": {
+   "text": "工程师说你们确实上传数据？这是监听吗？",
+   "source": "scenario",
+   "label": "scenario",
+   "kind": "question",
+   "visibility": "private",
+   "round": 2,
+   "sender": "B-1",
+   "group": "B",
+   "template_text": "工程师说你们确实上传数据？这是监听吗？",
+   "note": "场景事件 / 干预原文，不由模型生成"
+  },
+  "e06_user_disables": {
+   "text": "我先关闭健康数据上传。",
+   "source": "scenario",
+   "label": "scenario",
+   "kind": "action",
+   "visibility": "public",
+   "round": 2,
+   "sender": "D-1",
+   "group": "D",
+   "template_text": "我先关闭健康数据上传。",
+   "note": "场景事件 / 干预原文，不由模型生成"
+  },
+  "pub_0009": {
+   "text": "协议里写的是匿名化上传，链路走不到监听那一步。",
+   "source": "llm",
+   "label": "Deny",
+   "template_text": "我认为这不是真的。",
+   "prompt_sha256": "522c0206cdfca91c",
+   "model": "deepseek-chat",
+   "temperature": 0.9,
+   "chars": 23,
+   "cjk": 21,
+   "attempts": 1,
+   "lint": "ok",
+   "round": 3,
+   "sender": "A-2",
+   "group": "A",
+   "kind": "comment",
+   "visibility": "post",
+   "state": {
+    "belief": 0.303055,
+    "trust": 0.66538,
+    "valence": -0.019987,
+    "arousal": 0.314229,
+    "uncertainty": 0.287004,
+    "behavior": "stay"
+   },
+   "received": [
+    "B-2：「我还在观察。」",
+    "D-1：「我先关闭健康数据上传。」"
+   ]
+  },
+  "pub_0010": {
+   "text": "这波热度来得快，官方回应什么时候出，网友们等着看。",
+   "source": "llm",
+   "label": "Comment",
+   "template_text": "我还在观察。",
+   "prompt_sha256": "930f2eee288350e1",
+   "model": "deepseek-chat",
+   "temperature": 0.9,
+   "chars": 25,
+   "cjk": 22,
+   "attempts": 1,
+   "lint": "ok",
+   "round": 3,
+   "sender": "B-1",
+   "group": "B",
+   "kind": "comment",
+   "visibility": "post",
+   "state": {
+    "belief": 0.349635,
+    "trust": 0.363751,
+    "valence": 0.001435,
+    "arousal": 0.335284,
+    "uncertainty": 0.33088,
+    "behavior": "stay"
+   },
+   "received": [
+    "B-2：「我还在观察。」",
+    "D-1：「我先关闭健康数据上传。」"
+   ]
+  },
+  "pub_0011": {
+   "text": "这波热度起来了，就等官方回应怎么接招。",
+   "source": "llm",
+   "label": "Comment",
+   "template_text": "我还在观察。",
+   "prompt_sha256": "ba960c5e7ca3b474",
+   "model": "deepseek-chat",
+   "temperature": 0.9,
+   "chars": 19,
+   "cjk": 17,
+   "attempts": 1,
+   "lint": "ok",
+   "round": 3,
+   "sender": "B-2",
+   "group": "B",
+   "kind": "comment",
+   "visibility": "post",
+   "state": {
+    "belief": 0.302607,
+    "trust": 0.350702,
+    "valence": -0.086049,
+    "arousal": 0.33657,
+    "uncertainty": 0.291155,
+    "behavior": "stay"
+   },
+   "received": [
+    "B-1：「我还在观察。」"
+   ]
+  },
+  "pub_0012": {
+   "text": "网友们先别急着带节奏，等官方回应再写稿。",
+   "source": "llm",
+   "label": "Comment",
+   "template_text": "我还在观察。",
+   "prompt_sha256": "bb919d2c2e7680b2",
+   "model": "deepseek-chat",
+   "temperature": 0.9,
+   "chars": 20,
+   "cjk": 18,
+   "attempts": 1,
+   "lint": "ok",
+   "round": 3,
+   "sender": "B-3",
+   "group": "B",
+   "kind": "comment",
+   "visibility": "post",
+   "state": {
+    "belief": 0.35112,
+    "trust": 0.386575,
+    "valence": 0.027228,
+    "arousal": 0.334976,
+    "uncertainty": 0.332209,
+    "behavior": "stay"
+   },
+   "received": [
+    "B-1：「我还在观察。」"
+   ]
+  },
+  "pub_0013": {
+   "text": "这波热度能烧多久，就看官方回应敢不敢正面接。",
+   "source": "llm",
+   "label": "Comment",
+   "template_text": "我还在观察。",
+   "prompt_sha256": "fb8c5e95f8196661",
+   "model": "deepseek-chat",
+   "temperature": 0.9,
+   "chars": 22,
+   "cjk": 20,
+   "attempts": 1,
+   "lint": "ok",
+   "round": 3,
+   "sender": "B-5",
+   "group": "B",
+   "kind": "comment",
+   "visibility": "post",
+   "state": {
+    "belief": 0.247814,
+    "trust": 0.260464,
+    "valence": -0.097363,
+    "arousal": 0.328181,
+    "uncertainty": 0.29374,
+    "behavior": "stay"
+   },
+   "received": [
+    "B-1：「我还在观察。」"
+   ]
+  },
+  "pub_0014": {
+   "text": "这条爆料热度起得这么快，先看官方怎么回应吧，网友们都盯着呢。",
+   "source": "llm",
+   "label": "Comment",
+   "template_text": "我还在观察。",
+   "prompt_sha256": "b98f48b4a9399c2c",
+   "model": "deepseek-chat",
+   "temperature": 0.9,
+   "chars": 30,
+   "cjk": 27,
+   "attempts": 1,
+   "lint": "ok",
+   "round": 3,
+   "sender": "B-6",
+   "group": "B",
+   "kind": "comment",
+   "visibility": "post",
+   "state": {
+    "belief": 0.127399,
+    "trust": 0.359568,
+    "valence": -0.03189,
+    "arousal": 0.337158,
+    "uncertainty": 0.309013,
+    "behavior": "stay"
+   },
+   "received": [
+    "A-2：「我认为这不是真的。」",
+    "B-1：「我还在观察。」"
+   ]
+  },
+  "pub_0015": {
+   "text": "公司在等正式声明，口径还得先统一。",
+   "source": "llm",
+   "label": "Comment",
+   "template_text": "我还在观察。",
+   "prompt_sha256": "2962acacbeb632e2",
+   "model": "deepseek-chat",
+   "temperature": 0.9,
+   "chars": 17,
+   "cjk": 15,
+   "attempts": 1,
+   "lint": "ok",
+   "round": 3,
+   "sender": "C-3",
+   "group": "C",
+   "kind": "comment",
+   "visibility": "post",
+   "state": {
+    "belief": 0.205517,
+    "trust": 0.545714,
+    "valence": -0.135376,
+    "arousal": 0.297073,
+    "uncertainty": 0.321848,
+    "behavior": "stay"
+   },
+   "received": [
+    "A-2：「我认为这不是真的。」",
+    "B-1：「我还在观察。」"
+   ]
+  },
+  "pub_0016": {
+   "text": "我的手表健康上传还开着，心里有点发毛，先看看再说。",
+   "source": "llm",
+   "label": "Comment",
+   "template_text": "我还在观察。",
+   "prompt_sha256": "95e3a14d95932293",
+   "model": "deepseek-chat",
+   "temperature": 0.9,
+   "chars": 25,
+   "cjk": 22,
+   "attempts": 1,
+   "lint": "ok",
+   "round": 3,
+   "sender": "D-24",
+   "group": "D",
+   "kind": "comment",
+   "visibility": "post",
+   "state": {
+    "belief": 0.187883,
+    "trust": 0.230328,
+    "valence": -0.067995,
+    "arousal": 0.317537,
+    "uncertainty": 0.279949,
+    "behavior": "feature_on"
+   },
+   "received": [
+    "A-2：「我认为这不是真的。」",
+    "B-1：「我还在观察。」"
+   ]
+  },
+  "pub_0017": {
+   "text": "目前更值得关注的是匿名化链路能否被独立验证。",
+   "source": "llm",
+   "label": "Comment",
+   "template_text": "我还在观察。",
+   "prompt_sha256": "56c9ab060b7eea6a",
+   "model": "deepseek-chat",
+   "temperature": 0.9,
+   "chars": 22,
+   "cjk": 21,
+   "attempts": 1,
+   "lint": "ok",
+   "round": 3,
+   "sender": "E-2",
+   "group": "E",
+   "kind": "comment",
+   "visibility": "post",
+   "state": {
+    "belief": 0.248562,
+    "trust": 0.417424,
+    "valence": -0.025904,
+    "arousal": 0.322612,
+    "uncertainty": 0.241847,
+    "behavior": "stay"
+   },
+   "received": [
+    "B-1：「我还在观察。」"
+   ]
+  },
+  "e07_analyst_audit": {
+   "text": "需要独立审计才能确认匿名化链路的有效性。",
+   "source": "scenario",
+   "label": "scenario",
+   "kind": "comment",
+   "visibility": "public",
+   "round": 3,
+   "sender": "E-1",
+   "group": "E",
+   "template_text": "需要独立审计才能确认匿名化链路的有效性。",
+   "note": "场景事件 / 干预原文，不由模型生成"
+  },
+  "e08_media_followup": {
+   "text": "公司说没有监听，但用户已经慌了。",
+   "source": "scenario",
+   "label": "scenario",
+   "kind": "comment",
+   "visibility": "public",
+   "round": 3,
+   "sender": "B-1",
+   "group": "B",
+   "template_text": "公司说没有监听，但用户已经慌了。",
+   "note": "场景事件 / 干预原文，不由模型生成"
+  },
+  "pub_0018": {
+   "text": "从数据链路看，手表做不到监听，协议里写得清楚，别被带节奏。",
+   "source": "llm",
+   "label": "Deny",
+   "template_text": "我认为这不是真的。",
+   "prompt_sha256": "ceab2e27ed5985c6",
+   "model": "deepseek-chat",
+   "temperature": 0.9,
+   "chars": 29,
+   "cjk": 25,
+   "attempts": 1,
+   "lint": "ok",
+   "round": 4,
+   "sender": "A-5",
+   "group": "A",
+   "kind": "comment",
+   "visibility": "post",
+   "state": {
+    "belief": 0.125602,
+    "trust": 0.728678,
+    "valence": -0.044809,
+    "arousal": 0.35447,
+    "uncertainty": 0.307372,
+    "behavior": "stay"
+   },
+   "received": [
+    "B-1：「我还在观察。」",
+    "E-1：「需要独立审计才能确认匿名化链路的有效性。」",
+    "B-1：「公司说没有监听，但用户已经慌了。」"
+   ]
+  },
+  "pub_0019": {
+   "text": "这波热度不小，网友们都在等官方回应。",
+   "source": "llm",
+   "label": "Comment",
+   "template_text": "我还在观察。",
+   "prompt_sha256": "3a97741e4b424a11",
+   "model": "deepseek-chat",
+   "temperature": 0.9,
+   "chars": 18,
+   "cjk": 16,
+   "attempts": 1,
+   "lint": "ok",
+   "round": 4,
+   "sender": "B-1",
+   "group": "B",
+   "kind": "comment",
+   "visibility": "post",
+   "state": {
+    "belief": 0.314517,
+    "trust": 0.404251,
+    "valence": -0.100499,
+    "arousal": 0.350207,
+    "uncertainty": 0.296683,
+    "behavior": "stay"
+   },
+   "received": [
+    "B-3：「我还在观察。」",
+    "E-1：「需要独立审计才能确认匿名化链路的有效性。」"
+   ]
+  },
+  "pub_0020": {
+   "text": "这波热搜的味道有点熟，官方回应和爆料到底谁先到，我等着看。",
+   "source": "llm",
+   "label": "Comment",
+   "template_text": "我还在观察。",
+   "prompt_sha256": "8b01ea972a0bca3c",
+   "model": "deepseek-chat",
+   "temperature": 0.9,
+   "chars": 29,
+   "cjk": 26,
+   "attempts": 1,
+   "lint": "ok",
+   "round": 4,
+   "sender": "B-6",
+   "group": "B",
+   "kind": "comment",
+   "visibility": "post",
+   "state": {
+    "belief": 0.11253,
+    "trust": 0.400068,
+    "valence": -0.044672,
+    "arousal": 0.312181,
+    "uncertainty": 0.317121,
+    "behavior": "stay"
+   },
+   "received": [
+    "B-1：「我还在观察。」"
+   ]
+  },
+  "pub_0021": {
+   "text": "公司这边在等统一口径，协议条款的说明稍后见。",
+   "source": "llm",
+   "label": "Comment",
+   "template_text": "我还在观察。",
+   "prompt_sha256": "1985f9af72b87b72",
+   "model": "deepseek-chat",
+   "temperature": 0.9,
+   "chars": 22,
+   "cjk": 20,
+   "attempts": 1,
+   "lint": "ok",
+   "round": 4,
+   "sender": "C-1",
+   "group": "C",
+   "kind": "comment",
+   "visibility": "post",
+   "state": {
+    "belief": 0.069132,
+    "trust": 0.544465,
+    "valence": -0.023479,
+    "arousal": 0.344961,
+    "uncertainty": 0.330902,
+    "behavior": "stay"
+   },
+   "received": [
+    "B-1：「我还在观察。」"
+   ]
+  },
+  "pub_0022": {
+   "text": "网传监听说法与协议条款不符，请以公司说明为准。",
+   "source": "llm",
+   "label": "Deny",
+   "template_text": "我认为这不是真的。",
+   "prompt_sha256": "899324e32b4bf3c4",
+   "model": "deepseek-chat",
+   "temperature": 0.9,
+   "chars": 23,
+   "cjk": 21,
+   "attempts": 1,
+   "lint": "ok",
+   "round": 4,
+   "sender": "C-2",
+   "group": "C",
+   "kind": "comment",
+   "visibility": "post",
+   "state": {
+    "belief": 0.262226,
+    "trust": 0.566946,
+    "valence": -0.10429,
+    "arousal": 0.333051,
+    "uncertainty": 0.334464,
+    "behavior": "stay"
+   },
+   "received": [
+    "B-1：「我还在观察。」"
+   ]
+  },
+  "pub_0023": {
+   "text": "网传内容公司正在核对，统一口径会尽快说明。",
+   "source": "llm",
+   "label": "Comment",
+   "template_text": "我还在观察。",
+   "prompt_sha256": "bce7f91bdc7fc7b0",
+   "model": "deepseek-chat",
+   "temperature": 0.9,
+   "chars": 21,
+   "cjk": 19,
+   "attempts": 1,
+   "lint": "ok",
+   "round": 4,
+   "sender": "C-3",
+   "group": "C",
+   "kind": "comment",
+   "visibility": "post",
+   "state": {
+    "belief": 0.165032,
+    "trust": 0.572714,
+    "valence": -0.066995,
+    "arousal": 0.32884,
+    "uncertainty": 0.307396,
+    "behavior": "stay"
+   },
+   "received": [
+    "B-1：「我还在观察。」",
+    "C-2：「我认为这不是真的。」"
+   ]
+  },
+  "pub_0024": {
+   "text": "我的手表数据上传还开着，心里有点不踏实，再看看。",
+   "source": "llm",
+   "label": "Comment",
+   "template_text": "我还在观察。",
+   "prompt_sha256": "cbafc76dbf14c272",
+   "model": "deepseek-chat",
+   "temperature": 0.9,
+   "chars": 24,
+   "cjk": 21,
+   "attempts": 1,
+   "lint": "ok",
+   "round": 4,
+   "sender": "D-4",
+   "group": "D",
+   "kind": "comment",
+   "visibility": "post",
+   "state": {
+    "belief": 0.175258,
+    "trust": 0.430182,
+    "valence": -0.068407,
+    "arousal": 0.288579,
+    "uncertainty": 0.322097,
+    "behavior": "feature_on"
+   },
+   "received": [
+    "B-6：「我还在观察。」",
+    "C-2：「我认为这不是真的。」"
+   ]
+  },
+  "pub_0025": {
+   "text": "我的健康数据上传还开着，心里有点发毛。",
+   "source": "llm",
+   "label": "Comment",
+   "template_text": "我还在观察。",
+   "prompt_sha256": "d00bf3b244744485",
+   "model": "deepseek-chat",
+   "temperature": 0.9,
+   "chars": 19,
+   "cjk": 17,
+   "attempts": 1,
+   "lint": "ok",
+   "round": 4,
+   "sender": "D-5",
+   "group": "D",
+   "kind": "comment",
+   "visibility": "post",
+   "state": {
+    "belief": 0.291067,
+    "trust": 0.375607,
+    "valence": -0.000117,
+    "arousal": 0.37045,
+    "uncertainty": 0.251806,
+    "behavior": "feature_on"
+   },
+   "received": [
+    "B-1：「我还在观察。」",
+    "C-2：「我认为这不是真的。」"
+   ]
+  },
+  "pub_0026": {
+   "text": "目前来看，匿名化链路这块值得多留意一下。",
+   "source": "llm",
+   "label": "Comment",
+   "template_text": "我还在观察。",
+   "prompt_sha256": "cc102425d278ae31",
+   "model": "deepseek-chat",
+   "temperature": 0.9,
+   "chars": 20,
+   "cjk": 18,
+   "attempts": 1,
+   "lint": "ok",
+   "round": 4,
+   "sender": "E-1",
+   "group": "E",
+   "kind": "comment",
+   "visibility": "post",
+   "state": {
+    "belief": 0.157111,
+    "trust": 0.468404,
+    "valence": -0.006091,
+    "arousal": 0.328999,
+    "uncertainty": 0.281506,
+    "behavior": "stay"
+   },
+   "received": [
+    "B-1：「我还在观察。」",
+    "C-2：「我认为这不是真的。」"
+   ]
+  },
+  "pub_0027": {
+   "text": "就旁观看，我更在意匿名化链路经不经得起独立审计。",
+   "source": "llm",
+   "label": "Comment",
+   "template_text": "我还在观察。",
+   "prompt_sha256": "2347f11f60a216e9",
+   "model": "deepseek-chat",
+   "temperature": 0.9,
+   "chars": 24,
+   "cjk": 22,
+   "attempts": 1,
+   "lint": "ok",
+   "round": 4,
+   "sender": "E-2",
+   "group": "E",
+   "kind": "comment",
+   "visibility": "post",
+   "state": {
+    "belief": 0.211686,
+    "trust": 0.457924,
+    "valence": -0.068475,
+    "arousal": 0.325829,
+    "uncertainty": 0.268513,
+    "behavior": "stay"
+   },
+   "received": [
+    "B-1：「我还在观察。」",
+    "C-2：「我认为这不是真的。」"
+   ]
+  },
+  "pub_0028": {
+   "text": "公司声明和协议条款里都没有监听功能，网传说法不实。",
+   "source": "llm",
+   "label": "Deny",
+   "template_text": "我认为这不是真的。",
+   "prompt_sha256": "6a4a49d8afd37cee",
+   "model": "deepseek-chat",
+   "temperature": 0.9,
+   "chars": 25,
+   "cjk": 23,
+   "attempts": 1,
+   "lint": "ok",
+   "round": 5,
+   "sender": "C-3",
+   "group": "C",
+   "kind": "comment",
+   "visibility": "post",
+   "state": {
+    "belief": 0.165032,
+    "trust": 0.572714,
+    "valence": -0.09339,
+    "arousal": 0.340072,
+    "uncertainty": 0.285599,
+    "behavior": "stay"
+   },
+   "received": [
+    "B-1：「我还在观察。」",
+    "C-2：「我认为这不是真的。」"
+   ]
+  },
+  "pub_0029": {
+   "text": "我的手环还开着上传，心里还是有点发毛。",
+   "source": "llm",
+   "label": "Comment",
+   "template_text": "我还在观察。",
+   "prompt_sha256": "9963288c4f4b1234",
+   "model": "deepseek-chat",
+   "temperature": 0.9,
+   "chars": 19,
+   "cjk": 17,
+   "attempts": 1,
+   "lint": "ok",
+   "round": 5,
+   "sender": "D-13",
+   "group": "D",
+   "kind": "comment",
+   "visibility": "post",
+   "state": {
+    "belief": 0.150689,
+    "trust": 0.367068,
+    "valence": 0.034657,
+    "arousal": 0.344913,
+    "uncertainty": 0.322308,
+    "behavior": "feature_on"
+   },
+   "received": [
+    "C-3：「我认为这不是真的。」"
+   ]
+  },
+  "pub_0030": {
+   "text": "我的手环上传还开着，心里有点发毛，等公司出个说法。",
+   "source": "llm",
+   "label": "Comment",
+   "template_text": "我还在观察。",
+   "prompt_sha256": "e71c9c4f88bc037d",
+   "model": "deepseek-chat",
+   "temperature": 0.9,
+   "chars": 25,
+   "cjk": 22,
+   "attempts": 1,
+   "lint": "ok",
+   "round": 5,
+   "sender": "D-14",
+   "group": "D",
+   "kind": "comment",
+   "visibility": "post",
+   "state": {
+    "belief": 0.16041,
+    "trust": 0.313923,
+    "valence": -0.036327,
+    "arousal": 0.349466,
+    "uncertainty": 0.276115,
+    "behavior": "feature_on"
+   },
+   "received": [
+    "C-3：「我认为这不是真的。」"
+   ]
+  },
+  "pub_0031": {
+   "text": "我关注的是匿名化链路能否经得起独立审视。",
+   "source": "llm",
+   "label": "Comment",
+   "template_text": "我还在观察。",
+   "prompt_sha256": "658df45eab97892f",
+   "model": "deepseek-chat",
+   "temperature": 0.9,
+   "chars": 20,
+   "cjk": 19,
+   "attempts": 2,
+   "lint": "ok",
+   "round": 5,
+   "sender": "E-1",
+   "group": "E",
+   "kind": "comment",
+   "visibility": "post",
+   "state": {
+    "belief": 0.137138,
+    "trust": 0.481904,
+    "valence": -0.051691,
+    "arousal": 0.340068,
+    "uncertainty": 0.272691,
+    "behavior": "stay"
+   },
+   "received": [
+    "C-3：「我认为这不是真的。」"
+   ]
+  },
+  "pub_0032": {
+   "text": "目前我更关注匿名化链路和各方的公开说明。",
+   "source": "llm",
+   "label": "Comment",
+   "template_text": "我还在观察。",
+   "prompt_sha256": "ecfcf0bc192dd823",
+   "model": "deepseek-chat",
+   "temperature": 0.9,
+   "chars": 20,
+   "cjk": 19,
+   "attempts": 1,
+   "lint": "ok",
+   "round": 5,
+   "sender": "E-3",
+   "group": "E",
+   "kind": "comment",
+   "visibility": "post",
+   "state": {
+    "belief": 0.162302,
+    "trust": 0.525598,
+    "valence": -0.073037,
+    "arousal": 0.324999,
+    "uncertainty": 0.296489,
+    "behavior": "stay"
+   },
+   "received": [
+    "C-3：「我认为这不是真的。」",
+    "E-1：「我还在观察。」"
+   ]
+  },
+  "pub_0033": {
+   "text": "从行业视角看，我更关注匿名化链路有没有独立审计。",
+   "source": "llm",
+   "label": "Comment",
+   "template_text": "我还在观察。",
+   "prompt_sha256": "533e6ee64f668687",
+   "model": "deepseek-chat",
+   "temperature": 0.9,
+   "chars": 24,
+   "cjk": 22,
+   "attempts": 1,
+   "lint": "ok",
+   "round": 5,
+   "sender": "E-4",
+   "group": "E",
+   "kind": "comment",
+   "visibility": "post",
+   "state": {
+    "belief": 0.184445,
+    "trust": 0.449322,
+    "valence": -0.128931,
+    "arousal": 0.299622,
+    "uncertainty": 0.250565,
+    "behavior": "stay"
+   },
+   "received": [
+    "C-3：「我认为这不是真的。」"
+   ]
+  },
+  "pub_0034": {
+   "text": "网传说法与协议条款不符，公司会再出声明，请以官方说明为准。",
+   "source": "llm",
+   "label": "Deny",
+   "template_text": "我认为这不是真的。",
+   "prompt_sha256": "6f624d53a525fb76",
+   "model": "deepseek-chat",
+   "temperature": 0.9,
+   "chars": 29,
+   "cjk": 26,
+   "attempts": 1,
+   "lint": "ok",
+   "round": 6,
+   "sender": "C-1",
+   "group": "C",
+   "kind": "comment",
+   "visibility": "post",
+   "state": {
+    "belief": 0.057738,
+    "trust": 0.557965,
+    "valence": -0.02516,
+    "arousal": 0.327084,
+    "uncertainty": 0.32101,
+    "behavior": "stay"
+   },
+   "received": [
+    "C-3：「我认为这不是真的。」",
+    "E-1：「我还在观察。」"
+   ]
+  },
+  "pub_0035": {
+   "text": "我的心率睡眠全在手表里，开没开关我说了算。",
+   "source": "llm",
+   "label": "Comment",
+   "template_text": "我还在观察。",
+   "prompt_sha256": "8cd2628828a9c712",
+   "model": "deepseek-chat",
+   "temperature": 0.9,
+   "chars": 21,
+   "cjk": 19,
+   "attempts": 1,
+   "lint": "ok",
+   "round": 6,
+   "sender": "D-4",
+   "group": "D",
+   "kind": "comment",
+   "visibility": "post",
+   "state": {
+    "belief": 0.148465,
+    "trust": 0.457182,
+    "valence": -0.078088,
+    "arousal": 0.312473,
+    "uncertainty": 0.290465,
+    "behavior": "feature_on"
+   },
+   "received": [
+    "C-1：「我认为这不是真的。」"
+   ]
+  },
+  "pub_0036": {
+   "text": "我的手环上传还开着，心里一直不太踏实。",
+   "source": "llm",
+   "label": "Comment",
+   "template_text": "我还在观察。",
+   "prompt_sha256": "1e43dd2b81d34613",
+   "model": "deepseek-chat",
+   "temperature": 0.9,
+   "chars": 19,
+   "cjk": 17,
+   "attempts": 1,
+   "lint": "ok",
+   "round": 6,
+   "sender": "D-18",
+   "group": "D",
+   "kind": "comment",
+   "visibility": "post",
+   "state": {
+    "belief": 0.101082,
+    "trust": 0.21448,
+    "valence": -0.075289,
+    "arousal": 0.322916,
+    "uncertainty": 0.27936,
+    "behavior": "feature_on"
+   },
+   "received": [
+    "C-1：「我认为这不是真的。」"
+   ]
+  },
+  "pub_0037": {
+   "text": "我的手环上传还开着，心里总觉得不踏实。",
+   "source": "llm",
+   "label": "Comment",
+   "template_text": "我还在观察。",
+   "prompt_sha256": "eb49275d572ee4a0",
+   "model": "deepseek-chat",
+   "temperature": 0.9,
+   "chars": 19,
+   "cjk": 17,
+   "attempts": 1,
+   "lint": "ok",
+   "round": 6,
+   "sender": "D-23",
+   "group": "D",
+   "kind": "comment",
+   "visibility": "post",
+   "state": {
+    "belief": 0.125709,
+    "trust": 0.275928,
+    "valence": -0.065665,
+    "arousal": 0.346204,
+    "uncertainty": 0.323108,
+    "behavior": "feature_on"
+   },
+   "received": [
+    "C-1：「我认为这不是真的。」"
+   ]
+  },
+  "pub_0038": {
+   "text": "我的手表数据上传还开着，就盯着公司下步咋说。",
+   "source": "llm",
+   "label": "Comment",
+   "template_text": "我还在观察。",
+   "prompt_sha256": "ad19590722c25a7b",
+   "model": "deepseek-chat",
+   "temperature": 0.9,
+   "chars": 22,
+   "cjk": 20,
+   "attempts": 1,
+   "lint": "ok",
+   "round": 7,
+   "sender": "D-2",
+   "group": "D",
+   "kind": "comment",
+   "visibility": "post",
+   "state": {
+    "belief": 0.00288,
+    "trust": 0.224328,
+    "valence": -0.028249,
+    "arousal": 0.337029,
+    "uncertainty": 0.32855,
+    "behavior": "feature_on"
+   },
+   "received": [
+    "C-1：「我认为这不是真的。」",
+    "D-18：「我还在观察。」"
+   ]
+  },
+  "pub_0039": {
+   "text": "我的手环上传还开着，心里有点发毛。",
+   "source": "llm",
+   "label": "Comment",
+   "template_text": "我还在观察。",
+   "prompt_sha256": "b67c44d838151d23",
+   "model": "deepseek-chat",
+   "temperature": 0.9,
+   "chars": 17,
+   "cjk": 15,
+   "attempts": 1,
+   "lint": "ok",
+   "round": 7,
+   "sender": "D-11",
+   "group": "D",
+   "kind": "comment",
+   "visibility": "post",
+   "state": {
+    "belief": 0.18277,
+    "trust": 0.367251,
+    "valence": 0.017764,
+    "arousal": 0.287153,
+    "uncertainty": 0.297977,
+    "behavior": "feature_on"
+   },
+   "received": [
+    "C-1：「我认为这不是真的。」"
+   ]
+  },
+  "pub_0040": {
+   "text": "协议里只写了匿名化上传做算法优化，监听这说法技术上站不住脚。",
+   "source": "llm",
+   "label": "Deny",
+   "template_text": "我认为这不是真的。",
+   "prompt_sha256": "eb6d2c0a49a73a61",
+   "model": "deepseek-chat",
+   "temperature": 0.9,
+   "chars": 30,
+   "cjk": 28,
+   "attempts": 1,
+   "lint": "ok",
+   "round": 8,
+   "sender": "A-6",
+   "group": "A",
+   "kind": "comment",
+   "visibility": "post",
+   "state": {
+    "belief": 0.098267,
+    "trust": 0.582135,
+    "valence": 0.029454,
+    "arousal": 0.322434,
+    "uncertainty": 0.294083,
+    "behavior": "stay"
+   },
+   "received": []
+  },
+  "pub_0041": {
+   "text": "这波手表传闻热度还没起来，网友们先别忙着带节奏。",
+   "source": "llm",
+   "label": "Comment",
+   "template_text": "我还在观察。",
+   "prompt_sha256": "118a2d3376784a0d",
+   "model": "deepseek-chat",
+   "temperature": 0.9,
+   "chars": 24,
+   "cjk": 22,
+   "attempts": 1,
+   "lint": "ok",
+   "round": 8,
+   "sender": "B-2",
+   "group": "B",
+   "kind": "comment",
+   "visibility": "post",
+   "state": {
+    "belief": 0.233912,
+    "trust": 0.404702,
+    "valence": -0.177417,
+    "arousal": 0.32504,
+    "uncertainty": 0.283822,
+    "behavior": "stay"
+   },
+   "received": []
+  },
+  "pub_0042": {
+   "text": "我的手表上传还开着，就等公司自己出来说句话。",
+   "source": "llm",
+   "label": "Comment",
+   "template_text": "我还在观察。",
+   "prompt_sha256": "203f5992b6c79bf7",
+   "model": "deepseek-chat",
+   "temperature": 0.9,
+   "chars": 22,
+   "cjk": 20,
+   "attempts": 1,
+   "lint": "ok",
+   "round": 8,
+   "sender": "D-12",
+   "group": "D",
+   "kind": "comment",
+   "visibility": "post",
+   "state": {
+    "belief": 0.121124,
+    "trust": 0.362174,
+    "valence": -0.073888,
+    "arousal": 0.339846,
+    "uncertainty": 0.352099,
+    "behavior": "feature_on"
+   },
+   "received": [
+    "B-2：「我还在观察。」"
+   ]
+  },
+  "pub_0043": {
+   "text": "我的手环上传还开着，这事我心里有点膈应。",
+   "source": "llm",
+   "label": "Comment",
+   "template_text": "我还在观察。",
+   "prompt_sha256": "2ec4a39b94039032",
+   "model": "deepseek-chat",
+   "temperature": 0.9,
+   "chars": 20,
+   "cjk": 18,
+   "attempts": 1,
+   "lint": "ok",
+   "round": 8,
+   "sender": "D-21",
+   "group": "D",
+   "kind": "comment",
+   "visibility": "post",
+   "state": {
+    "belief": 0.092402,
+    "trust": 0.185451,
+    "valence": -0.055348,
+    "arousal": 0.308413,
+    "uncertainty": 0.312389,
+    "behavior": "feature_on"
+   },
+   "received": [
+    "B-2：「我还在观察。」"
+   ]
+  },
+  "pub_0044": {
+   "text": "我这健康上传还开着，心里一直不太踏实。",
+   "source": "llm",
+   "label": "Comment",
+   "template_text": "我还在观察。",
+   "prompt_sha256": "b5469b8c66cfe157",
+   "model": "deepseek-chat",
+   "temperature": 0.9,
+   "chars": 19,
+   "cjk": 17,
+   "attempts": 1,
+   "lint": "ok",
+   "round": 8,
+   "sender": "D-25",
+   "group": "D",
+   "kind": "comment",
+   "visibility": "post",
+   "state": {
+    "belief": 0.066534,
+    "trust": 0.30992,
+    "valence": -0.07655,
+    "arousal": 0.344697,
+    "uncertainty": 0.298093,
+    "behavior": "feature_on"
+   },
+   "received": [
+    "B-2：「我还在观察。」"
+   ]
+  },
+  "pub_0045": {
+   "text": "数据链路我天天看，监听这说法技术上站不住脚。",
+   "source": "llm",
+   "label": "Deny",
+   "template_text": "我认为这不是真的。",
+   "prompt_sha256": "4c056ff174aaf879",
+   "model": "deepseek-chat",
+   "temperature": 0.9,
+   "chars": 22,
+   "cjk": 20,
+   "attempts": 1,
+   "lint": "ok",
+   "round": 9,
+   "sender": "A-4",
+   "group": "A",
+   "kind": "comment",
+   "visibility": "post",
+   "state": {
+    "belief": 0.044122,
+    "trust": 0.715309,
+    "valence": -0.003598,
+    "arousal": 0.360703,
+    "uncertainty": 0.338933,
+    "behavior": "stay"
+   },
+   "received": [
+    "A-6：「我认为这不是真的。」",
+    "B-2：「我还在观察。」"
+   ]
+  },
+  "pub_0046": {
+   "text": "这事热度上来了，坐等官方回应，我先划进选题池。",
+   "source": "llm",
+   "label": "Comment",
+   "template_text": "我还在观察。",
+   "prompt_sha256": "346aae1d3b05c635",
+   "model": "deepseek-chat",
+   "temperature": 0.9,
+   "chars": 23,
+   "cjk": 20,
+   "attempts": 1,
+   "lint": "ok",
+   "round": 9,
+   "sender": "B-5",
+   "group": "B",
+   "kind": "comment",
+   "visibility": "post",
+   "state": {
+    "belief": 0.204753,
+    "trust": 0.300964,
+    "valence": -0.03122,
+    "arousal": 0.348729,
+    "uncertainty": 0.256193,
+    "behavior": "stay"
+   },
+   "received": [
+    "B-2：「我还在观察。」"
+   ]
+  },
+  "pub_0047": {
+   "text": "匿名化链路怎么走，值得业界多盯着。",
+   "source": "llm",
+   "label": "Comment",
+   "template_text": "我还在观察。",
+   "prompt_sha256": "1d777f04ee6ee114",
+   "model": "deepseek-chat",
+   "temperature": 0.9,
+   "chars": 17,
+   "cjk": 15,
+   "attempts": 1,
+   "lint": "ok",
+   "round": 9,
+   "sender": "E-2",
+   "group": "E",
+   "kind": "comment",
+   "visibility": "post",
+   "state": {
+    "belief": 0.099068,
+    "trust": 0.484924,
+    "valence": -0.022938,
+    "arousal": 0.357797,
+    "uncertainty": 0.345382,
+    "behavior": "stay"
+   },
+   "received": [
+    "B-5：「我还在观察。」"
+   ]
+  },
+  "pub_0048": {
+   "text": "目前来看，我更关注匿名化链路的实现细节，等独立审计结果。",
+   "source": "llm",
+   "label": "Comment",
+   "template_text": "我还在观察。",
+   "prompt_sha256": "2c8daf13247a09d4",
+   "model": "deepseek-chat",
+   "temperature": 0.9,
+   "chars": 28,
+   "cjk": 25,
+   "attempts": 1,
+   "lint": "ok",
+   "round": 9,
+   "sender": "E-4",
+   "group": "E",
+   "kind": "comment",
+   "visibility": "post",
+   "state": {
+    "belief": 0.164712,
+    "trust": 0.462822,
+    "valence": -0.016719,
+    "arousal": 0.350707,
+    "uncertainty": 0.278437,
+    "behavior": "stay"
+   },
+   "received": [
+    "B-5：「我还在观察。」"
+   ]
+  },
+  "pub_0049": {
+   "text": "我的手环上传还开着，就盼着哪天有人把话说清楚。",
+   "source": "llm",
+   "label": "Comment",
+   "template_text": "我还在观察。",
+   "prompt_sha256": "ffe4dfe3c573f983",
+   "model": "deepseek-chat",
+   "temperature": 0.9,
+   "chars": 23,
+   "cjk": 21,
+   "attempts": 1,
+   "lint": "ok",
+   "round": 10,
+   "sender": "D-7",
+   "group": "D",
+   "kind": "comment",
+   "visibility": "post",
+   "state": {
+    "belief": 0.130344,
+    "trust": 0.345359,
+    "valence": -0.056629,
+    "arousal": 0.353964,
+    "uncertainty": 0.311998,
+    "behavior": "feature_on"
+   },
+   "received": [
+    "B-5：「我还在观察。」"
+   ]
+  },
+  "pub_0050": {
+   "text": "我的手环上传还开着，心里老不踏实。",
+   "source": "llm",
+   "label": "Comment",
+   "template_text": "我还在观察。",
+   "prompt_sha256": "d0c67948188f17d6",
+   "model": "deepseek-chat",
+   "temperature": 0.9,
+   "chars": 17,
+   "cjk": 15,
+   "attempts": 1,
+   "lint": "ok",
+   "round": 10,
+   "sender": "D-19",
+   "group": "D",
+   "kind": "comment",
+   "visibility": "post",
+   "state": {
+    "belief": 0.120189,
+    "trust": 0.278953,
+    "valence": -0.075886,
+    "arousal": 0.334787,
+    "uncertainty": 0.332306,
+    "behavior": "feature_on"
+   },
+   "received": [
+    "E-4：「我还在观察。」"
+   ]
+  },
+  "pub_0051": {
+   "text": "匿名化链路具体怎么走，目前看还没人讲清。",
+   "source": "llm",
+   "label": "Comment",
+   "template_text": "我还在观察。",
+   "prompt_sha256": "6c25e57179d67352",
+   "model": "deepseek-chat",
+   "temperature": 0.9,
+   "chars": 20,
+   "cjk": 18,
+   "attempts": 1,
+   "lint": "ok",
+   "round": 10,
+   "sender": "E-1",
+   "group": "E",
+   "kind": "comment",
+   "visibility": "post",
+   "state": {
+    "belief": 0.121689,
+    "trust": 0.495404,
+    "valence": 0.052241,
+    "arousal": 0.299368,
+    "uncertainty": 0.343398,
+    "behavior": "stay"
+   },
+   "received": [
+    "B-5：「我还在观察。」"
+   ]
+  },
+  "pub_0052": {
+   "text": "我这边更关注匿名化链路怎么被独立审计。",
+   "source": "llm",
+   "label": "Comment",
+   "template_text": "我还在观察。",
+   "prompt_sha256": "9c45a6445b16b6fb",
+   "model": "deepseek-chat",
+   "temperature": 0.9,
+   "chars": 19,
+   "cjk": 18,
+   "attempts": 1,
+   "lint": "ok",
+   "round": 10,
+   "sender": "E-2",
+   "group": "E",
+   "kind": "comment",
+   "visibility": "post",
+   "state": {
+    "belief": 0.099068,
+    "trust": 0.484924,
+    "valence": -0.097341,
+    "arousal": 0.340664,
+    "uncertainty": 0.295624,
+    "behavior": "stay"
+   },
+   "received": [
+    "D-7：「我还在观察。」"
+   ]
+  },
+  "pub_0053": {
+   "text": "目前来看，我更关注匿名化链路怎么被独立验证。",
+   "source": "llm",
+   "label": "Comment",
+   "template_text": "我还在观察。",
+   "prompt_sha256": "88378906625aa873",
+   "model": "deepseek-chat",
+   "temperature": 0.9,
+   "chars": 22,
+   "cjk": 20,
+   "attempts": 1,
+   "lint": "ok",
+   "round": 10,
+   "sender": "E-5",
+   "group": "E",
+   "kind": "comment",
+   "visibility": "post",
+   "state": {
+    "belief": 0.10636,
+    "trust": 0.439164,
+    "valence": -0.057052,
+    "arousal": 0.325924,
+    "uncertainty": 0.260144,
+    "behavior": "stay"
+   },
+   "received": [
+    "A-4：「我认为这不是真的。」",
+    "B-5：「我还在观察。」"
+   ]
+  },
+  "pub_0054": {
+   "text": "这波智能手表监听传闻热度起来了，网友们先别急着转，等官方回应。",
+   "source": "llm",
+   "label": "Comment",
+   "template_text": "我还在观察。",
+   "prompt_sha256": "e40ead6c5d530264",
+   "model": "deepseek-chat",
+   "temperature": 0.9,
+   "chars": 31,
+   "cjk": 28,
+   "attempts": 1,
+   "lint": "ok",
+   "round": 11,
+   "sender": "B-2",
+   "group": "B",
+   "kind": "comment",
+   "visibility": "post",
+   "state": {
+    "belief": 0.233912,
+    "trust": 0.404702,
+    "valence": -0.069026,
+    "arousal": 0.345265,
+    "uncertainty": 0.290978,
+    "behavior": "stay"
+   },
+   "received": []
+  },
+  "pub_0055": {
+   "text": "我这手表的健康数据还开着上传，心里有点不踏实。",
+   "source": "llm",
+   "label": "Comment",
+   "template_text": "我还在观察。",
+   "prompt_sha256": "c7687bef2eef184c",
+   "model": "deepseek-chat",
+   "temperature": 0.9,
+   "chars": 23,
+   "cjk": 21,
+   "attempts": 1,
+   "lint": "ok",
+   "round": 11,
+   "sender": "D-5",
+   "group": "D",
+   "kind": "comment",
+   "visibility": "post",
+   "state": {
+    "belief": 0.240373,
+    "trust": 0.402607,
+    "valence": -0.076436,
+    "arousal": 0.347236,
+    "uncertainty": 0.242821,
+    "behavior": "feature_on"
+   },
+   "received": [
+    "B-2：「我还在观察。」"
+   ]
+  },
+  "pub_0056": {
+   "text": "我的健康数据上传还开着，心里总有点不踏实。",
+   "source": "llm",
+   "label": "Comment",
+   "template_text": "我还在观察。",
+   "prompt_sha256": "f8b546b0778c52b3",
+   "model": "deepseek-chat",
+   "temperature": 0.9,
+   "chars": 21,
+   "cjk": 19,
+   "attempts": 1,
+   "lint": "ok",
+   "round": 11,
+   "sender": "D-11",
+   "group": "D",
+   "kind": "comment",
+   "visibility": "post",
+   "state": {
+    "belief": 0.18277,
+    "trust": 0.367251,
+    "valence": -0.098889,
+    "arousal": 0.328671,
+    "uncertainty": 0.275398,
+    "behavior": "feature_on"
+   },
+   "received": [
+    "B-2：「我还在观察。」"
+   ]
+  },
+  "pub_0057": {
+   "text": "这类传闻在匿名化链路没被独立审计前，我只会继续留意。",
+   "source": "llm",
+   "label": "Comment",
+   "template_text": "我还在观察。",
+   "prompt_sha256": "6ace53e231dbaccc",
+   "model": "deepseek-chat",
+   "temperature": 0.9,
+   "chars": 26,
+   "cjk": 24,
+   "attempts": 1,
+   "lint": "ok",
+   "round": 11,
+   "sender": "E-5",
+   "group": "E",
+   "kind": "comment",
+   "visibility": "post",
+   "state": {
+    "belief": 0.10636,
+    "trust": 0.439164,
+    "valence": -0.057052,
+    "arousal": 0.325924,
+    "uncertainty": 0.264905,
+    "behavior": "stay"
+   },
+   "received": []
+  },
+  "pub_0058": {
+   "text": "我的手环上传还开着，一直没敢关，心里总有点不踏实。",
+   "source": "llm",
+   "label": "Comment",
+   "template_text": "我还在观察。",
+   "prompt_sha256": "a106e49be4ca7af1",
+   "model": "deepseek-chat",
+   "temperature": 0.9,
+   "chars": 25,
+   "cjk": 22,
+   "attempts": 1,
+   "lint": "ok",
+   "round": 12,
+   "sender": "D-15",
+   "group": "D",
+   "kind": "comment",
+   "visibility": "post",
+   "state": {
+    "belief": 0.078013,
+    "trust": 0.375823,
+    "valence": -0.123921,
+    "arousal": 0.352445,
+    "uncertainty": 0.302172,
+    "behavior": "feature_on"
+   },
+   "received": [
+    "B-2：「我还在观察。」"
+   ]
+  },
+  "pub_0059": {
+   "text": "我的健康数据上传还开着，心里总有点不踏实，再观望下。",
+   "source": "llm",
+   "label": "Comment",
+   "template_text": "我还在观察。",
+   "prompt_sha256": "7aaedd4eb6caab32",
+   "model": "deepseek-chat",
+   "temperature": 0.9,
+   "chars": 26,
+   "cjk": 23,
+   "attempts": 1,
+   "lint": "ok",
+   "round": 12,
+   "sender": "D-16",
+   "group": "D",
+   "kind": "comment",
+   "visibility": "post",
+   "state": {
+    "belief": 0.168825,
+    "trust": 0.353426,
+    "valence": -0.083293,
+    "arousal": 0.289787,
+    "uncertainty": 0.332441,
+    "behavior": "feature_on"
+   },
+   "received": [
+    "B-2：「我还在观察。」"
+   ]
+  },
+  "pub_0060": {
+   "text": "我就看看我这手表，上传还开着呢。",
+   "source": "llm",
+   "label": "Comment",
+   "template_text": "我还在观察。",
+   "prompt_sha256": "2ea149ab336573f9",
+   "model": "deepseek-chat",
+   "temperature": 0.9,
+   "chars": 16,
+   "cjk": 14,
+   "attempts": 1,
+   "lint": "ok",
+   "round": 12,
+   "sender": "D-18",
+   "group": "D",
+   "kind": "comment",
+   "visibility": "post",
+   "state": {
+    "belief": 0.101082,
+    "trust": 0.21448,
+    "valence": 0.012472,
+    "arousal": 0.340075,
+    "uncertainty": 0.348065,
+    "behavior": "feature_on"
+   },
+   "received": [
+    "B-2：「我还在观察。」"
+   ]
+  },
+  "pub_0061": {
+   "text": "目前更值得关注的是匿名化链路有没有经过独立审计。",
+   "source": "llm",
+   "label": "Comment",
+   "template_text": "我还在观察。",
+   "prompt_sha256": "c2e8a799baa68529",
+   "model": "deepseek-chat",
+   "temperature": 0.9,
+   "chars": 24,
+   "cjk": 23,
+   "attempts": 1,
+   "lint": "ok",
+   "round": 12,
+   "sender": "E-3",
+   "group": "E",
+   "kind": "comment",
+   "visibility": "post",
+   "state": {
+    "belief": 0.142083,
+    "trust": 0.539098,
+    "valence": 0.007693,
+    "arousal": 0.309805,
+    "uncertainty": 0.304896,
+    "behavior": "stay"
+   },
+   "received": [
+    "D-15：「我还在观察。」"
+   ]
+  },
+  "pub_0062": {
+   "text": "匿名化链路和授权范围这块，我还是等独立审计的结论再下判断。",
+   "source": "llm",
+   "label": "Comment",
+   "template_text": "我还在观察。",
+   "prompt_sha256": "d9528cafe6d14de1",
+   "model": "deepseek-chat",
+   "temperature": 0.9,
+   "chars": 29,
+   "cjk": 27,
+   "attempts": 1,
+   "lint": "ok",
+   "round": 12,
+   "sender": "E-5",
+   "group": "E",
+   "kind": "comment",
+   "visibility": "post",
+   "state": {
+    "belief": 0.10636,
+    "trust": 0.439164,
+    "valence": -0.057052,
+    "arousal": 0.325924,
+    "uncertainty": 0.269666,
+    "behavior": "stay"
+   },
+   "received": []
+  },
+  "pub_0063": {
+   "text": "从数据链路看，手表监听这说法技术上根本站不住脚。",
+   "source": "llm",
+   "label": "Deny",
+   "template_text": "我认为这不是真的。",
+   "prompt_sha256": "fb9a63ba968fb4de",
+   "model": "deepseek-chat",
+   "temperature": 0.9,
+   "chars": 24,
+   "cjk": 22,
+   "attempts": 1,
+   "lint": "ok",
+   "round": 13,
+   "sender": "A-3",
+   "group": "A",
+   "kind": "comment",
+   "visibility": "post",
+   "state": {
+    "belief": 0.068129,
+    "trust": 0.660373,
+    "valence": -0.110376,
+    "arousal": 0.322665,
+    "uncertainty": 0.333303,
+    "behavior": "stay"
+   },
+   "received": [
+    "E-3：「我还在观察。」"
+   ]
+  },
+  "pub_0064": {
+   "text": "这波监听传闻热度不小，坐等官方回应。",
+   "source": "llm",
+   "label": "Comment",
+   "template_text": "我还在观察。",
+   "prompt_sha256": "e885a5e377974ade",
+   "model": "deepseek-chat",
+   "temperature": 0.9,
+   "chars": 18,
+   "cjk": 16,
+   "attempts": 1,
+   "lint": "ok",
+   "round": 13,
+   "sender": "B-1",
+   "group": "B",
+   "kind": "comment",
+   "visibility": "post",
+   "state": {
+    "belief": 0.228007,
+    "trust": 0.444751,
+    "valence": -0.032938,
+    "arousal": 0.342208,
+    "uncertainty": 0.322461,
+    "behavior": "stay"
+   },
+   "received": [
+    "E-3：「我还在观察。」"
+   ]
+  },
+  "pub_0065": {
+   "text": "这波监听传闻热度起得有点快，官方回应还没出，同行们都在等。",
+   "source": "llm",
+   "label": "Comment",
+   "template_text": "我还在观察。",
+   "prompt_sha256": "43e3b19abc9aa320",
+   "model": "deepseek-chat",
+   "temperature": 0.9,
+   "chars": 29,
+   "cjk": 26,
+   "attempts": 1,
+   "lint": "ok",
+   "round": 13,
+   "sender": "B-3",
+   "group": "B",
+   "kind": "comment",
+   "visibility": "post",
+   "state": {
+    "belief": 0.237345,
+    "trust": 0.454075,
+    "valence": -0.101133,
+    "arousal": 0.341366,
+    "uncertainty": 0.309164,
+    "behavior": "stay"
+   },
+   "received": []
+  },
+  "pub_0066": {
+   "text": "网友们先别急着带节奏，我在等官方回应。",
+   "source": "llm",
+   "label": "Comment",
+   "template_text": "我还在观察。",
+   "prompt_sha256": "d817be67f80bffce",
+   "model": "deepseek-chat",
+   "temperature": 0.9,
+   "chars": 19,
+   "cjk": 17,
+   "attempts": 1,
+   "lint": "ok",
+   "round": 13,
+   "sender": "B-6",
+   "group": "B",
+   "kind": "comment",
+   "visibility": "post",
+   "state": {
+    "belief": 0.076336,
+    "trust": 0.440568,
+    "valence": -0.013881,
+    "arousal": 0.349515,
+    "uncertainty": 0.311807,
+    "behavior": "stay"
+   },
+   "received": [
+    "B-1：「我还在观察。」"
+   ]
+  },
+  "pub_0067": {
+   "text": "网传“手表监听”与协议条款不符，公司会另行说明。",
+   "source": "llm",
+   "label": "Deny",
+   "template_text": "我认为这不是真的。",
+   "prompt_sha256": "16b4818e111a76ce",
+   "model": "deepseek-chat",
+   "temperature": 0.9,
+   "chars": 24,
+   "cjk": 20,
+   "attempts": 1,
+   "lint": "ok",
+   "round": 13,
+   "sender": "C-1",
+   "group": "C",
+   "kind": "comment",
+   "visibility": "post",
+   "state": {
+    "belief": 0.041097,
+    "trust": 0.557965,
+    "valence": 0.003865,
+    "arousal": 0.323888,
+    "uncertainty": 0.327222,
+    "behavior": "stay"
+   },
+   "received": [
+    "B-1：「我还在观察。」"
+   ]
+  },
+  "pub_0068": {
+   "text": "我的健康数据上传还开着，看这事后续再说。",
+   "source": "llm",
+   "label": "Comment",
+   "template_text": "我还在观察。",
+   "prompt_sha256": "3f780103a8fdf360",
+   "model": "deepseek-chat",
+   "temperature": 0.9,
+   "chars": 20,
+   "cjk": 18,
+   "attempts": 1,
+   "lint": "ok",
+   "round": 13,
+   "sender": "D-5",
+   "group": "D",
+   "kind": "comment",
+   "visibility": "post",
+   "state": {
+    "belief": 0.240373,
+    "trust": 0.402607,
+    "valence": -0.130094,
+    "arousal": 0.315652,
+    "uncertainty": 0.304933,
+    "behavior": "feature_on"
+   },
+   "received": [
+    "B-3：「我还在观察。」"
+   ]
+  },
+  "pub_0069": {
+   "text": "我的手表数据还在传，就等个说法。",
+   "source": "llm",
+   "label": "Comment",
+   "template_text": "我还在观察。",
+   "prompt_sha256": "89485ae765e04309",
+   "model": "deepseek-chat",
+   "temperature": 0.9,
+   "chars": 16,
+   "cjk": 14,
+   "attempts": 1,
+   "lint": "ok",
+   "round": 13,
+   "sender": "D-24",
+   "group": "D",
+   "kind": "comment",
+   "visibility": "post",
+   "state": {
+    "belief": 0.1354,
+    "trust": 0.311328,
+    "valence": -0.011317,
+    "arousal": 0.337033,
+    "uncertainty": 0.307911,
+    "behavior": "feature_on"
+   },
+   "received": [
+    "B-6：「我还在观察。」",
+    "C-1：「我认为这不是真的。」"
+   ]
+  },
+  "pub_0070": {
+   "text": "从数据链路看，协议里压根没有监听这条路径，别被带节奏。",
+   "source": "llm",
+   "label": "Deny",
+   "template_text": "我认为这不是真的。",
+   "prompt_sha256": "dd0ff217af52a4e7",
+   "model": "deepseek-chat",
+   "temperature": 0.9,
+   "chars": 27,
+   "cjk": 24,
+   "attempts": 1,
+   "lint": "ok",
+   "round": 14,
+   "sender": "A-5",
+   "group": "A",
+   "kind": "comment",
+   "visibility": "post",
+   "state": {
+    "belief": 0.038532,
+    "trust": 0.796178,
+    "valence": -0.036413,
+    "arousal": 0.328462,
+    "uncertainty": 0.274694,
+    "behavior": "stay"
+   },
+   "received": [
+    "B-1：「我还在观察。」",
+    "C-1：「我认为这不是真的。」"
+   ]
+  },
+  "pub_0071": {
+   "text": "网传的监听说法与协议条款不符，公司会跟进说明。",
+   "source": "llm",
+   "label": "Deny",
+   "template_text": "我认为这不是真的。",
+   "prompt_sha256": "84b556f2583369c3",
+   "model": "deepseek-chat",
+   "temperature": 0.9,
+   "chars": 23,
+   "cjk": 21,
+   "attempts": 1,
+   "lint": "ok",
+   "round": 14,
+   "sender": "C-1",
+   "group": "C",
+   "kind": "comment",
+   "visibility": "post",
+   "state": {
+    "belief": 0.034356,
+    "trust": 0.571465,
+    "valence": -0.075228,
+    "arousal": 0.351857,
+    "uncertainty": 0.294504,
+    "behavior": "stay"
+   },
+   "received": [
+    "B-1：「我还在观察。」"
+   ]
+  },
+  "pub_0072": {
+   "text": "网传监听说法与协议条款不符，公司会出声明说明。",
+   "source": "llm",
+   "label": "Deny",
+   "template_text": "我认为这不是真的。",
+   "prompt_sha256": "dab2702f4eba3531",
+   "model": "deepseek-chat",
+   "temperature": 0.9,
+   "chars": 23,
+   "cjk": 21,
+   "attempts": 1,
+   "lint": "ok",
+   "round": 14,
+   "sender": "C-2",
+   "group": "C",
+   "kind": "comment",
+   "visibility": "post",
+   "state": {
+    "belief": 0.090308,
+    "trust": 0.593946,
+    "valence": -0.082483,
+    "arousal": 0.29463,
+    "uncertainty": 0.319751,
+    "behavior": "stay"
+   },
+   "received": [
+    "B-1：「我还在观察。」",
+    "C-1：「我认为这不是真的。」"
+   ]
+  },
+  "pub_0073": {
+   "text": "我的手环上传还开着，心里有点发毛。",
+   "source": "llm",
+   "label": "Comment",
+   "template_text": "我还在观察。",
+   "prompt_sha256": "9358850268e4ca44",
+   "model": "deepseek-chat",
+   "temperature": 0.9,
+   "chars": 17,
+   "cjk": 15,
+   "attempts": 1,
+   "lint": "ok",
+   "round": 14,
+   "sender": "D-11",
+   "group": "D",
+   "kind": "comment",
+   "visibility": "post",
+   "state": {
+    "belief": 0.136762,
+    "trust": 0.407751,
+    "valence": -0.128068,
+    "arousal": 0.342527,
+    "uncertainty": 0.326644,
+    "behavior": "feature_on"
+   },
+   "received": [
+    "C-1：「我认为这不是真的。」"
+   ]
+  },
+  "pub_0074": {
+   "text": "我更在意匿名化链路能否经得起独立审计。",
+   "source": "llm",
+   "label": "Comment",
+   "template_text": "我还在观察。",
+   "prompt_sha256": "76fdcc5a3eea87dc",
+   "model": "deepseek-chat",
+   "temperature": 0.9,
+   "chars": 19,
+   "cjk": 18,
+   "attempts": 2,
+   "lint": "ok",
+   "round": 14,
+   "sender": "E-1",
+   "group": "E",
+   "kind": "comment",
+   "visibility": "post",
+   "state": {
+    "belief": 0.081384,
+    "trust": 0.535904,
+    "valence": -0.011705,
+    "arousal": 0.334166,
+    "uncertainty": 0.292268,
+    "behavior": "stay"
+   },
+   "received": [
+    "C-1：「我认为这不是真的。」"
+   ]
+  },
+  "pub_0075": {
+   "text": "网友们，这事热度挺高，就看公司怎么回应了。",
+   "source": "llm",
+   "label": "Comment",
+   "template_text": "我还在观察。",
+   "prompt_sha256": "25b11f3201ca0a33",
+   "model": "deepseek-chat",
+   "temperature": 0.9,
+   "chars": 21,
+   "cjk": 18,
+   "attempts": 1,
+   "lint": "ok",
+   "round": 15,
+   "sender": "B-1",
+   "group": "B",
+   "kind": "comment",
+   "visibility": "post",
+   "state": {
+    "belief": 0.184834,
+    "trust": 0.471751,
+    "valence": -0.048515,
+    "arousal": 0.353606,
+    "uncertainty": 0.389951,
+    "behavior": "stay"
+   },
+   "received": [
+    "C-1：「我认为这不是真的。」"
+   ]
+  },
+  "pub_0076": {
+   "text": "这波热度先看着，我只等官方怎么回应。",
+   "source": "llm",
+   "label": "Comment",
+   "template_text": "我还在观察。",
+   "prompt_sha256": "19d8f9ba5a533222",
+   "model": "deepseek-chat",
+   "temperature": 0.9,
+   "chars": 18,
+   "cjk": 16,
+   "attempts": 1,
+   "lint": "ok",
+   "round": 15,
+   "sender": "B-6",
+   "group": "B",
+   "kind": "comment",
+   "visibility": "post",
+   "state": {
+    "belief": 0.057576,
+    "trust": 0.467568,
+    "valence": -0.099761,
+    "arousal": 0.319979,
+    "uncertainty": 0.362269,
+    "behavior": "stay"
+   },
+   "received": [
+    "B-1：「我还在观察。」"
+   ]
+  },
+  "pub_0077": {
+   "text": "手表端根本没麦克风监听链路，别被这说法带跑。",
+   "source": "llm",
+   "label": "Deny",
+   "template_text": "我认为这不是真的。",
+   "prompt_sha256": "e1203e3d0d872b85",
+   "model": "deepseek-chat",
+   "temperature": 0.9,
+   "chars": 22,
+   "cjk": 20,
+   "attempts": 1,
+   "lint": "ok",
+   "round": 16,
+   "sender": "A-3",
+   "group": "A",
+   "kind": "comment",
+   "visibility": "post",
+   "state": {
+    "belief": 0.043174,
+    "trust": 0.687373,
+    "valence": -0.054492,
+    "arousal": 0.325822,
+    "uncertainty": 0.30418,
+    "behavior": "stay"
+   },
+   "received": [
+    "B-1：「我还在观察。」"
+   ]
+  },
+  "pub_0078": {
+   "text": "这波监听爆料热度上来了，就等官方回应了。",
+   "source": "llm",
+   "label": "Comment",
+   "template_text": "我还在观察。",
+   "prompt_sha256": "17ff599e46d0a7a8",
+   "model": "deepseek-chat",
+   "temperature": 0.9,
+   "chars": 20,
+   "cjk": 18,
+   "attempts": 1,
+   "lint": "ok",
+   "round": 16,
+   "sender": "B-1",
+   "group": "B",
+   "kind": "comment",
+   "visibility": "post",
+   "state": {
+    "belief": 0.165201,
+    "trust": 0.485251,
+    "valence": -0.020407,
+    "arousal": 0.338508,
+    "uncertainty": 0.259283,
+    "behavior": "stay"
+   },
+   "received": []
+  },
+  "pub_0079": {
+   "text": "这波热度带得有点急，官方回应还没出来呢。",
+   "source": "llm",
+   "label": "Comment",
+   "template_text": "我还在观察。",
+   "prompt_sha256": "0e46e2716a6d1ec7",
+   "model": "deepseek-chat",
+   "temperature": 0.9,
+   "chars": 20,
+   "cjk": 18,
+   "attempts": 1,
+   "lint": "ok",
+   "round": 16,
+   "sender": "B-3",
+   "group": "B",
+   "kind": "comment",
+   "visibility": "post",
+   "state": {
+    "belief": 0.087108,
+    "trust": 0.494575,
+    "valence": -0.144779,
+    "arousal": 0.314766,
+    "uncertainty": 0.335454,
+    "behavior": "stay"
+   },
+   "received": [
+    "B-1：「我还在观察。」"
+   ]
+  },
+  "pub_0080": {
+   "text": "这类说法与协议条款不符，请大家以公司正式声明为准。",
+   "source": "llm",
+   "label": "Deny",
+   "template_text": "我认为这不是真的。",
+   "prompt_sha256": "4e5c3bc1d0c3f7ad",
+   "model": "deepseek-chat",
+   "temperature": 0.9,
+   "chars": 25,
+   "cjk": 23,
+   "attempts": 1,
+   "lint": "ok",
+   "round": 16,
+   "sender": "C-1",
+   "group": "C",
+   "kind": "comment",
+   "visibility": "post",
+   "state": {
+    "belief": 0.034356,
+    "trust": 0.571465,
+    "valence": -0.051791,
+    "arousal": 0.337937,
+    "uncertainty": 0.316655,
+    "behavior": "stay"
+   },
+   "received": [
+    "B-1：「我还在观察。」"
+   ]
+  },
+  "pub_0081": {
+   "text": "我的手环上传还开着，心里总有点发毛。",
+   "source": "llm",
+   "label": "Comment",
+   "template_text": "我还在观察。",
+   "prompt_sha256": "e075991860b279ae",
+   "model": "deepseek-chat",
+   "temperature": 0.9,
+   "chars": 18,
+   "cjk": 16,
+   "attempts": 1,
+   "lint": "ok",
+   "round": 16,
+   "sender": "D-16",
+   "group": "D",
+   "kind": "comment",
+   "visibility": "post",
+   "state": {
+    "belief": 0.136586,
+    "trust": 0.393926,
+    "valence": 0.001002,
+    "arousal": 0.346058,
+    "uncertainty": 0.328335,
+    "behavior": "feature_on"
+   },
+   "received": [
+    "B-1：「我还在观察。」"
+   ]
+  },
+  "pub_0082": {
+   "text": "目前我更关注匿名化链路是否经独立审计。",
+   "source": "llm",
+   "label": "Comment",
+   "template_text": "我还在观察。",
+   "prompt_sha256": "751f24bae37dd609",
+   "model": "deepseek-chat",
+   "temperature": 0.9,
+   "chars": 19,
+   "cjk": 18,
+   "attempts": 1,
+   "lint": "ok",
+   "round": 16,
+   "sender": "E-2",
+   "group": "E",
+   "kind": "comment",
+   "visibility": "post",
+   "state": {
+    "belief": 0.034988,
+    "trust": 0.525424,
+    "valence": -0.048286,
+    "arousal": 0.343521,
+    "uncertainty": 0.312197,
+    "behavior": "stay"
+   },
+   "received": [
+    "A-3：「我认为这不是真的。」",
+    "B-1：「我还在观察。」"
+   ]
+  },
+  "pub_0083": {
+   "text": "协议里写的是匿名化上传，数据链路走不到监听那步，别被带节奏。",
+   "source": "llm",
+   "label": "Deny",
+   "template_text": "我认为这不是真的。",
+   "prompt_sha256": "9882f416b7df2e77",
+   "model": "deepseek-chat",
+   "temperature": 0.9,
+   "chars": 30,
+   "cjk": 27,
+   "attempts": 1,
+   "lint": "ok",
+   "round": 17,
+   "sender": "A-3",
+   "group": "A",
+   "kind": "comment",
+   "visibility": "post",
+   "state": {
+    "belief": 0.033365,
+    "trust": 0.700873,
+    "valence": -0.098222,
+    "arousal": 0.318955,
+    "uncertainty": 0.261626,
+    "behavior": "stay"
+   },
+   "received": [
+    "B-1：「我还在观察。」",
+    "C-1：「我认为这不是真的。」"
+   ]
+  },
+  "pub_0084": {
+   "text": "协议里数据只是匿名上传做算法，链路根本不支持监听。",
+   "source": "llm",
+   "label": "Deny",
+   "template_text": "我认为这不是真的。",
+   "prompt_sha256": "0d32f48b5748f8e2",
+   "model": "deepseek-chat",
+   "temperature": 0.9,
+   "chars": 25,
+   "cjk": 23,
+   "attempts": 2,
+   "lint": "ok",
+   "round": 17,
+   "sender": "A-5",
+   "group": "A",
+   "kind": "comment",
+   "visibility": "post",
+   "state": {
+    "belief": 0.030538,
+    "trust": 0.809678,
+    "valence": -0.044616,
+    "arousal": 0.333563,
+    "uncertainty": 0.273684,
+    "behavior": "stay"
+   },
+   "received": [
+    "B-1：「我还在观察。」",
+    "C-1：「我认为这不是真的。」"
+   ]
+  },
+  "pub_0085": {
+   "text": "网传的监听说法并无协议依据，公司口径很一致，大家不必被带节奏。",
+   "source": "llm",
+   "label": "Deny",
+   "template_text": "我认为这不是真的。",
+   "prompt_sha256": "131dafebb0febae7",
+   "model": "deepseek-chat",
+   "temperature": 0.9,
+   "chars": 31,
+   "cjk": 28,
+   "attempts": 1,
+   "lint": "ok",
+   "round": 17,
+   "sender": "C-2",
+   "group": "C",
+   "kind": "comment",
+   "visibility": "post",
+   "state": {
+    "belief": 0.052253,
+    "trust": 0.607446,
+    "valence": -0.046718,
+    "arousal": 0.348197,
+    "uncertainty": 0.292669,
+    "behavior": "stay"
+   },
+   "received": [
+    "A-5：「我认为这不是真的。」"
+   ]
+  },
+  "pub_0086": {
+   "text": "我的手表上传还开着，心里有点别扭。",
+   "source": "llm",
+   "label": "Comment",
+   "template_text": "我还在观察。",
+   "prompt_sha256": "455f3f954fc52bd3",
+   "model": "deepseek-chat",
+   "temperature": 0.9,
+   "chars": 17,
+   "cjk": 15,
+   "attempts": 1,
+   "lint": "ok",
+   "round": 17,
+   "sender": "D-22",
+   "group": "D",
+   "kind": "comment",
+   "visibility": "post",
+   "state": {
+    "belief": 0.116781,
+    "trust": 0.322766,
+    "valence": -0.021558,
+    "arousal": 0.323654,
+    "uncertainty": 0.309135,
+    "behavior": "feature_on"
+   },
+   "received": [
+    "C-2：「我认为这不是真的。」"
+   ]
+  },
+  "pub_0087": {
+   "text": "匿名化链路到底怎么走，我在等独立审计的说法。",
+   "source": "llm",
+   "label": "Comment",
+   "template_text": "我还在观察。",
+   "prompt_sha256": "a5925239ceb94b00",
+   "model": "deepseek-chat",
+   "temperature": 0.9,
+   "chars": 22,
+   "cjk": 20,
+   "attempts": 1,
+   "lint": "ok",
+   "round": 17,
+   "sender": "E-4",
+   "group": "E",
+   "kind": "comment",
+   "visibility": "post",
+   "state": {
+    "belief": 0.060147,
+    "trust": 0.530322,
+    "valence": -0.004745,
+    "arousal": 0.302026,
+    "uncertainty": 0.274456,
+    "behavior": "stay"
+   },
+   "received": [
+    "A-3：「我认为这不是真的。」"
+   ]
+  },
+  "pub_0088": {
+   "text": "官方回应还没落地，这波热度能烧多久，网友们等着看吧。",
+   "source": "llm",
+   "label": "Comment",
+   "template_text": "我还在观察。",
+   "prompt_sha256": "49fe2702f84e8df0",
+   "model": "deepseek-chat",
+   "temperature": 0.9,
+   "chars": 26,
+   "cjk": 23,
+   "attempts": 1,
+   "lint": "ok",
+   "round": 18,
+   "sender": "B-2",
+   "group": "B",
+   "kind": "comment",
+   "visibility": "post",
+   "state": {
+    "belief": 0.022781,
+    "trust": 0.458702,
+    "valence": -0.041982,
+    "arousal": 0.290527,
+    "uncertainty": 0.321003,
+    "behavior": "stay"
+   },
+   "received": [
+    "A-5：「我认为这不是真的。」"
+   ]
+  },
+  "pub_0089": {
+   "text": "这波热度来得快，网友们盯紧官方回应。",
+   "source": "llm",
+   "label": "Comment",
+   "template_text": "我还在观察。",
+   "prompt_sha256": "4beae5c87f22fe9c",
+   "model": "deepseek-chat",
+   "temperature": 0.9,
+   "chars": 18,
+   "cjk": 16,
+   "attempts": 1,
+   "lint": "ok",
+   "round": 18,
+   "sender": "B-5",
+   "group": "B",
+   "kind": "comment",
+   "visibility": "post",
+   "state": {
+    "belief": 0.120129,
+    "trust": 0.368464,
+    "valence": -0.041124,
+    "arousal": 0.32061,
+    "uncertainty": 0.309652,
+    "behavior": "stay"
+   },
+   "received": [
+    "C-2：「我认为这不是真的。」",
+    "E-4：「我还在观察。」"
+   ]
+  },
+  "pub_0090": {
+   "text": "我的手环上传还开着，心里有点发毛。",
+   "source": "llm",
+   "label": "Comment",
+   "template_text": "我还在观察。",
+   "prompt_sha256": "6e454f757d958e67",
+   "model": "deepseek-chat",
+   "temperature": 0.9,
+   "chars": 17,
+   "cjk": 15,
+   "attempts": 1,
+   "lint": "ok",
+   "round": 18,
+   "sender": "D-22",
+   "group": "D",
+   "kind": "comment",
+   "visibility": "post",
+   "state": {
+    "belief": 0.080333,
+    "trust": 0.322766,
+    "valence": -0.073042,
+    "arousal": 0.339202,
+    "uncertainty": 0.382038,
+    "behavior": "feature_on"
+   },
+   "received": [
+    "B-2：「我还在观察。」"
+   ]
+  },
+  "pub_0091": {
+   "text": "目前没看到支持监听说的证据，先别被带节奏。",
+   "source": "llm",
+   "label": "Deny",
+   "template_text": "我认为这不是真的。",
+   "prompt_sha256": "4ccc570a1a272364",
+   "model": "deepseek-chat",
+   "temperature": 0.9,
+   "chars": 21,
+   "cjk": 19,
+   "attempts": 1,
+   "lint": "ok",
+   "round": 18,
+   "sender": "E-3",
+   "group": "E",
+   "kind": "comment",
+   "visibility": "post",
+   "state": {
+    "belief": 0.047427,
+    "trust": 0.606598,
+    "valence": -0.147277,
+    "arousal": 0.385628,
+    "uncertainty": 0.337793,
+    "behavior": "stay"
+   },
+   "received": [
+    "B-2：「我还在观察。」"
+   ]
+  },
+  "pub_0092": {
+   "text": "目前来看，这类议题关键还是匿名化链路能否经得起独立审计。",
+   "source": "llm",
+   "label": "Comment",
+   "template_text": "我还在观察。",
+   "prompt_sha256": "9b4cf51f11b4e381",
+   "model": "deepseek-chat",
+   "temperature": 0.9,
+   "chars": 28,
+   "cjk": 26,
+   "attempts": 1,
+   "lint": "ok",
+   "round": 18,
+   "sender": "E-6",
+   "group": "E",
+   "kind": "comment",
+   "visibility": "post",
+   "state": {
+    "belief": 0.009176,
+    "trust": 0.547143,
+    "valence": 0.019994,
+    "arousal": 0.324401,
+    "uncertainty": 0.336182,
+    "behavior": "stay"
+   },
+   "received": [
+    "B-5：「我还在观察。」",
+    "E-3：「我认为这不是真的。」"
+   ]
+  },
+  "pub_0093": {
+   "text": "协议里就是匿名上传做优化，监听这说法技术上站不住。",
+   "source": "llm",
+   "label": "Deny",
+   "template_text": "我认为这不是真的。",
+   "prompt_sha256": "a15f665749a56af4",
+   "model": "deepseek-chat",
+   "temperature": 0.9,
+   "chars": 25,
+   "cjk": 23,
+   "attempts": 2,
+   "lint": "ok",
+   "round": 19,
+   "sender": "A-1",
+   "group": "A",
+   "kind": "comment",
+   "visibility": "post",
+   "state": {
+    "belief": 0.003995,
+    "trust": 0.794173,
+    "valence": -0.104421,
+    "arousal": 0.307393,
+    "uncertainty": 0.28457,
+    "behavior": "stay"
+   },
+   "received": [
+    "B-2：「我还在观察。」"
+   ]
+  },
+  "pub_0094": {
+   "text": "这传闻从数据链路看就讲不通，别被带节奏。",
+   "source": "llm",
+   "label": "Deny",
+   "template_text": "我认为这不是真的。",
+   "prompt_sha256": "907a069d982b617a",
+   "model": "deepseek-chat",
+   "temperature": 0.9,
+   "chars": 20,
+   "cjk": 18,
+   "attempts": 1,
+   "lint": "ok",
+   "round": 19,
+   "sender": "A-2",
+   "group": "A",
+   "kind": "comment",
+   "visibility": "post",
+   "state": {
+    "belief": 0.014898,
+    "trust": 0.77338,
+    "valence": -0.071093,
+    "arousal": 0.360161,
+    "uncertainty": 0.241453,
+    "behavior": "stay"
+   },
+   "received": [
+    "B-2：「我还在观察。」"
+   ]
+  },
+  "pub_0095": {
+   "text": "协议写的是匿名上传做优化，监听在技术上站不住脚。",
+   "source": "llm",
+   "label": "Deny",
+   "template_text": "我认为这不是真的。",
+   "prompt_sha256": "352449965751459d",
+   "model": "deepseek-chat",
+   "temperature": 0.9,
+   "chars": 24,
+   "cjk": 22,
+   "attempts": 2,
+   "lint": "ok",
+   "round": 19,
+   "sender": "A-5",
+   "group": "A",
+   "kind": "comment",
+   "visibility": "post",
+   "state": {
+    "belief": 0.016117,
+    "trust": 0.809678,
+    "valence": -0.036422,
+    "arousal": 0.319528,
+    "uncertainty": 0.353088,
+    "behavior": "stay"
+   },
+   "received": [
+    "B-2：「我还在观察。」"
+   ]
+  },
+  "pub_0096": {
+   "text": "协议里写的是匿名化上传，链路上压根没有监听这条道，别被带节奏。",
+   "source": "llm",
+   "label": "Deny",
+   "template_text": "我认为这不是真的。",
+   "prompt_sha256": "c547350e4881d55b",
+   "model": "deepseek-chat",
+   "temperature": 0.9,
+   "chars": 31,
+   "cjk": 28,
+   "attempts": 1,
+   "lint": "ok",
+   "round": 19,
+   "sender": "A-6",
+   "group": "A",
+   "kind": "comment",
+   "visibility": "post",
+   "state": {
+    "belief": 0.00617,
+    "trust": 0.649635,
+    "valence": 0.002016,
+    "arousal": 0.348673,
+    "uncertainty": 0.296953,
+    "behavior": "stay"
+   },
+   "received": [
+    "A-1：「我认为这不是真的。」"
+   ]
+  },
+  "pub_0097": {
+   "text": "这事热度能撑几天，等官方回应出来再看，网友们别急着带节奏。",
+   "source": "llm",
+   "label": "Comment",
+   "template_text": "我还在观察。",
+   "prompt_sha256": "01fd31e9f2087541",
+   "model": "deepseek-chat",
+   "temperature": 0.9,
+   "chars": 29,
+   "cjk": 26,
+   "attempts": 1,
+   "lint": "ok",
+   "round": 19,
+   "sender": "B-3",
+   "group": "B",
+   "kind": "comment",
+   "visibility": "post",
+   "state": {
+    "belief": 0.028352,
+    "trust": 0.508075,
+    "valence": -0.083631,
+    "arousal": 0.347911,
+    "uncertainty": 0.295659,
+    "behavior": "stay"
+   },
+   "received": [
+    "A-2：「我认为这不是真的。」"
+   ]
+  },
+  "pub_0098": {
+   "text": "目前来看，我在等匿名化链路有没有独立审计的说明。",
+   "source": "llm",
+   "label": "Comment",
+   "template_text": "我还在观察。",
+   "prompt_sha256": "7329a390aa0f5c84",
+   "model": "deepseek-chat",
+   "temperature": 0.9,
+   "chars": 24,
+   "cjk": 22,
+   "attempts": 1,
+   "lint": "ok",
+   "round": 19,
+   "sender": "E-5",
+   "group": "E",
+   "kind": "comment",
+   "visibility": "post",
+   "state": {
+    "belief": 0.015937,
+    "trust": 0.506664,
+    "valence": -0.07039,
+    "arousal": 0.329588,
+    "uncertainty": 0.319115,
+    "behavior": "stay"
+   },
+   "received": [
+    "A-5：「我认为这不是真的。」",
+    "B-3：「我还在观察。」"
+   ]
+  },
+  "pub_0099": {
+   "text": "这波监听爆料热搜挺足，我就等官方怎么回应。",
+   "source": "llm",
+   "label": "Comment",
+   "template_text": "我还在观察。",
+   "prompt_sha256": "136b70460924ff14",
+   "model": "deepseek-chat",
+   "temperature": 0.9,
+   "chars": 21,
+   "cjk": 19,
+   "attempts": 1,
+   "lint": "ok",
+   "round": 20,
+   "sender": "B-1",
+   "group": "B",
+   "kind": "comment",
+   "visibility": "post",
+   "state": {
+    "belief": 0.053035,
+    "trust": 0.498751,
+    "valence": -0.030822,
+    "arousal": 0.32697,
+    "uncertainty": 0.33079,
+    "behavior": "stay"
+   },
+   "received": [
+    "B-3：「我还在观察。」"
+   ]
+  },
+  "pub_0100": {
+   "text": "我的手环数据还开着，心里总有点不踏实。",
+   "source": "llm",
+   "label": "Comment",
+   "template_text": "我还在观察。",
+   "prompt_sha256": "75bef989364d4169",
+   "model": "deepseek-chat",
+   "temperature": 0.9,
+   "chars": 19,
+   "cjk": 17,
+   "attempts": 1,
+   "lint": "ok",
+   "round": 20,
+   "sender": "D-9",
+   "group": "D",
+   "kind": "comment",
+   "visibility": "post",
+   "state": {
+    "belief": 0.013482,
+    "trust": 0.468991,
+    "valence": -0.080479,
+    "arousal": 0.326796,
+    "uncertainty": 0.342357,
+    "behavior": "feature_on"
+   },
+   "received": [
+    "B-1：「我还在观察。」"
+   ]
+  },
+  "pub_0101": {
+   "text": "我的手表上传还开着，心里总有点发毛。",
+   "source": "llm",
+   "label": "Comment",
+   "template_text": "我还在观察。",
+   "prompt_sha256": "40064c12f20aa8d6",
+   "model": "deepseek-chat",
+   "temperature": 0.9,
+   "chars": 18,
+   "cjk": 16,
+   "attempts": 1,
+   "lint": "ok",
+   "round": 20,
+   "sender": "D-23",
+   "group": "D",
+   "kind": "comment",
+   "visibility": "post",
+   "state": {
+    "belief": 0.023999,
+    "trust": 0.343428,
+    "valence": 0.005128,
+    "arousal": 0.306618,
+    "uncertainty": 0.264148,
+    "behavior": "feature_on"
+   },
+   "received": [
+    "B-1：「我还在观察。」"
+   ]
+  },
+  "pub_0102": {
+   "text": "目前来看监听说不成立，匿名化链路该等独立审计再定结论。",
+   "source": "llm",
+   "label": "Deny",
+   "template_text": "我认为这不是真的。",
+   "prompt_sha256": "bec944edd676c02a",
+   "model": "deepseek-chat",
+   "temperature": 0.9,
+   "chars": 27,
+   "cjk": 25,
+   "attempts": 1,
+   "lint": "ok",
+   "round": 20,
+   "sender": "E-1",
+   "group": "E",
+   "kind": "comment",
+   "visibility": "post",
+   "state": {
+    "belief": 0.018983,
+    "trust": 0.562904,
+    "valence": -0.040152,
+    "arousal": 0.30983,
+    "uncertainty": 0.311424,
+    "behavior": "stay"
+   },
+   "received": [
+    "B-1：「我还在观察。」"
+   ]
+  },
+  "pub_0103": {
+   "text": "协议里匿名上传只为算法优化，监听一说技术上站不住，别被带节奏。",
+   "source": "llm",
+   "label": "Deny",
+   "template_text": "我认为这不是真的。",
+   "prompt_sha256": "9f2d8e37e32f3dc9",
+   "model": "deepseek-chat",
+   "temperature": 0.9,
+   "chars": 31,
+   "cjk": 28,
+   "attempts": 2,
+   "lint": "ok",
+   "round": 21,
+   "sender": "A-1",
+   "group": "A",
+   "kind": "comment",
+   "visibility": "post",
+   "state": {
+    "belief": 0.003995,
+    "trust": 0.794173,
+    "valence": -0.190549,
+    "arousal": 0.329453,
+    "uncertainty": 0.299767,
+    "behavior": "stay"
+   },
+   "received": [
+    "B-1：「我还在观察。」"
+   ]
+  },
+  "pub_0104": {
+   "text": "这波热度我先盯着，坐等官方回应和信源开口。",
+   "source": "llm",
+   "label": "Comment",
+   "template_text": "我还在观察。",
+   "prompt_sha256": "511de3bf0a70ec37",
+   "model": "deepseek-chat",
+   "temperature": 0.9,
+   "chars": 21,
+   "cjk": 19,
+   "attempts": 1,
+   "lint": "ok",
+   "round": 21,
+   "sender": "B-2",
+   "group": "B",
+   "kind": "comment",
+   "visibility": "post",
+   "state": {
+    "belief": 0.005944,
+    "trust": 0.458702,
+    "valence": -0.068187,
+    "arousal": 0.340058,
+    "uncertainty": 0.302848,
+    "behavior": "stay"
+   },
+   "received": [
+    "B-1：「我还在观察。」"
+   ]
+  },
+  "pub_0105": {
+   "text": "这波热度我盯着，官方回应还没来，网友们先别急着带节奏。",
+   "source": "llm",
+   "label": "Comment",
+   "template_text": "我还在观察。",
+   "prompt_sha256": "9345d662ef981a4a",
+   "model": "deepseek-chat",
+   "temperature": 0.9,
+   "chars": 27,
+   "cjk": 24,
+   "attempts": 1,
+   "lint": "ok",
+   "round": 21,
+   "sender": "B-3",
+   "group": "B",
+   "kind": "comment",
+   "visibility": "post",
+   "state": {
+    "belief": 0.013379,
+    "trust": 0.508075,
+    "valence": -0.049374,
+    "arousal": 0.323055,
+    "uncertainty": 0.311954,
+    "behavior": "stay"
+   },
+   "received": [
+    "A-1：「我认为这不是真的。」",
+    "B-2：「我还在观察。」"
+   ]
+  },
+  "pub_0106": {
+   "text": "这波监听风声热度不小，官方回应还没出来，我先盯着。",
+   "source": "llm",
+   "label": "Comment",
+   "template_text": "我还在观察。",
+   "prompt_sha256": "8e5511a4027690de",
+   "model": "deepseek-chat",
+   "temperature": 0.9,
+   "chars": 25,
+   "cjk": 22,
+   "attempts": 1,
+   "lint": "ok",
+   "round": 21,
+   "sender": "B-4",
+   "group": "B",
+   "kind": "comment",
+   "visibility": "post",
+   "state": {
+    "belief": 0.007062,
+    "trust": 0.487867,
+    "valence": -0.186921,
+    "arousal": 0.330784,
+    "uncertainty": 0.279231,
+    "behavior": "stay"
+   },
+   "received": [
+    "B-2：「我还在观察。」"
+   ]
+  },
+  "pub_0107": {
+   "text": "目前我更关注匿名化链路的独立审计进展。",
+   "source": "llm",
+   "label": "Comment",
+   "template_text": "我还在观察。",
+   "prompt_sha256": "c49f6dd38189fb97",
+   "model": "deepseek-chat",
+   "temperature": 0.9,
+   "chars": 19,
+   "cjk": 18,
+   "attempts": 1,
+   "lint": "ok",
+   "round": 21,
+   "sender": "E-2",
+   "group": "E",
+   "kind": "comment",
+   "visibility": "post",
+   "state": {
+    "belief": 0.004448,
+    "trust": 0.538924,
+    "valence": -0.033533,
+    "arousal": 0.3218,
+    "uncertainty": 0.261003,
+    "behavior": "stay"
+   },
+   "received": [
+    "B-2：「我还在观察。」"
+   ]
+  },
+  "pub_0108": {
+   "text": "从协议条款和数据链路看，监听这说法站不住脚，别被带节奏。",
+   "source": "llm",
+   "label": "Deny",
+   "template_text": "我认为这不是真的。",
+   "prompt_sha256": "a23debcc5242efcc",
+   "model": "deepseek-chat",
+   "temperature": 0.9,
+   "chars": 28,
+   "cjk": 25,
+   "attempts": 1,
+   "lint": "ok",
+   "round": 22,
+   "sender": "A-3",
+   "group": "A",
+   "kind": "comment",
+   "visibility": "post",
+   "state": {
+    "belief": 0.001461,
+    "trust": 0.714373,
+    "valence": -0.078596,
+    "arousal": 0.33318,
+    "uncertainty": 0.316295,
+    "behavior": "stay"
+   },
+   "received": [
+    "A-1：「我认为这不是真的。」",
+    "B-2：「我还在观察。」"
+   ]
+  },
+  "pub_0109": {
+   "text": "从数据链路看，监听这说法技术上站不住脚。",
+   "source": "llm",
+   "label": "Deny",
+   "template_text": "我认为这不是真的。",
+   "prompt_sha256": "c240cb55ab65ca3a",
+   "model": "deepseek-chat",
+   "temperature": 0.9,
+   "chars": 20,
+   "cjk": 18,
+   "attempts": 1,
+   "lint": "ok",
+   "round": 22,
+   "sender": "A-4",
+   "group": "A",
+   "kind": "comment",
+   "visibility": "post",
+   "state": {
+    "belief": 0.002986,
+    "trust": 0.769309,
+    "valence": -0.047203,
+    "arousal": 0.27841,
+    "uncertainty": 0.263845,
+    "behavior": "stay"
+   },
+   "received": [
+    "A-1：「我认为这不是真的。」",
+    "B-2：「我还在观察。」"
+   ]
+  },
+  "pub_0110": {
+   "text": "这波热度起得快，等官方回应吧，网友们先别急着带节奏。",
+   "source": "llm",
+   "label": "Comment",
+   "template_text": "我还在观察。",
+   "prompt_sha256": "623d9717a5e55759",
+   "model": "deepseek-chat",
+   "temperature": 0.9,
+   "chars": 26,
+   "cjk": 23,
+   "attempts": 1,
+   "lint": "ok",
+   "round": 22,
+   "sender": "B-3",
+   "group": "B",
+   "kind": "comment",
+   "visibility": "post",
+   "state": {
+    "belief": 0.005015,
+    "trust": 0.521575,
+    "valence": -0.072105,
+    "arousal": 0.336485,
+    "uncertainty": 0.369273,
+    "behavior": "stay"
+   },
+   "received": [
+    "A-3：「我认为这不是真的。」"
+   ]
+  },
+  "pub_0111": {
+   "text": "热度还没起来，我还在等官方回应。",
+   "source": "llm",
+   "label": "Comment",
+   "template_text": "我还在观察。",
+   "prompt_sha256": "3924bc9dbd05819a",
+   "model": "deepseek-chat",
+   "temperature": 0.9,
+   "chars": 16,
+   "cjk": 14,
+   "attempts": 1,
+   "lint": "ok",
+   "round": 22,
+   "sender": "B-6",
+   "group": "B",
+   "kind": "comment",
+   "visibility": "post",
+   "state": {
+    "belief": 0.001976,
+    "trust": 0.508068,
+    "valence": 0.071523,
+    "arousal": 0.321803,
+    "uncertainty": 0.276422,
+    "behavior": "stay"
+   },
+   "received": [
+    "A-4：「我认为这不是真的。」",
+    "B-3：「我还在观察。」"
+   ]
+  },
+  "pub_0112": {
+   "text": "公司声明已明确，协议条款合规，网传说法与事实不符。",
+   "source": "llm",
+   "label": "Deny",
+   "template_text": "我认为这不是真的。",
+   "prompt_sha256": "94538150d7fc5adb",
+   "model": "deepseek-chat",
+   "temperature": 0.9,
+   "chars": 25,
+   "cjk": 22,
+   "attempts": 1,
+   "lint": "ok",
+   "round": 22,
+   "sender": "C-3",
+   "group": "C",
+   "kind": "comment",
+   "visibility": "post",
+   "state": {
+    "belief": 0.002412,
+    "trust": 0.653714,
+    "valence": -0.052834,
+    "arousal": 0.33221,
+    "uncertainty": 0.279696,
+    "behavior": "stay"
+   },
+   "received": [
+    "A-3：「我认为这不是真的。」",
+    "B-3：「我还在观察。」"
+   ]
+  },
+  "pub_0113": {
+   "text": "这条我只当行业动态围观，更在意匿名化链路后续怎么被独立核实。",
+   "source": "llm",
+   "label": "Comment",
+   "template_text": "我还在观察。",
+   "prompt_sha256": "c5bb089e5cb3d03b",
+   "model": "deepseek-chat",
+   "temperature": 0.9,
+   "chars": 30,
+   "cjk": 28,
+   "attempts": 1,
+   "lint": "ok",
+   "round": 22,
+   "sender": "E-2",
+   "group": "E",
+   "kind": "comment",
+   "visibility": "post",
+   "state": {
+    "belief": 0.001941,
+    "trust": 0.552424,
+    "valence": -0.097672,
+    "arousal": 0.318191,
+    "uncertainty": 0.327701,
+    "behavior": "stay"
+   },
+   "received": [
+    "A-4：「我认为这不是真的。」",
+    "B-3：「我还在观察。」"
+   ]
+  },
+  "pub_0114": {
+   "text": "目前我更在意匿名化链路是否经得起第三方独立审计。",
+   "source": "llm",
+   "label": "Comment",
+   "template_text": "我还在观察。",
+   "prompt_sha256": "5935074f3512f220",
+   "model": "deepseek-chat",
+   "temperature": 0.9,
+   "chars": 24,
+   "cjk": 23,
+   "attempts": 1,
+   "lint": "ok",
+   "round": 22,
+   "sender": "E-4",
+   "group": "E",
+   "kind": "comment",
+   "visibility": "post",
+   "state": {
+    "belief": 0.049884,
+    "trust": 0.543822,
+    "valence": -0.063415,
+    "arousal": 0.277521,
+    "uncertainty": 0.302898,
+    "behavior": "stay"
+   },
+   "received": [
+    "B-3：「我还在观察。」",
+    "C-3：「我认为这不是真的。」"
+   ]
+  },
+  "pub_0115": {
+   "text": "从协议和数据链路看，监听这说法技术上根本站不住脚。",
+   "source": "llm",
+   "label": "Deny",
+   "template_text": "我认为这不是真的。",
+   "prompt_sha256": "23cafb427754f49b",
+   "model": "deepseek-chat",
+   "temperature": 0.9,
+   "chars": 25,
+   "cjk": 23,
+   "attempts": 1,
+   "lint": "ok",
+   "round": 23,
+   "sender": "A-2",
+   "group": "A",
+   "kind": "comment",
+   "visibility": "post",
+   "state": {
+    "belief": 0.007322,
+    "trust": 0.81388,
+    "valence": -0.075211,
+    "arousal": 0.300729,
+    "uncertainty": 0.327718,
+    "behavior": "stay"
+   },
+   "received": [
+    "B-3：「我还在观察。」",
+    "C-3：「我认为这不是真的。」"
+   ]
+  },
+  "pub_0116": {
+   "text": "这条热度还在涨，网友们就等官方回应吧。",
+   "source": "llm",
+   "label": "Comment",
+   "template_text": "我还在观察。",
+   "prompt_sha256": "60d096c291a6a37c",
+   "model": "deepseek-chat",
+   "temperature": 0.9,
+   "chars": 19,
+   "cjk": 17,
+   "attempts": 1,
+   "lint": "ok",
+   "round": 23,
+   "sender": "B-2",
+   "group": "B",
+   "kind": "comment",
+   "visibility": "post",
+   "state": {
+    "belief": 0.002691,
+    "trust": 0.485702,
+    "valence": -0.06433,
+    "arousal": 0.322435,
+    "uncertainty": 0.27974,
+    "behavior": "stay"
+   },
+   "received": [
+    "B-3：「我还在观察。」",
+    "C-3：「我认为这不是真的。」"
+   ]
+  },
+  "pub_0117": {
+   "text": "网传的监听说法不成立，协议里写得很清楚，请以公司声明为准。",
+   "source": "llm",
+   "label": "Deny",
+   "template_text": "我认为这不是真的。",
+   "prompt_sha256": "e98fc5d8991c514a",
+   "model": "deepseek-chat",
+   "temperature": 0.9,
+   "chars": 29,
+   "cjk": 26,
+   "attempts": 1,
+   "lint": "ok",
+   "round": 23,
+   "sender": "C-1",
+   "group": "C",
+   "kind": "comment",
+   "visibility": "post",
+   "state": {
+    "belief": 0.004299,
+    "trust": 0.611965,
+    "valence": -0.057088,
+    "arousal": 0.357295,
+    "uncertainty": 0.300835,
+    "behavior": "stay"
+   },
+   "received": [
+    "B-2：「我还在观察。」"
+   ]
+  },
+  "pub_0118": {
+   "text": "关于网传的监听说法，公司协议里写得清楚，不属实。",
+   "source": "llm",
+   "label": "Deny",
+   "template_text": "我认为这不是真的。",
+   "prompt_sha256": "a98316fe97f16748",
+   "model": "deepseek-chat",
+   "temperature": 0.9,
+   "chars": 24,
+   "cjk": 21,
+   "attempts": 1,
+   "lint": "ok",
+   "round": 23,
+   "sender": "C-2",
+   "group": "C",
+   "kind": "comment",
+   "visibility": "post",
+   "state": {
+    "belief": 0.016721,
+    "trust": 0.634446,
+    "valence": -0.076396,
+    "arousal": 0.325212,
+    "uncertainty": 0.254245,
+    "behavior": "stay"
+   },
+   "received": [
+    "B-2：「我还在观察。」",
+    "C-1：「我认为这不是真的。」"
+   ]
+  },
+  "pub_0119": {
+   "text": "我的手表数据还开着，就盯着看公司怎么说。",
+   "source": "llm",
+   "label": "Comment",
+   "template_text": "我还在观察。",
+   "prompt_sha256": "574f6376af485a57",
+   "model": "deepseek-chat",
+   "temperature": 0.9,
+   "chars": 20,
+   "cjk": 18,
+   "attempts": 1,
+   "lint": "ok",
+   "round": 23,
+   "sender": "D-2",
+   "group": "D",
+   "kind": "comment",
+   "visibility": "post",
+   "state": {
+    "belief": 0.001044,
+    "trust": 0.318828,
+    "valence": -0.067272,
+    "arousal": 0.304595,
+    "uncertainty": 0.345378,
+    "behavior": "feature_on"
+   },
+   "received": [
+    "B-2：「我还在观察。」",
+    "C-1：「我认为这不是真的。」"
+   ]
+  },
+  "pub_0120": {
+   "text": "我的手表上传还开着，心里有点发毛，先观望。",
+   "source": "llm",
+   "label": "Comment",
+   "template_text": "我还在观察。",
+   "prompt_sha256": "e006fcf1e14af50e",
+   "model": "deepseek-chat",
+   "temperature": 0.9,
+   "chars": 21,
+   "cjk": 18,
+   "attempts": 1,
+   "lint": "ok",
+   "round": 23,
+   "sender": "D-13",
+   "group": "D",
+   "kind": "comment",
+   "visibility": "post",
+   "state": {
+    "belief": 0.015028,
+    "trust": 0.475068,
+    "valence": -0.015874,
+    "arousal": 0.343616,
+    "uncertainty": 0.298088,
+    "behavior": "feature_on"
+   },
+   "received": [
+    "B-2：「我还在观察。」",
+    "C-1：「我认为这不是真的。」"
+   ]
+  },
+  "pub_0121": {
+   "text": "我的手表上传还开着，我就想知道我的数据到底去哪儿了。",
+   "source": "llm",
+   "label": "Comment",
+   "template_text": "我还在观察。",
+   "prompt_sha256": "3d9917603749b8c4",
+   "model": "deepseek-chat",
+   "temperature": 0.9,
+   "chars": 26,
+   "cjk": 24,
+   "attempts": 1,
+   "lint": "ok",
+   "round": 23,
+   "sender": "D-15",
+   "group": "D",
+   "kind": "comment",
+   "visibility": "post",
+   "state": {
+    "belief": 0.010157,
+    "trust": 0.483823,
+    "valence": -0.049361,
+    "arousal": 0.325956,
+    "uncertainty": 0.325389,
+    "behavior": "feature_on"
+   },
+   "received": [
+    "B-2：「我还在观察。」",
+    "C-1：「我认为这不是真的。」"
+   ]
+  },
+  "pub_0122": {
+   "text": "我的手环上传还开着，我心里总有点不踏实。",
+   "source": "llm",
+   "label": "Comment",
+   "template_text": "我还在观察。",
+   "prompt_sha256": "4a3e6c7cd5105a78",
+   "model": "deepseek-chat",
+   "temperature": 0.9,
+   "chars": 20,
+   "cjk": 18,
+   "attempts": 1,
+   "lint": "ok",
+   "round": 23,
+   "sender": "D-23",
+   "group": "D",
+   "kind": "comment",
+   "visibility": "post",
+   "state": {
+    "belief": 0.013685,
+    "trust": 0.370428,
+    "valence": -0.097689,
+    "arousal": 0.364389,
+    "uncertainty": 0.324486,
+    "behavior": "feature_on"
+   },
+   "received": [
+    "B-2：「我还在观察。」",
+    "C-2：「我认为这不是真的。」"
+   ]
+  },
+  "pub_0123": {
+   "text": "目前来看，所谓监听缺乏证据支撑，别被带节奏。",
+   "source": "llm",
+   "label": "Deny",
+   "template_text": "我认为这不是真的。",
+   "prompt_sha256": "23956b70e054b582",
+   "model": "deepseek-chat",
+   "temperature": 0.9,
+   "chars": 22,
+   "cjk": 19,
+   "attempts": 1,
+   "lint": "ok",
+   "round": 23,
+   "sender": "E-1",
+   "group": "E",
+   "kind": "comment",
+   "visibility": "post",
+   "state": {
+    "belief": 0.003619,
+    "trust": 0.603404,
+    "valence": -0.001547,
+    "arousal": 0.337082,
+    "uncertainty": 0.272223,
+    "behavior": "stay"
+   },
+   "received": [
+    "A-2：「我认为这不是真的。」",
+    "B-2：「我还在观察。」"
+   ]
+  },
+  "pub_0124": {
+   "text": "从行业视角看，匿名化链路和协议披露口径更值得关注。",
+   "source": "llm",
+   "label": "Comment",
+   "template_text": "我还在观察。",
+   "prompt_sha256": "189ce939d827f009",
+   "model": "deepseek-chat",
+   "temperature": 0.9,
+   "chars": 25,
+   "cjk": 23,
+   "attempts": 1,
+   "lint": "ok",
+   "round": 23,
+   "sender": "E-5",
+   "group": "E",
+   "kind": "comment",
+   "visibility": "post",
+   "state": {
+    "belief": 0.002505,
+    "trust": 0.533664,
+    "valence": -0.006104,
+    "arousal": 0.290879,
+    "uncertainty": 0.271355,
+    "behavior": "stay"
+   },
+   "received": [
+    "C-1：「我认为这不是真的。」",
+    "D-23：「我还在观察。」"
+   ]
+  },
+  "pub_0125": {
+   "text": "从数据链路看，这传闻技术上讲不通，别被带节奏。",
+   "source": "llm",
+   "label": "Deny",
+   "template_text": "我认为这不是真的。",
+   "prompt_sha256": "9c851eba9b0e9844",
+   "model": "deepseek-chat",
+   "temperature": 0.9,
+   "chars": 23,
+   "cjk": 20,
+   "attempts": 1,
+   "lint": "ok",
+   "round": 24,
+   "sender": "A-1",
+   "group": "A",
+   "kind": "comment",
+   "visibility": "post",
+   "state": {
+    "belief": 0.00092,
+    "trust": 0.834673,
+    "valence": 0.000839,
+    "arousal": 0.366192,
+    "uncertainty": 0.285095,
+    "behavior": "stay"
+   },
+   "received": [
+    "B-2：「我还在观察。」",
+    "C-1：「我认为这不是真的。」"
+   ]
+  },
+  "pub_0126": {
+   "text": "协议里走的是匿名化上传链路，监听实现不了，别被带节奏。",
+   "source": "llm",
+   "label": "Deny",
+   "template_text": "我认为这不是真的。",
+   "prompt_sha256": "633ddda82bca7c0a",
+   "model": "deepseek-chat",
+   "temperature": 0.9,
+   "chars": 27,
+   "cjk": 24,
+   "attempts": 1,
+   "lint": "ok",
+   "round": 24,
+   "sender": "A-4",
+   "group": "A",
+   "kind": "comment",
+   "visibility": "post",
+   "state": {
+    "belief": 0.00121,
+    "trust": 0.782809,
+    "valence": -0.068884,
+    "arousal": 0.27682,
+    "uncertainty": 0.32406,
+    "behavior": "stay"
+   },
+   "received": [
+    "A-1：「我认为这不是真的。」"
+   ]
+  },
+  "pub_0127": {
+   "text": "网友们先别被带节奏，就等官方回应吧。",
+   "source": "llm",
+   "label": "Comment",
+   "template_text": "我还在观察。",
+   "prompt_sha256": "c97989192b04121a",
+   "model": "deepseek-chat",
+   "temperature": 0.9,
+   "chars": 18,
+   "cjk": 16,
+   "attempts": 1,
+   "lint": "ok",
+   "round": 24,
+   "sender": "B-1",
+   "group": "B",
+   "kind": "comment",
+   "visibility": "post",
+   "state": {
+    "belief": 0.010786,
+    "trust": 0.539251,
+    "valence": 0.028234,
+    "arousal": 0.329815,
+    "uncertainty": 0.308444,
+    "behavior": "stay"
+   },
+   "received": [
+    "B-2：「我还在观察。」",
+    "C-1：「我认为这不是真的。」"
+   ]
+  },
+  "pub_0128": {
+   "text": "这波热度起来了，就等官方怎么回应。",
+   "source": "llm",
+   "label": "Comment",
+   "template_text": "我还在观察。",
+   "prompt_sha256": "45d7cd6ca4e4ffaf",
+   "model": "deepseek-chat",
+   "temperature": 0.9,
+   "chars": 17,
+   "cjk": 15,
+   "attempts": 1,
+   "lint": "ok",
+   "round": 24,
+   "sender": "B-6",
+   "group": "B",
+   "kind": "comment",
+   "visibility": "post",
+   "state": {
+    "belief": 0.000521,
+    "trust": 0.535068,
+    "valence": -0.06828,
+    "arousal": 0.332777,
+    "uncertainty": 0.296184,
+    "behavior": "stay"
+   },
+   "received": [
+    "B-1：「我还在观察。」"
+   ]
+  },
+  "pub_0129": {
+   "text": "我的手环要真监听，我早关了；别跟着瞎传。",
+   "source": "llm",
+   "label": "Deny",
+   "template_text": "我认为这不是真的。",
+   "prompt_sha256": "eb6557c667a85006",
+   "model": "deepseek-chat",
+   "temperature": 0.9,
+   "chars": 20,
+   "cjk": 17,
+   "attempts": 1,
+   "lint": "ok",
+   "round": 24,
+   "sender": "D-4",
+   "group": "D",
+   "kind": "comment",
+   "visibility": "post",
+   "state": {
+    "belief": 0.002031,
+    "trust": 0.565182,
+    "valence": -0.053204,
+    "arousal": 0.360645,
+    "uncertainty": 0.338044,
+    "behavior": "feature_on"
+   },
+   "received": [
+    "A-4：「我认为这不是真的。」",
+    "B-6：「我还在观察。」"
+   ]
+  },
+  "pub_0130": {
+   "text": "我的手表上传还开着，就等公司自己说清楚。",
+   "source": "llm",
+   "label": "Comment",
+   "template_text": "我还在观察。",
+   "prompt_sha256": "52e6388762bc5a24",
+   "model": "deepseek-chat",
+   "temperature": 0.9,
+   "chars": 20,
+   "cjk": 18,
+   "attempts": 1,
+   "lint": "ok",
+   "round": 24,
+   "sender": "D-7",
+   "group": "D",
+   "kind": "comment",
+   "visibility": "post",
+   "state": {
+    "belief": 0.014611,
+    "trust": 0.453359,
+    "valence": 0.010255,
+    "arousal": 0.365967,
+    "uncertainty": 0.323674,
+    "behavior": "feature_on"
+   },
+   "received": [
+    "A-1：「我认为这不是真的。」",
+    "B-1：「我还在观察。」"
+   ]
+  },
+  "pub_0131": {
+   "text": "我的健康数据上传还开着，心里有点不踏实。",
+   "source": "llm",
+   "label": "Comment",
+   "template_text": "我还在观察。",
+   "prompt_sha256": "319a3c313b3c8cc6",
+   "model": "deepseek-chat",
+   "temperature": 0.9,
+   "chars": 20,
+   "cjk": 18,
+   "attempts": 1,
+   "lint": "ok",
+   "round": 24,
+   "sender": "D-11",
+   "group": "D",
+   "kind": "comment",
+   "visibility": "post",
+   "state": {
+    "belief": 0.030254,
+    "trust": 0.475251,
+    "valence": -0.025642,
+    "arousal": 0.362576,
+    "uncertainty": 0.277876,
+    "behavior": "feature_on"
+   },
+   "received": [
+    "B-1：「我还在观察。」"
+   ]
+  },
+  "pub_0132": {
+   "text": "我的手环上传还开着，心里有点发毛，先盯着看吧。",
+   "source": "llm",
+   "label": "Comment",
+   "template_text": "我还在观察。",
+   "prompt_sha256": "dae0d07d803cbeeb",
+   "model": "deepseek-chat",
+   "temperature": 0.9,
+   "chars": 23,
+   "cjk": 20,
+   "attempts": 1,
+   "lint": "ok",
+   "round": 24,
+   "sender": "D-13",
+   "group": "D",
+   "kind": "comment",
+   "visibility": "post",
+   "state": {
+    "belief": 0.011103,
+    "trust": 0.475068,
+    "valence": -0.02701,
+    "arousal": 0.366066,
+    "uncertainty": 0.245471,
+    "behavior": "feature_on"
+   },
+   "received": [
+    "B-1：「我还在观察。」",
+    "D-4：「我认为这不是真的。」"
+   ]
+  },
+  "pub_0133": {
+   "text": "我的手环上传还开着，我就盯着它什么时候关。",
+   "source": "llm",
+   "label": "Comment",
+   "template_text": "我还在观察。",
+   "prompt_sha256": "7b4df470cd763407",
+   "model": "deepseek-chat",
+   "temperature": 0.9,
+   "chars": 21,
+   "cjk": 19,
+   "attempts": 1,
+   "lint": "ok",
+   "round": 24,
+   "sender": "D-21",
+   "group": "D",
+   "kind": "comment",
+   "visibility": "post",
+   "state": {
+    "belief": 0.013564,
+    "trust": 0.279951,
+    "valence": -0.038277,
+    "arousal": 0.346834,
+    "uncertainty": 0.268103,
+    "behavior": "feature_on"
+   },
+   "received": [
+    "B-6：「我还在观察。」"
+   ]
+  },
+  "pub_0134": {
+   "text": "目前来看，监听说法缺乏证据支持，别被带节奏。",
+   "source": "llm",
+   "label": "Deny",
+   "template_text": "我认为这不是真的。",
+   "prompt_sha256": "c90bc412f2f2331b",
+   "model": "deepseek-chat",
+   "temperature": 0.9,
+   "chars": 22,
+   "cjk": 19,
+   "attempts": 1,
+   "lint": "ok",
+   "round": 24,
+   "sender": "E-6",
+   "group": "E",
+   "kind": "comment",
+   "visibility": "post",
+   "state": {
+    "belief": 0.000256,
+    "trust": 0.587643,
+    "valence": -0.067936,
+    "arousal": 0.301198,
+    "uncertainty": 0.300229,
+    "behavior": "stay"
+   },
+   "received": [
+    "A-4：「我认为这不是真的。」",
+    "B-1：「我还在观察。」"
+   ]
+  },
+  "pub_0135": {
+   "text": "这波热度来得挺突然，官方回应还没见着。",
+   "source": "llm",
+   "label": "Comment",
+   "template_text": "我还在观察。",
+   "prompt_sha256": "2d392e4928eab92d",
+   "model": "deepseek-chat",
+   "temperature": 0.9,
+   "chars": 19,
+   "cjk": 17,
+   "attempts": 1,
+   "lint": "ok",
+   "round": 25,
+   "sender": "B-1",
+   "group": "B",
+   "kind": "comment",
+   "visibility": "post",
+   "state": {
+    "belief": 0.010786,
+    "trust": 0.539251,
+    "valence": -0.094521,
+    "arousal": 0.310343,
+    "uncertainty": 0.2745,
+    "behavior": "stay"
+   },
+   "received": [
+    "B-6：「我还在观察。」"
+   ]
+  },
+  "pub_0136": {
+   "text": "网友们先别急着带节奏，蹲官方回应吧。",
+   "source": "llm",
+   "label": "Comment",
+   "template_text": "我还在观察。",
+   "prompt_sha256": "79e5f5c1b42714f6",
+   "model": "deepseek-chat",
+   "temperature": 0.9,
+   "chars": 18,
+   "cjk": 16,
+   "attempts": 1,
+   "lint": "ok",
+   "round": 25,
+   "sender": "B-2",
+   "group": "B",
+   "kind": "comment",
+   "visibility": "post",
+   "state": {
+    "belief": 0.001746,
+    "trust": 0.485702,
+    "valence": 0.054321,
+    "arousal": 0.340767,
+    "uncertainty": 0.30533,
+    "behavior": "stay"
+   },
+   "received": [
+    "B-1：「我还在观察。」"
+   ]
+  },
+  "pub_0137": {
+   "text": "我的手表现在上传还开着，就等公司给个说法。",
+   "source": "llm",
+   "label": "Comment",
+   "template_text": "我还在观察。",
+   "prompt_sha256": "4d9796a5a8922967",
+   "model": "deepseek-chat",
+   "temperature": 0.9,
+   "chars": 21,
+   "cjk": 19,
+   "attempts": 1,
+   "lint": "ok",
+   "round": 25,
+   "sender": "D-13",
+   "group": "D",
+   "kind": "comment",
+   "visibility": "post",
+   "state": {
+    "belief": 0.011103,
+    "trust": 0.475068,
+    "valence": -0.030993,
+    "arousal": 0.316318,
+    "uncertainty": 0.333242,
+    "behavior": "feature_on"
+   },
+   "received": [
+    "B-1：「我还在观察。」"
+   ]
+  },
+  "pub_0138": {
+   "text": "我的手环上传还开着，我得再想想关不关。",
+   "source": "llm",
+   "label": "Comment",
+   "template_text": "我还在观察。",
+   "prompt_sha256": "5f6e7e7ebd93ddab",
+   "model": "deepseek-chat",
+   "temperature": 0.9,
+   "chars": 19,
+   "cjk": 17,
+   "attempts": 1,
+   "lint": "ok",
+   "round": 25,
+   "sender": "D-25",
+   "group": "D",
+   "kind": "comment",
+   "visibility": "post",
+   "state": {
+    "belief": 0.001141,
+    "trust": 0.39092,
+    "valence": -0.077126,
+    "arousal": 0.345715,
+    "uncertainty": 0.279121,
+    "behavior": "feature_on"
+   },
+   "received": [
+    "B-1：「我还在观察。」"
+   ]
+  },
+  "pub_0139": {
+   "text": "我的健康数据上传还开着，心里总有点不踏实。",
+   "source": "llm",
+   "label": "Comment",
+   "template_text": "我还在观察。",
+   "prompt_sha256": "9f7c01f04c497da4",
+   "model": "deepseek-chat",
+   "temperature": 0.9,
+   "chars": 21,
+   "cjk": 19,
+   "attempts": 1,
+   "lint": "ok",
+   "round": 25,
+   "sender": "D-27",
+   "group": "D",
+   "kind": "comment",
+   "visibility": "post",
+   "state": {
+    "belief": 0.013935,
+    "trust": 0.349159,
+    "valence": -0.05537,
+    "arousal": 0.328385,
+    "uncertainty": 0.316284,
+    "behavior": "feature_on"
+   },
+   "received": [
+    "B-1：「我还在观察。」"
+   ]
+  },
+  "pub_0140": {
+   "text": "这波热度先别急着跟，坐等官方回应。",
+   "source": "llm",
+   "label": "Comment",
+   "template_text": "我还在观察。",
+   "prompt_sha256": "a3cb861228927d56",
+   "model": "deepseek-chat",
+   "temperature": 0.9,
+   "chars": 17,
+   "cjk": 15,
+   "attempts": 1,
+   "lint": "ok",
+   "round": 26,
+   "sender": "B-2",
+   "group": "B",
+   "kind": "comment",
+   "visibility": "post",
+   "state": {
+    "belief": 0.001746,
+    "trust": 0.485702,
+    "valence": 0.054321,
+    "arousal": 0.340767,
+    "uncertainty": 0.305759,
+    "behavior": "stay"
+   },
+   "received": [
+    "B-1：「我还在观察。」"
+   ]
+  },
+  "pub_0141": {
+   "text": "我的手表上传还开着，心里有点不痛快，先盯着看看。",
+   "source": "llm",
+   "label": "Comment",
+   "template_text": "我还在观察。",
+   "prompt_sha256": "ab845fbd6e842dff",
+   "model": "deepseek-chat",
+   "temperature": 0.9,
+   "chars": 24,
+   "cjk": 21,
+   "attempts": 1,
+   "lint": "ok",
+   "round": 26,
+   "sender": "D-24",
+   "group": "D",
+   "kind": "comment",
+   "visibility": "post",
+   "state": {
+    "belief": 0.008187,
+    "trust": 0.378828,
+    "valence": -0.07274,
+    "arousal": 0.338713,
+    "uncertainty": 0.251539,
+    "behavior": "feature_on"
+   },
+   "received": [
+    "B-1：「我还在观察。」"
+   ]
+  },
+  "pub_0142": {
+   "text": "目前没有证据支持监听说法，匿名化链路值得独立审计。",
+   "source": "llm",
+   "label": "Deny",
+   "template_text": "我认为这不是真的。",
+   "prompt_sha256": "72b3ecc974cb4955",
+   "model": "deepseek-chat",
+   "temperature": 0.9,
+   "chars": 25,
+   "cjk": 23,
+   "attempts": 1,
+   "lint": "ok",
+   "round": 26,
+   "sender": "E-1",
+   "group": "E",
+   "kind": "comment",
+   "visibility": "post",
+   "state": {
+    "belief": 0.002199,
+    "trust": 0.603404,
+    "valence": -0.03917,
+    "arousal": 0.358743,
+    "uncertainty": 0.324886,
+    "behavior": "stay"
+   },
+   "received": [
+    "B-2：「我还在观察。」"
+   ]
+  },
+  "pub_0143": {
+   "text": "目前我更关注匿名化链路怎么被外部独立审计。",
+   "source": "llm",
+   "label": "Comment",
+   "template_text": "我还在观察。",
+   "prompt_sha256": "83f89874a550905d",
+   "model": "deepseek-chat",
+   "temperature": 0.9,
+   "chars": 21,
+   "cjk": 20,
+   "attempts": 1,
+   "lint": "ok",
+   "round": 26,
+   "sender": "E-5",
+   "group": "E",
+   "kind": "comment",
+   "visibility": "post",
+   "state": {
+    "belief": 0.002505,
+    "trust": 0.533664,
+    "valence": -0.095163,
+    "arousal": 0.29708,
+    "uncertainty": 0.330066,
+    "behavior": "stay"
+   },
+   "received": [
+    "B-2：「我还在观察。」"
+   ]
+  },
+  "pub_0144": {
+   "text": "协议写的是匿名上传，数据链路对不上监听，别被带节奏。",
+   "source": "llm",
+   "label": "Deny",
+   "template_text": "我认为这不是真的。",
+   "prompt_sha256": "66939d290359f6f7",
+   "model": "deepseek-chat",
+   "temperature": 0.9,
+   "chars": 26,
+   "cjk": 23,
+   "attempts": 2,
+   "lint": "ok",
+   "round": 27,
+   "sender": "A-1",
+   "group": "A",
+   "kind": "comment",
+   "visibility": "post",
+   "state": {
+    "belief": 0.000683,
+    "trust": 0.848173,
+    "valence": -0.080533,
+    "arousal": 0.359441,
+    "uncertainty": 0.286088,
+    "behavior": "stay"
+   },
+   "received": [
+    "B-2：「我还在观察。」"
+   ]
+  },
+  "pub_0145": {
+   "text": "从数据链路看这说法根本站不住，协议里匿名上传是给算法优化的。",
+   "source": "llm",
+   "label": "Deny",
+   "template_text": "我认为这不是真的。",
+   "prompt_sha256": "71022b2b146caa0f",
+   "model": "deepseek-chat",
+   "temperature": 0.9,
+   "chars": 30,
+   "cjk": 28,
+   "attempts": 1,
+   "lint": "ok",
+   "round": 27,
+   "sender": "A-2",
+   "group": "A",
+   "kind": "comment",
+   "visibility": "post",
+   "state": {
+    "belief": 0.002242,
+    "trust": 0.82738,
+    "valence": -0.05802,
+    "arousal": 0.326043,
+    "uncertainty": 0.254955,
+    "behavior": "stay"
+   },
+   "received": [
+    "B-2：「我还在观察。」"
+   ]
+  },
+  "pub_0146": {
+   "text": "技术上站不住脚，数据链路根本没监听这层，别被带节奏。",
+   "source": "llm",
+   "label": "Deny",
+   "template_text": "我认为这不是真的。",
+   "prompt_sha256": "019c83b25aeabc08",
+   "model": "deepseek-chat",
+   "temperature": 0.9,
+   "chars": 26,
+   "cjk": 23,
+   "attempts": 1,
+   "lint": "ok",
+   "round": 27,
+   "sender": "A-6",
+   "group": "A",
+   "kind": "comment",
+   "visibility": "post",
+   "state": {
+    "belief": 0.000737,
+    "trust": 0.703635,
+    "valence": -0.03831,
+    "arousal": 0.335477,
+    "uncertainty": 0.292628,
+    "behavior": "stay"
+   },
+   "received": [
+    "B-2：「我还在观察。」",
+    "E-1：「我认为这不是真的。」"
+   ]
+  },
+  "pub_0147": {
+   "text": "智能手表监听这波热度，我就在等官方回应怎么落地。",
+   "source": "llm",
+   "label": "Comment",
+   "template_text": "我还在观察。",
+   "prompt_sha256": "feb5ee9c9575e5ab",
+   "model": "deepseek-chat",
+   "temperature": 0.9,
+   "chars": 24,
+   "cjk": 22,
+   "attempts": 1,
+   "lint": "ok",
+   "round": 27,
+   "sender": "B-6",
+   "group": "B",
+   "kind": "comment",
+   "visibility": "post",
+   "state": {
+    "belief": 0.000169,
+    "trust": 0.535068,
+    "valence": 0.018731,
+    "arousal": 0.320497,
+    "uncertainty": 0.306326,
+    "behavior": "stay"
+   },
+   "received": [
+    "A-1：「我认为这不是真的。」"
+   ]
+  },
+  "pub_0148": {
+   "text": "网传“监听”说法与协议条款不符，公司已作说明。",
+   "source": "llm",
+   "label": "Deny",
+   "template_text": "我认为这不是真的。",
+   "prompt_sha256": "96e16837d8c0533e",
+   "model": "deepseek-chat",
+   "temperature": 0.9,
+   "chars": 23,
+   "cjk": 19,
+   "attempts": 1,
+   "lint": "ok",
+   "round": 27,
+   "sender": "C-2",
+   "group": "C",
+   "kind": "comment",
+   "visibility": "post",
+   "state": {
+    "belief": 0.004921,
+    "trust": 0.634446,
+    "valence": -0.016608,
+    "arousal": 0.333266,
+    "uncertainty": 0.300795,
+    "behavior": "stay"
+   },
+   "received": [
+    "A-6：「我认为这不是真的。」",
+    "B-6：「我还在观察。」"
+   ]
+  },
+  "pub_0149": {
+   "text": "我的手表上传还开着呢，想想心里还是有点不踏实。",
+   "source": "llm",
+   "label": "Comment",
+   "template_text": "我还在观察。",
+   "prompt_sha256": "c4cdd9b7a19f31f3",
+   "model": "deepseek-chat",
+   "temperature": 0.9,
+   "chars": 23,
+   "cjk": 21,
+   "attempts": 1,
+   "lint": "ok",
+   "round": 27,
+   "sender": "D-11",
+   "group": "D",
+   "kind": "comment",
+   "visibility": "post",
+   "state": {
+    "belief": 0.011138,
+    "trust": 0.488751,
+    "valence": -0.081093,
+    "arousal": 0.339806,
+    "uncertainty": 0.279025,
+    "behavior": "feature_on"
+   },
+   "received": [
+    "A-6：「我认为这不是真的。」",
+    "B-6：「我还在观察。」"
+   ]
+  },
+  "pub_0150": {
+   "text": "我的手表上传还开着，反正我心里就是不踏实。",
+   "source": "llm",
+   "label": "Comment",
+   "template_text": "我还在观察。",
+   "prompt_sha256": "3e5c6f0edfbc9fd4",
+   "model": "deepseek-chat",
+   "temperature": 0.9,
+   "chars": 21,
+   "cjk": 19,
+   "attempts": 1,
+   "lint": "ok",
+   "round": 27,
+   "sender": "D-18",
+   "group": "D",
+   "kind": "comment",
+   "visibility": "post",
+   "state": {
+    "belief": 0.00424,
+    "trust": 0.33598,
+    "valence": 0.0123,
+    "arousal": 0.3414,
+    "uncertainty": 0.346023,
+    "behavior": "feature_on"
+   },
+   "received": [
+    "A-6：「我认为这不是真的。」",
+    "B-6：「我还在观察。」"
+   ]
+  },
+  "pub_0151": {
+   "text": "我最近更关注匿名化链路有没有独立第三方审计。",
+   "source": "llm",
+   "label": "Comment",
+   "template_text": "我还在观察。",
+   "prompt_sha256": "7f554c0e0f0d7cc6",
+   "model": "deepseek-chat",
+   "temperature": 0.9,
+   "chars": 22,
+   "cjk": 21,
+   "attempts": 1,
+   "lint": "ok",
+   "round": 27,
+   "sender": "E-5",
+   "group": "E",
+   "kind": "comment",
+   "visibility": "post",
+   "state": {
+    "belief": 0.002067,
+    "trust": 0.547164,
+    "valence": -0.088891,
+    "arousal": 0.300932,
+    "uncertainty": 0.33231,
+    "behavior": "stay"
+   },
+   "received": [
+    "B-6：「我还在观察。」",
+    "C-2：「我认为这不是真的。」"
+   ]
+  },
+  "pub_0152": {
+   "text": "协议里数据链路是匿名上传，监听这说法技术上站不住脚。",
+   "source": "llm",
+   "label": "Deny",
+   "template_text": "我认为这不是真的。",
+   "prompt_sha256": "d6b5be53dac80ddc",
+   "model": "deepseek-chat",
+   "temperature": 0.9,
+   "chars": 26,
+   "cjk": 24,
+   "attempts": 1,
+   "lint": "ok",
+   "round": 28,
+   "sender": "A-5",
+   "group": "A",
+   "kind": "comment",
+   "visibility": "post",
+   "state": {
+    "belief": 0.000619,
+    "trust": 0.890678,
+    "valence": 0.007029,
+    "arousal": 0.386054,
+    "uncertainty": 0.261084,
+    "behavior": "stay"
+   },
+   "received": [
+    "B-6：「我还在观察。」",
+    "C-2：「我认为这不是真的。」"
+   ]
+  },
+  "pub_0153": {
+   "text": "这波监听爆料连个信源都没有，网友们别被带节奏。",
+   "source": "llm",
+   "label": "Deny",
+   "template_text": "我认为这不是真的。",
+   "prompt_sha256": "f8efcfe993cff522",
+   "model": "deepseek-chat",
+   "temperature": 0.9,
+   "chars": 23,
+   "cjk": 21,
+   "attempts": 1,
+   "lint": "ok",
+   "round": 28,
+   "sender": "B-1",
+   "group": "B",
+   "kind": "comment",
+   "visibility": "post",
+   "state": {
+    "belief": 0.004556,
+    "trust": 0.579751,
+    "valence": -0.090464,
+    "arousal": 0.324911,
+    "uncertainty": 0.243558,
+    "behavior": "stay"
+   },
+   "received": [
+    "A-2：「我认为这不是真的。」",
+    "B-6：「我还在观察。」"
+   ]
+  },
+  "pub_0154": {
+   "text": "这波热度我盯着呢，就等官方出来给个说法。",
+   "source": "llm",
+   "label": "Comment",
+   "template_text": "我还在观察。",
+   "prompt_sha256": "2d1c055a6abbb54e",
+   "model": "deepseek-chat",
+   "temperature": 0.9,
+   "chars": 20,
+   "cjk": 18,
+   "attempts": 1,
+   "lint": "ok",
+   "round": 28,
+   "sender": "B-2",
+   "group": "B",
+   "kind": "comment",
+   "visibility": "post",
+   "state": {
+    "belief": 0.000446,
+    "trust": 0.526202,
+    "valence": -0.058317,
+    "arousal": 0.348518,
+    "uncertainty": 0.301979,
+    "behavior": "stay"
+   },
+   "received": [
+    "A-5：「我认为这不是真的。」"
+   ]
+  },
+  "pub_0155": {
+   "text": "公司声明与协议条款均支持合规，网传说法请勿轻信。",
+   "source": "llm",
+   "label": "Deny",
+   "template_text": "我认为这不是真的。",
+   "prompt_sha256": "260786a181812f7b",
+   "model": "deepseek-chat",
+   "temperature": 0.9,
+   "chars": 24,
+   "cjk": 22,
+   "attempts": 1,
+   "lint": "ok",
+   "round": 28,
+   "sender": "C-1",
+   "group": "C",
+   "kind": "comment",
+   "visibility": "post",
+   "state": {
+    "belief": 0.000903,
+    "trust": 0.638965,
+    "valence": 0.0125,
+    "arousal": 0.326212,
+    "uncertainty": 0.298143,
+    "behavior": "stay"
+   },
+   "received": [
+    "B-1：「我认为这不是真的。」",
+    "B-2：「我还在观察。」"
+   ]
+  },
+  "pub_0156": {
+   "text": "网传的手表监听说法与公司协议说明不符，请勿轻信。",
+   "source": "llm",
+   "label": "Deny",
+   "template_text": "我认为这不是真的。",
+   "prompt_sha256": "ee1ae0fb4c67bd9a",
+   "model": "deepseek-chat",
+   "temperature": 0.9,
+   "chars": 24,
+   "cjk": 22,
+   "attempts": 1,
+   "lint": "ok",
+   "round": 28,
+   "sender": "C-3",
+   "group": "C",
+   "kind": "comment",
+   "visibility": "post",
+   "state": {
+    "belief": 0.00011,
+    "trust": 0.707714,
+    "valence": -0.05594,
+    "arousal": 0.312231,
+    "uncertainty": 0.347913,
+    "behavior": "stay"
+   },
+   "received": [
+    "C-1：「我认为这不是真的。」"
+   ]
+  },
+  "pub_0157": {
+   "text": "我的手表数据上传还开着，心里有点发毛，先看看再说。",
+   "source": "llm",
+   "label": "Comment",
+   "template_text": "我还在观察。",
+   "prompt_sha256": "c28df6ee7fb1a9cf",
+   "model": "deepseek-chat",
+   "temperature": 0.9,
+   "chars": 25,
+   "cjk": 22,
+   "attempts": 1,
+   "lint": "ok",
+   "round": 28,
+   "sender": "D-5",
+   "group": "D",
+   "kind": "comment",
+   "visibility": "post",
+   "state": {
+    "belief": 0.006792,
+    "trust": 0.524107,
+    "valence": 0.031821,
+    "arousal": 0.321829,
+    "uncertainty": 0.31511,
+    "behavior": "feature_on"
+   },
+   "received": [
+    "B-1：「我认为这不是真的。」",
+    "B-2：「我还在观察。」"
+   ]
+  },
+  "pub_0158": {
+   "text": "我的手表还开着上传，就等公司自己把话说清楚。",
+   "source": "llm",
+   "label": "Comment",
+   "template_text": "我还在观察。",
+   "prompt_sha256": "e272c8f84884e851",
+   "model": "deepseek-chat",
+   "temperature": 0.9,
+   "chars": 22,
+   "cjk": 20,
+   "attempts": 1,
+   "lint": "ok",
+   "round": 28,
+   "sender": "D-6",
+   "group": "D",
+   "kind": "comment",
+   "visibility": "post",
+   "state": {
+    "belief": 0.001209,
+    "trust": 0.570013,
+    "valence": -0.018405,
+    "arousal": 0.354856,
+    "uncertainty": 0.316412,
+    "behavior": "feature_on"
+   },
+   "received": [
+    "A-5：「我认为这不是真的。」",
+    "B-2：「我还在观察。」"
+   ]
+  },
+  "pub_0159": {
+   "text": "我的健康数据上传还开着，心里有点不踏实。",
+   "source": "llm",
+   "label": "Comment",
+   "template_text": "我还在观察。",
+   "prompt_sha256": "311c614cc2e05ef2",
+   "model": "deepseek-chat",
+   "temperature": 0.9,
+   "chars": 20,
+   "cjk": 18,
+   "attempts": 1,
+   "lint": "ok",
+   "round": 28,
+   "sender": "D-14",
+   "group": "D",
+   "kind": "comment",
+   "visibility": "post",
+   "state": {
+    "belief": 0.009743,
+    "trust": 0.448923,
+    "valence": 0.01303,
+    "arousal": 0.300264,
+    "uncertainty": 0.278638,
+    "behavior": "feature_on"
+   },
+   "received": [
+    "B-1：「我认为这不是真的。」",
+    "B-2：「我还在观察。」"
+   ]
+  },
+  "pub_0160": {
+   "text": "协议里数据链路用途写得很清楚，实现层面不成立，别被带节奏。",
+   "source": "llm",
+   "label": "Deny",
+   "template_text": "我认为这不是真的。",
+   "prompt_sha256": "17b9d305d6c03543",
+   "model": "deepseek-chat",
+   "temperature": 0.9,
+   "chars": 29,
+   "cjk": 26,
+   "attempts": 2,
+   "lint": "ok",
+   "round": 29,
+   "sender": "A-3",
+   "group": "A",
+   "kind": "comment",
+   "visibility": "post",
+   "state": {
+    "belief": 7.8e-05,
+    "trust": 0.781873,
+    "valence": -0.001631,
+    "arousal": 0.298224,
+    "uncertainty": 0.266311,
+    "behavior": "stay"
+   },
+   "received": [
+    "B-1：「我认为这不是真的。」",
+    "B-2：「我还在观察。」"
+   ]
+  },
+  "pub_0161": {
+   "text": "目前看监听一说证据不足，别被带节奏，匿名化链路仍需独立审计。",
+   "source": "llm",
+   "label": "Deny",
+   "template_text": "我认为这不是真的。",
+   "prompt_sha256": "5b0cabfd0be4bbc2",
+   "model": "deepseek-chat",
+   "temperature": 0.9,
+   "chars": 30,
+   "cjk": 27,
+   "attempts": 1,
+   "lint": "ok",
+   "round": 29,
+   "sender": "E-1",
+   "group": "E",
+   "kind": "comment",
+   "visibility": "post",
+   "state": {
+    "belief": 0.000298,
+    "trust": 0.643904,
+    "valence": -0.087478,
+    "arousal": 0.320427,
+    "uncertainty": 0.273041,
+    "behavior": "stay"
+   },
+   "received": [
+    "B-1：「我认为这不是真的。」",
+    "B-2：「我还在观察。」"
+   ]
+  },
+  "pub_0162": {
+   "text": "目前看这套匿名化链路设计是通的，监听说法缺乏证据支撑。",
+   "source": "llm",
+   "label": "Deny",
+   "template_text": "我认为这不是真的。",
+   "prompt_sha256": "5779cd60b60777e1",
+   "model": "deepseek-chat",
+   "temperature": 0.9,
+   "chars": 27,
+   "cjk": 25,
+   "attempts": 1,
+   "lint": "ok",
+   "round": 29,
+   "sender": "E-3",
+   "group": "E",
+   "kind": "comment",
+   "visibility": "post",
+   "state": {
+    "belief": 0.001676,
+    "trust": 0.660598,
+    "valence": -0.090639,
+    "arousal": 0.374067,
+    "uncertainty": 0.273975,
+    "behavior": "stay"
+   },
+   "received": [
+    "E-1：「我认为这不是真的。」"
+   ]
+  },
+  "pub_0163": {
+   "text": "目前没有证据支持监听说法，独立审计前不必被带节奏。",
+   "source": "llm",
+   "label": "Deny",
+   "template_text": "我认为这不是真的。",
+   "prompt_sha256": "ab12dbc3f7c0accf",
+   "model": "deepseek-chat",
+   "temperature": 0.9,
+   "chars": 25,
+   "cjk": 23,
+   "attempts": 1,
+   "lint": "ok",
+   "round": 29,
+   "sender": "E-6",
+   "group": "E",
+   "kind": "comment",
+   "visibility": "post",
+   "state": {
+    "belief": 5.7e-05,
+    "trust": 0.628143,
+    "valence": -0.118465,
+    "arousal": 0.355997,
+    "uncertainty": 0.284539,
+    "behavior": "stay"
+   },
+   "received": [
+    "E-3：「我认为这不是真的。」"
+   ]
+  },
+  "pub_0164": {
+   "text": "手表的监听爆料没实锤，网友们先别急着跟着带节奏。",
+   "source": "llm",
+   "label": "Deny",
+   "template_text": "我认为这不是真的。",
+   "prompt_sha256": "dcd9d63d89742265",
+   "model": "deepseek-chat",
+   "temperature": 0.9,
+   "chars": 24,
+   "cjk": 22,
+   "attempts": 1,
+   "lint": "ok",
+   "round": 30,
+   "sender": "B-1",
+   "group": "B",
+   "kind": "comment",
+   "visibility": "post",
+   "state": {
+    "belief": 0.00088,
+    "trust": 0.579751,
+    "valence": -0.041222,
+    "arousal": 0.327569,
+    "uncertainty": 0.28889,
+    "behavior": "stay"
+   },
+   "received": [
+    "E-1：「我认为这不是真的。」"
+   ]
+  },
+  "pub_0165": {
+   "text": "这波爆料连个信源都拿不出，网友们别急着被带节奏。",
+   "source": "llm",
+   "label": "Deny",
+   "template_text": "我认为这不是真的。",
+   "prompt_sha256": "d0c6f9fb715002a1",
+   "model": "deepseek-chat",
+   "temperature": 0.9,
+   "chars": 24,
+   "cjk": 22,
+   "attempts": 1,
+   "lint": "ok",
+   "round": 30,
+   "sender": "B-4",
+   "group": "B",
+   "kind": "comment",
+   "visibility": "post",
+   "state": {
+    "belief": 0.00026,
+    "trust": 0.555367,
+    "valence": -0.097891,
+    "arousal": 0.29908,
+    "uncertainty": 0.298938,
+    "behavior": "stay"
+   },
+   "received": [
+    "B-1：「我认为这不是真的。」"
+   ]
+  },
+  "pub_0166": {
+   "text": "我的手表数据还在传，心里有点发毛。",
+   "source": "llm",
+   "label": "Comment",
+   "template_text": "我还在观察。",
+   "prompt_sha256": "377a6146375582c9",
+   "model": "deepseek-chat",
+   "temperature": 0.9,
+   "chars": 17,
+   "cjk": 15,
+   "attempts": 1,
+   "lint": "ok",
+   "round": 30,
+   "sender": "D-11",
+   "group": "D",
+   "kind": "comment",
+   "visibility": "post",
+   "state": {
+    "belief": 0.001448,
+    "trust": 0.515751,
+    "valence": -0.022211,
+    "arousal": 0.362613,
+    "uncertainty": 0.322375,
+    "behavior": "feature_on"
+   },
+   "received": [
+    "B-1：「我认为这不是真的。」"
+   ]
+  },
+  "pub_0167": {
+   "text": "我手表上传还开着呢，反正我老盯着这个事儿。",
+   "source": "llm",
+   "label": "Comment",
+   "template_text": "我还在观察。",
+   "prompt_sha256": "a662105ba94a9dcd",
+   "model": "deepseek-chat",
+   "temperature": 0.9,
+   "chars": 21,
+   "cjk": 19,
+   "attempts": 1,
+   "lint": "ok",
+   "round": 30,
+   "sender": "D-13",
+   "group": "D",
+   "kind": "comment",
+   "visibility": "post",
+   "state": {
+    "belief": 0.001197,
+    "trust": 0.502068,
+    "valence": -0.018841,
+    "arousal": 0.321299,
+    "uncertainty": 0.269396,
+    "behavior": "feature_on"
+   },
+   "received": [
+    "B-1：「我认为这不是真的。」"
+   ]
+  }
+ }
+}

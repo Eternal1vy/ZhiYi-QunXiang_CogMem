@@ -57,6 +57,7 @@ class GroupSpec:
     peer_pressure: float = 0.10
     within_degree: int = 2
     between_degree: int = 1
+    institution: bool = False  # the group that speaks for the institution in the story
 
 
 @dataclass(frozen=True)
@@ -70,6 +71,57 @@ class MediaOutlet:
     @property
     def influence(self) -> float:
         return round(self.reach * self.credibility, 6)
+
+
+@dataclass(frozen=True)
+class BehaviorRule:
+    """Role-scoped behaviour switch (e.g. heavy users turning a feature off).
+
+    Agents whose ``role == rule.role`` accumulate a risk score from belief,
+    distrust (1 - trust_in_company), arousal and the share of peers already in
+    the ``triggered`` state; once ``risk >= behavior_threshold`` their
+    behaviour becomes ``triggered``.  A triggered agent keeps a small trust
+    drift (sticky behaviour) and is skipped by the stages named in ``blocks``
+    (``"publish"`` = public expressions, ``"forward"`` = private forwards).
+    """
+
+    role: str
+    triggered: str
+    weights: dict[str, float] = field(
+        default_factory=lambda: {"belief": 0.45, "distrust": 0.25, "arousal": 0.15, "peers": 0.15}
+    )
+    trust_drift: float = -0.005
+    blocks: tuple[str, ...] = ("publish", "forward")
+
+
+@dataclass(frozen=True)
+class CopyPack:
+    """Template copy + SDQC thresholds for agent-generated messages.
+
+    The defaults are neutral placeholders; scenario packs supply the real
+    story wording (``scenarios/packs/<id>.json`` -> ``copy``).
+    """
+
+    templates: dict[str, str] = field(
+        default_factory=lambda: {
+            "Support": "我倾向于相信这个说法。",
+            "Deny": "我觉得这不是真的。",
+            "Query": "有更多证据吗？",
+            "Comment": "我还要再观察一下。",
+        }
+    )
+    forward_text: str = "你听说了吗？大家都在传这件事。"
+    forward_credibility: float = 0.55
+    role_gate: dict[str, float] = field(default_factory=dict)
+    default_gate: float = 0.6
+    sdqc_trust_low: float = 0.40
+    sdqc_belief_high: float = 0.55
+    sdqc_trust_high: float = 0.55
+    sdqc_belief_low: float = 0.45
+    sdqc_uncertainty_high: float = 0.55
+
+
+DEFAULT_COPY = CopyPack()
 
 
 @dataclass(frozen=True)
@@ -208,6 +260,8 @@ class SocialKernel:
         outlets: list[MediaOutlet] | None = None,
         clock: ManualClock | None = None,
         seed: int = 0,
+        behavior: BehaviorRule | None = None,
+        copy: CopyPack | None = None,
     ) -> None:
         if not groups:
             raise ValueError("at least one group is required")
@@ -220,6 +274,10 @@ class SocialKernel:
         self.claim_id = self.config.claim_id
         self.groups = {g.group_id: g for g in groups}
         self.outlets = {o.outlet_id: o for o in (outlets or [])}
+        self.behavior = behavior
+        self.copy = copy or DEFAULT_COPY
+        self.institution_group_id = next((g.group_id for g in groups if g.institution), "")
+        self.institution_role = next((g.role for g in groups if g.institution), "")
         self.clock = clock or ManualClock(START)
         self.round = 0
         self.public_channel_closed = False
@@ -277,11 +335,13 @@ class SocialKernel:
                     privacy_concern=_clip(group.privacy_concern + rng.gauss(0.0, group.privacy_sd)),
                     behavior=group.initial_behavior,
                     trust_in_company=_clip(
-                        group.trust.get("C", 0.5) + rng.gauss(0.0, group.trust_sd)
+                        group.trust.get(self.institution_group_id, 0.5)
+                        + rng.gauss(0.0, group.trust_sd)
                     ),
                     behavior_threshold=_clip(
                         group.behavior_threshold + rng.gauss(0.0, 0.05)
                     ),
+                    institution_role=self.institution_role,
                 )
                 index += 1
 
@@ -510,28 +570,31 @@ class SocialKernel:
                     )
 
     def apply_behavior_policy(self) -> None:
+        rule = self.behavior
+        if rule is None:
+            return
+        w = rule.weights
         for agent in self.agents.values():
-            if agent.role != "heavy_user":
+            if agent.role != rule.role:
                 continue
-            if agent.behavior == "disabled":
-                # Behaviour is sticky; the fact that the company later clarifies
-                # does not immediately restore the feature.
-                agent.trust_in_company = _clip(agent.trust_in_company - 0.005)
+            if agent.behavior == rule.triggered:
+                # Behaviour is sticky; later clarifications do not immediately restore it.
+                agent.trust_in_company = _clip(agent.trust_in_company + rule.trust_drift)
                 continue
             peers = [self.agents[n] for n in self.network.neighbors(agent.name) if n in self.agents]
-            peer_disabled = (
-                sum(1 for a in peers if a.behavior == "disabled") / len(peers)
+            peer_triggered = (
+                sum(1 for a in peers if a.behavior == rule.triggered) / len(peers)
                 if peers
                 else 0.0
             )
             risk = (
-                0.45 * agent.belief
-                + 0.25 * (1.0 - agent.trust_in_company)
-                + 0.15 * agent.kernel.state.arousal
-                + 0.15 * peer_disabled
+                w.get("belief", 0.0) * agent.belief
+                + w.get("distrust", 0.0) * (1.0 - agent.trust_in_company)
+                + w.get("arousal", 0.0) * agent.kernel.state.arousal
+                + w.get("peers", 0.0) * peer_triggered
             )
             if risk >= agent.behavior_threshold:
-                agent.behavior = "disabled"
+                agent.behavior = rule.triggered
 
     def apply_public_expressions(self) -> list[Message]:
         """Generate public SDQC expressions for the next round.
@@ -542,27 +605,17 @@ class SocialKernel:
         base = self.config.base_public_rate
         if base <= 0 or self.public_channel_closed:
             return []
-        role_gate = {
-            "engineer": 0.80,
-            "journalist": 1.00,
-            "company": 0.80,
-            "heavy_user": 0.50,
-            "analyst": 0.80,
-        }
+        copy = self.copy
+        rule = self.behavior
         queued: list[Message] = []
         for agent in self.agents.values():
-            if agent.behavior == "disabled":
+            if rule is not None and "publish" in rule.blocks and agent.behavior == rule.triggered:
                 continue
-            p_post = base * (0.5 + 0.5 * agent.voice) * role_gate.get(agent.role, 0.6)
+            p_post = base * (0.5 + 0.5 * agent.voice) * copy.role_gate.get(agent.role, copy.default_gate)
             if agent.rng.random() >= p_post:
                 continue
             label = self._public_sdqc(agent)
-            text = {
-                "Support": "我也倾向于相信这个说法。",
-                "Deny": "我认为这不是真的。",
-                "Query": "有更多证据吗？",
-                "Comment": "我还在观察。",
-            }[label]
+            text = copy.templates[label]
             count = max(1, round(agent.reach * len(self.agents)))
             audience = tuple(
                 self._rng.sample(sorted(self.agents), min(count, len(self.agents)))
@@ -604,18 +657,20 @@ class SocialKernel:
         self.public_channel_closed = True
 
     def _public_sdqc(self, agent: SocialAgent) -> str:
-        if agent.trust_in_company < 0.40 and agent.belief >= 0.55:
+        copy = self.copy
+        if agent.trust_in_company < copy.sdqc_trust_low and agent.belief >= copy.sdqc_belief_high:
             return "Support"
-        if agent.trust_in_company >= 0.55 and agent.belief <= 0.45:
+        if agent.trust_in_company >= copy.sdqc_trust_high and agent.belief <= copy.sdqc_belief_low:
             return "Deny"
-        if agent.kernel.state.uncertainty >= 0.55:
+        if agent.kernel.state.uncertainty >= copy.sdqc_uncertainty_high:
             return "Query"
         return "Comment"
 
     def _queue_forwards(self) -> list[Message]:
         queued: list[Message] = []
+        rule = self.behavior
         for agent in self.agents.values():
-            if agent.behavior == "disabled":
+            if rule is not None and "forward" in rule.blocks and agent.behavior == rule.triggered:
                 continue
             if agent.belief < self.config.forward_threshold:
                 continue
@@ -639,10 +694,10 @@ class SocialKernel:
                     round=self.round + 1,
                     sender=agent.name,
                     recipients=targets,
-                    text="我也听说了这件事，群里还在传。",
+                    text=self.copy.forward_text,
                     claim_id=self.claim_id,
                     stance=agent.belief,
-                    credibility=0.55,
+                    credibility=self.copy.forward_credibility,
                     kind="rumor",
                     visibility="private",
                     channel="network",
@@ -763,59 +818,3 @@ class SocialKernel:
     def close(self) -> None:
         for agent in self.agents.values():
             agent.kernel.store.close()
-
-
-def smartwatch_groups() -> list[GroupSpec]:
-    """Example Phase-1 panel: A3 B3 C2 D14 E3 = 25 agents."""
-
-    return [
-        GroupSpec(
-            "A", "初级工程师", count=3, role="engineer",
-            reach=0.20, credibility=0.85, voice=0.40,
-            privacy_concern=0.45, initial_belief=0.20,
-            initial_affect=Affect(valence=-0.1, arousal=0.4, uncertainty=0.4),
-            trust={"C": 0.65, "B": 0.45, "D": 0.30, "E": 0.55},
-            color="#E05A5A",
-        ),
-        GroupSpec(
-            "B", "科技记者", count=3, role="journalist",
-            reach=0.85, credibility=0.55, voice=0.90,
-            privacy_concern=0.30, initial_belief=0.25,
-            initial_affect=Affect(valence=-0.2, arousal=0.6, uncertainty=0.35),
-            trust={"C": 0.35, "A": 0.70, "D": 0.40, "E": 0.60},
-            color="#D9A35A",
-        ),
-        GroupSpec(
-            "C", "公关/法务", count=2, role="company",
-            reach=0.90, credibility=0.45, voice=0.80,
-            privacy_concern=0.40, initial_belief=0.20,
-            initial_affect=Affect(valence=-0.3, arousal=0.5, uncertainty=0.5),
-            trust={"A": 0.50, "B": 0.30, "D": 0.35, "E": 0.50},
-            color="#4A90D9",
-        ),
-        GroupSpec(
-            "D", "重度用户", count=14, role="heavy_user",
-            reach=0.10, credibility=0.40, voice=0.30,
-            privacy_concern=0.90, initial_belief=0.15,
-            initial_behavior="feature_on",
-            initial_affect=Affect(valence=-0.4, arousal=0.7, uncertainty=0.65),
-            trust={"A": 0.45, "B": 0.55, "C": 0.25, "E": 0.60},
-            color="#7A9A5A",
-        ),
-        GroupSpec(
-            "E", "行业分析师", count=3, role="analyst",
-            reach=0.40, credibility=0.85, voice=0.50,
-            privacy_concern=0.40, initial_belief=0.20,
-            initial_affect=Affect(valence=0.0, arousal=0.3, uncertainty=0.3),
-            trust={"A": 0.65, "B": 0.55, "C": 0.40, "D": 0.55},
-            color="#5AAE8A",
-        ),
-    ]
-
-
-def smartwatch_outlets() -> list[MediaOutlet]:
-    return [
-        MediaOutlet("tech_daily", "科技日报", kind="media", reach=0.85, credibility=0.55),
-        MediaOutlet("company_blog", "公司公告", kind="company", reach=0.90, credibility=0.35),
-        MediaOutlet("independent_lab", "独立安全实验室", kind="independent", reach=0.50, credibility=0.90),
-    ]

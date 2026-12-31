@@ -9,6 +9,59 @@ using UnityEngine.UI;
 
 // ---- scenario / log schema (scripts/export_scenarios.py, scripts/export_log_driven.py) -----
 
+// Scenario-pack metadata (scenarios/packs/<id>.json → meta.packId/labels/outlets/streams/knobs/eventIds
+// written by scripts/export_scenarios.py pack_meta). Every field is a flat string/number list so
+// JsonUtility can read it; files exported before packs have none of these and fall back to the
+// built-in smartwatch defaults below.
+[Serializable]
+public class LogLabelItem
+{
+    public string id;
+    public string label;
+}
+
+[Serializable]
+public class LogLabels
+{
+    public LogLabelItem[] groups;
+    public LogLabelItem[] roles;
+    public LogLabelItem[] behaviors;
+    public LogLabelItem[] events;
+    public string disabledMetric;
+    public string roleFallback;
+}
+
+[Serializable]
+public class LogOutletInfo
+{
+    public string id;
+    public string label;
+    public string kind;
+    public float reach;
+    public float credibility;
+}
+
+[Serializable]
+public class LogStreamInfo
+{
+    public string id;
+    public string type;
+    public string label;
+    public string credLabel;
+    public string note;
+}
+
+[Serializable]
+public class LogKnobInfo
+{
+    public string key;
+    public string type;
+    public string min;
+    public string max;
+    public string defaultValue;
+    public string label;
+}
+
 [Serializable]
 public class LogMeta
 {
@@ -35,6 +88,13 @@ public class LogMeta
     public string displayNote;
     public string textNote;
     public LogTextLayer textLayer;
+    public string packId;
+    public string packTitle;
+    public LogLabels labels;
+    public LogOutletInfo[] outlets;
+    public LogStreamInfo[] streams;
+    public LogKnobInfo[] knobs;
+    public string[] eventIds;
 }
 
 // Text layer provenance: llm lines were written by the model from each sender's group profile +
@@ -178,7 +238,36 @@ public partial class LogDrivenDemo : MonoBehaviour
         new Color(0.35f, 0.68f, 0.54f)
     };
     private static readonly string[] GroupIds = { "A", "B", "C", "D", "E" };
-    private static readonly string[] GroupLabels = { "工程师", "科技记者", "公司公关", "重度用户", "分析师" };
+
+    // Built-in smartwatch wording (the default pack); ApplyMetaLabels overlays a scenario's own
+    // meta.labels on top so a pack can rename groups / roles / behaviors without code changes.
+    private static readonly string[] DefaultGroupLabels = { "工程师", "科技记者", "公司公关", "重度用户", "分析师" };
+    private static readonly Dictionary<string, string> DefaultBehaviorLabels = new Dictionary<string, string>
+    {
+        { "disabled", "已关闭上传" }, { "feature_on", "仍开启上传" }, { "stay", "保持默认" },
+    };
+    private static readonly Dictionary<string, string> DefaultRoleLabels = new Dictionary<string, string>
+    {
+        { "engineer", "工程师" }, { "journalist", "科技记者" }, { "company", "公司公关" },
+        { "heavy_user", "重度用户" }, { "analyst", "分析师" }, { "media", "科技媒体" },
+    };
+    private const string DefaultRoleFallback = "媒体";
+    private const string DefaultDisabledMetric = "终局关闭上传人数";
+    private static readonly Dictionary<string, string> DefaultEventLabels = new Dictionary<string, string>
+    {
+        { "e01_prebunk", "协议说明" }, { "e02_engineer_leak", "工程师私下透露" }, { "e03_media_story", "科技日报首发报道" },
+        { "e04_journalist_question", "记者追问" }, { "e05_company_clarify", "公司内部澄清" }, { "e06_user_disables", "用户关闭上传" },
+        { "e07_analyst_audit", "分析师提议审计" }, { "e08_media_followup", "媒体跟进" }, { "e09_company_debunk", "公司公开辟谣" },
+        { "e10_audit_result", "独立审计结果" }, { "e11_user_residual", "用户残留担忧" }, { "e12_final_announcement", "最终公告" },
+        { "e13_platform_takedown", "平台撤下话题" },
+    };
+
+    private static string[] GroupLabels = (string[])DefaultGroupLabels.Clone();
+    private static Dictionary<string, string> BehaviorLabels = new Dictionary<string, string>(DefaultBehaviorLabels);
+    private static Dictionary<string, string> RoleLabels = new Dictionary<string, string>(DefaultRoleLabels);
+    private static Dictionary<string, string> EventLabels = new Dictionary<string, string>(DefaultEventLabels);
+    private static string RoleFallbackLabel = DefaultRoleFallback;
+    private static string DisabledMetricLabel = DefaultDisabledMetric;
 
     // Speech layout geometry (canvas-space, centred 1920x1080 reference).
     private static readonly Vector2 SpeechCardHome = new Vector2(-560f, 10f);
@@ -250,11 +339,13 @@ public partial class LogDrivenDemo : MonoBehaviour
     // film state
     private bool filmPaused;
     private readonly Image[] stripFills = new Image[5];
+    private readonly Text[] stripLabels = new Text[5];
     private readonly Text[] stripValues = new Text[5];
     private readonly Text[] stripOpinions = new Text[5];
     private readonly Image[] railTicks = new Image[30];
     private Transform railStripT;
     private RectTransform railStripRt;
+    private Text railStartText, railEndText;
     private readonly List<Image> railMarkers = new List<Image>();
     private readonly List<int> railMarkerRounds = new List<int>();
 
@@ -262,6 +353,7 @@ public partial class LogDrivenDemo : MonoBehaviour
     private Text descText;
     private Text statsText;
     private Text statusBadgeText;
+    private Text titleText;
     private Text provTextC;
     private readonly List<Image> tabBg = new List<Image>();
     private readonly List<Text> tabText = new List<Text>();
@@ -378,11 +470,17 @@ public partial class LogDrivenDemo : MonoBehaviour
         sandboxSmoke = Array.IndexOf(args, "--sandbox-smoke") >= 0;
         editorSmoke = Array.IndexOf(args, "--editor-smoke") >= 0;
         voiceSmoke = Array.IndexOf(args, "--voice-smoke") >= 0;
-        captureMode = Array.IndexOf(args, "--capture") >= 0 || videoMode || sandboxSmoke || editorSmoke || voiceSmoke;
+        packSmoke = Array.IndexOf(args, "--pack-smoke") >= 0;
+        stageSmoke = Array.IndexOf(args, "--stage-smoke") >= 0;
+        directorSmoke = Array.IndexOf(args, "--director-smoke") >= 0;
+        captureMode = Array.IndexOf(args, "--capture") >= 0 || videoMode || sandboxSmoke || editorSmoke || voiceSmoke || packSmoke || stageSmoke || directorSmoke;
         if (videoMode) StartCoroutine(VideoRoutine());
         else if (sandboxSmoke) StartCoroutine(SandboxSmokeRoutine());
         else if (editorSmoke) StartCoroutine(EditorSmokeRoutine());
         else if (voiceSmoke) StartCoroutine(VoiceSmokeRoutine());
+        else if (packSmoke) StartCoroutine(PackSmokeRoutine());
+        else if (stageSmoke) StartCoroutine(StageSmokeRoutine());
+        else if (directorSmoke) StartCoroutine(DirectorSmokeRoutine());
         else if (captureMode) StartCoroutine(CaptureRoutine());
     }
 
@@ -390,7 +488,7 @@ public partial class LogDrivenDemo : MonoBehaviour
     {
         if (!captureMode)
         {
-            if (!obsMode && !editMode && !filmPaused) elapsed += Time.deltaTime;
+            if (!obsMode && !editMode && !packMode && !stageMode && !directorMode && !filmPaused) elapsed += Time.deltaTime;
             HandleInput();
             PollSandbox();
             UpdateSandboxBanner();
@@ -411,6 +509,9 @@ public partial class LogDrivenDemo : MonoBehaviour
             return;
         }
         if (editMode) { PumpEditor(); return; }
+        if (packMode) { PumpPack(); return; }
+        if (stageMode) { PumpStage(); return; }
+        if (directorMode) { PumpDirector(); return; }
         if (log == null || log.shots == null || log.shots.Length == 0) return;
         float t = Now;
         int idx = ShotIndexAt(t);
@@ -444,29 +545,47 @@ public partial class LogDrivenDemo : MonoBehaviour
         }
         if (!typing)
         {
-            if (Input.GetKeyDown(KeyCode.Tab)) SetMode((CurrentViewMode() + 1) % 3);
-            if (Input.GetKeyDown(KeyCode.F5)) TryStartSandboxRerun();
+            if (Input.GetKeyDown(KeyCode.Tab)) SetMode((CurrentViewMode() + 1) % 6);
+            if (Input.GetKeyDown(KeyCode.F5)) { if (packMode) PStartRun(); else TryStartSandboxRerun(); }
             if (Input.GetKeyDown(KeyCode.F2)) ReloadSandboxFromDisk();
             for (int i = 0; i < 9 && i < scenarios.Count; i++)
                 if (Input.GetKeyDown((KeyCode)((int)KeyCode.Alpha1 + i))) SwitchScenario(i);
-            if (!editMode)
+            if (!editMode && !packMode)
             {
                 if (Input.GetKeyDown(KeyCode.Space))
                 {
                     if (obsMode) { obsPlaying = !obsPlaying; obsPlayTimer = 0f; obsDirty = true; }
+                    else if (stageMode) { stagePlaying = !stagePlaying; stagePlayTimer = 0f; RefreshStageBadge(); }
+                    else if (directorMode) { drPlaying = !drPlaying; drPlayTimer = 0f; drDirty = true; }
                     else filmPaused = !filmPaused;
                 }
                 if (Input.GetKeyDown(KeyCode.R))
                 {
                     if (obsMode) { obsRound = 0; obsPlaying = false; obsDirty = true; }
+                    else if (stageMode) StageReset();
+                    else if (directorMode) DirectorReset();
                     else { elapsed = 0f; filmPaused = false; curShot = -1; }
                 }
-                if (obsMode)
+                if (directorMode)
+                {
+                    if (Input.GetKeyDown(KeyCode.LeftArrow)) { drPlaying = false; DirectorSetBeat(drBeat - 1); }
+                    if (Input.GetKeyDown(KeyCode.RightArrow)) { drPlaying = false; DirectorSetBeat(drBeat + 1); }
+                    if (Input.GetKeyDown(KeyCode.W) || Input.GetKeyDown(KeyCode.UpArrow)) DirectorCycleOption(-1);
+                    if (Input.GetKeyDown(KeyCode.S) || Input.GetKeyDown(KeyCode.DownArrow)) DirectorCycleOption(1);
+                }
+                else if (obsMode)
                 {
                     if (Input.GetKeyDown(KeyCode.LeftArrow)) { obsPlaying = false; SetObsRound(obsRound - 1); }
                     if (Input.GetKeyDown(KeyCode.RightArrow)) { obsPlaying = false; SetObsRound(obsRound + 1); }
                     if (Input.GetKeyDown(KeyCode.W) || Input.GetKeyDown(KeyCode.UpArrow)) CycleAgent(-1);
                     if (Input.GetKeyDown(KeyCode.S) || Input.GetKeyDown(KeyCode.DownArrow)) CycleAgent(1);
+                }
+                else if (stageMode)
+                {
+                    if (Input.GetKeyDown(KeyCode.LeftArrow)) { stagePlaying = false; StageSetRound(stageRound - 1); }
+                    if (Input.GetKeyDown(KeyCode.RightArrow)) { stagePlaying = false; StageSetRound(stageRound + 1); }
+                    if (Input.GetKeyDown(KeyCode.W) || Input.GetKeyDown(KeyCode.UpArrow)) StageCycleVenue(-1);
+                    if (Input.GetKeyDown(KeyCode.S) || Input.GetKeyDown(KeyCode.DownArrow)) StageCycleVenue(1);
                 }
                 else
                 {
@@ -486,8 +605,14 @@ public partial class LogDrivenDemo : MonoBehaviour
         if (RectTransformUtility.RectangleContainsScreenPoint(filmBtnRt, sp, null)) { SetMode(0); return; }
         if (RectTransformUtility.RectangleContainsScreenPoint(obsBtnRt, sp, null)) { SetMode(1); return; }
         if (editBtnRt != null && RectTransformUtility.RectangleContainsScreenPoint(editBtnRt, sp, null)) { SetMode(2); return; }
+        if (packBtnRt != null && RectTransformUtility.RectangleContainsScreenPoint(packBtnRt, sp, null)) { SetMode(3); return; }
+        if (stageBtnRt != null && RectTransformUtility.RectangleContainsScreenPoint(stageBtnRt, sp, null)) { SetMode(4); return; }
+        if (directorBtnRt != null && RectTransformUtility.RectangleContainsScreenPoint(directorBtnRt, sp, null)) { SetMode(5); return; }
         if (rerunBtnRt != null && RectTransformUtility.RectangleContainsScreenPoint(rerunBtnRt, sp, null)) { TryStartSandboxRerun(); return; }
         if (editMode) { HandleEditorClick(sp); return; }
+        if (packMode) { HandleEditorClick(sp); return; }
+        if (stageMode) { if (HandleStageClick(sp)) return; }
+        if (directorMode) { if (HandleDirectorClick(sp)) return; }
         if (obsMode)
         {
             for (int i = 0; i < rosterCells.Count; i++)
@@ -505,10 +630,11 @@ public partial class LogDrivenDemo : MonoBehaviour
             if (RectTransformUtility.ScreenPointToLocalPointInRectangle(railStripRt, sp, null, out local)
                 && local.x >= -530f && local.x <= 530f && local.y >= -29f && local.y <= 29f)
             {
-                int ri = Mathf.RoundToInt((local.x + 464f) / 32f);
+                int ri = Mathf.RoundToInt((local.x - RailX0()) / 32f);
                 if (ri >= 0 && ri < Mathf.Min(RoundsCount(), 30))
                 {
                     if (obsMode) { obsPlaying = false; SetObsRound(ri); }
+                    else if (stageMode) { stagePlaying = false; StageSetRound(ri); }
                     else JumpToRoundShot(ri);
                 }
             }
@@ -730,15 +856,137 @@ public partial class LogDrivenDemo : MonoBehaviour
         return 0;
     }
 
+    private static void ApplyMetaLabels(LogMeta meta)
+    {
+        GroupLabels = (string[])DefaultGroupLabels.Clone();
+        BehaviorLabels = new Dictionary<string, string>(DefaultBehaviorLabels);
+        RoleLabels = new Dictionary<string, string>(DefaultRoleLabels);
+        EventLabels = new Dictionary<string, string>(DefaultEventLabels);
+        RoleFallbackLabel = DefaultRoleFallback;
+        DisabledMetricLabel = DefaultDisabledMetric;
+        var lab = meta != null ? meta.labels : null;
+        if (lab == null) return;
+        if (lab.groups != null)
+            foreach (var it in lab.groups)
+            {
+                if (it == null || string.IsNullOrEmpty(it.id) || string.IsNullOrEmpty(it.label)) continue;
+                int gi = Array.IndexOf(GroupIds, it.id);
+                if (gi >= 0) GroupLabels[gi] = it.label;
+            }
+        if (lab.roles != null)
+            foreach (var it in lab.roles)
+                if (it != null && !string.IsNullOrEmpty(it.id) && !string.IsNullOrEmpty(it.label)) RoleLabels[it.id] = it.label;
+        if (lab.behaviors != null)
+            foreach (var it in lab.behaviors)
+                if (it != null && !string.IsNullOrEmpty(it.id) && !string.IsNullOrEmpty(it.label)) BehaviorLabels[it.id] = it.label;
+        if (lab.events != null)
+            foreach (var it in lab.events)
+                if (it != null && !string.IsNullOrEmpty(it.id) && !string.IsNullOrEmpty(it.label)) EventLabels[it.id] = it.label;
+        if (!string.IsNullOrEmpty(lab.roleFallback)) RoleFallbackLabel = lab.roleFallback;
+        if (!string.IsNullOrEmpty(lab.disabledMetric)) DisabledMetricLabel = lab.disabledMetric;
+    }
+
+    private static string EventLabel(string id, string fallback = null)
+    {
+        if (string.IsNullOrEmpty(id)) return "";
+        string label;
+        if (EventLabels.TryGetValue(id, out label)) return label;
+        return string.IsNullOrEmpty(fallback) ? id : fallback;
+    }
+
+    // Display name for anyone who sends a message: outlet label for media accounts, "科技记者1号" for people.
+    private string AgentName(string id)
+    {
+        if (string.IsNullOrEmpty(id)) return "";
+        if (log != null && log.meta != null && log.meta.outlets != null)
+            foreach (var o in log.meta.outlets)
+                if (o != null && o.id == id) return string.IsNullOrEmpty(o.label) ? id : o.label;
+        return PersonShort(id);
+    }
+
+    private static string SeatLabel(string id)
+    {
+        if (string.IsNullOrEmpty(id)) return "";
+        int dash = id.IndexOf('-');
+        return dash > 0 && dash < id.Length - 1 ? id.Substring(dash + 1) + "号" : id;
+    }
+
+    // Drop the role caption when the display name already starts with it ("科技记者1号" · "科技记者").
+    private static string RoleUnlessInName(string name, string role)
+    {
+        if (string.IsNullOrEmpty(role)) return "";
+        if (!string.IsNullOrEmpty(name) && name.Length > role.Length && name.StartsWith(role, StringComparison.Ordinal)) return "";
+        return role;
+    }
+
+    // Plain-Chinese wording for the fixed expression / visibility / channel / stance enums.
+    private static string KindLabel(string k)
+    {
+        switch (k)
+        {
+            case "media": return "公开报道";
+            case "speech": return "公开发言";
+            case "rumor": return "私下转述";
+            case "question": return "私下请教";
+            case "debunk": return "辟谣说明";
+            case "announcement": return "正式公告";
+            case "action": return "个人行为";
+            case "comment": return "公开评论";
+            case "report": return "调查报道";
+            case "takedown": return "平台处理";
+            case "post": return "公开帖子";
+            case "news": return "新闻报道";
+            case "prebunk": return "预先辟谣";
+        }
+        return string.IsNullOrEmpty(k) ? "—" : k;
+    }
+
+    private static string VisibilityLabel(string v)
+    {
+        switch (v)
+        {
+            case "public": return "公开";
+            case "post": return "公开";
+            case "private": return "私下";
+            case "media": return "媒体";
+        }
+        return string.IsNullOrEmpty(v) ? "—" : v;
+    }
+
+    private static string ChannelLabel(string c)
+    {
+        switch (c)
+        {
+            case "media": return "媒体发布";
+            case "independent": return "独立机构发布";
+            case "company": return "公司公告";
+            case "public": return "公开动态";
+            case "private": return "私聊";
+            case "dm": return "私聊";
+            case "network": return "私下群聊";
+            case "feed": return "信息流";
+            case "broadcast": return "群发";
+        }
+        return string.IsNullOrEmpty(c) ? "—" : c;
+    }
+
+    private static string SdqcLabel(string q)
+    {
+        switch (q)
+        {
+            case "Support": return "支持";
+            case "Deny": return "否认";
+            case "Query": return "求证";
+            case "Comment": return "评论";
+        }
+        return string.IsNullOrEmpty(q) ? "—" : q;
+    }
+
     private static string BehaviorLabel(string b)
     {
-        switch (b)
-        {
-            case "disabled": return "已关闭上传";
-            case "feature_on": return "仍开启上传";
-            case "stay": return "保持默认";
-        }
-        return string.IsNullOrEmpty(b) ? "—" : b;
+        if (string.IsNullOrEmpty(b)) return "—";
+        string label;
+        return BehaviorLabels.TryGetValue(b, out label) ? label : b;
     }
 
     private static Color BehaviorColor(string b)
@@ -754,16 +1002,10 @@ public partial class LogDrivenDemo : MonoBehaviour
 
     private static string RoleLabel(string r)
     {
-        switch (r)
-        {
-            case "engineer": return "工程师";
-            case "journalist": return "科技记者";
-            case "company": return "公司公关";
-            case "heavy_user": return "重度用户";
-            case "analyst": return "分析师";
-            case "media": return "科技媒体";
-        }
-        return string.IsNullOrEmpty(r) ? "" : r;
+        if (string.IsNullOrEmpty(r)) return "";
+        string label;
+        if (RoleLabels.TryGetValue(r, out label)) return label;
+        return string.IsNullOrEmpty(RoleFallbackLabel) ? r : RoleFallbackLabel;
     }
 
     // ---- build helpers ------------------------------------------------------------------
@@ -910,6 +1152,10 @@ public partial class LogDrivenDemo : MonoBehaviour
             case "无奈": return new Color(0.36f, 0.47f, 0.30f, 1f);
             case "期待": return new Color(0.18f, 0.52f, 0.46f, 1f);
             case "怀疑": return new Color(0.42f, 0.34f, 0.64f, 1f);
+            case "支持": return new Color(0.70f, 0.22f, 0.18f, 1f);
+            case "否认": return new Color(0.20f, 0.42f, 0.68f, 1f);
+            case "求证": return new Color(0.68f, 0.27f, 0.38f, 1f);
+            case "评论": return new Color(0.62f, 0.48f, 0.13f, 1f);
         }
         return new Color(0.42f, 0.29f, 0.16f, 1f);
     }
@@ -985,6 +1231,9 @@ public partial class LogDrivenDemo : MonoBehaviour
         BuildRail();
         BuildObserver();
         BuildEditRoot();
+        BuildPackRoot();
+        BuildStageRoot();
+        BuildDirectorRoot();
         BuildFoot();
         // Film shots and the observer share one full-canvas slot layer (only one is active at a time).
         var sr = new GameObject("ShotsRoot");
@@ -1004,6 +1253,7 @@ public partial class LogDrivenDemo : MonoBehaviour
         var plate = PanelAtTL(canvas.transform, "TitlePlate", DarkPlate, 105f, 82f, 330f, 64f);
         var title = TextAtTL(plate.transform, "Title", "引擎场景 · 观测台", 30, GoldLight, TextAnchor.MiddleLeft, 18f, 5f, 312f, 54f, true);
         title.horizontalOverflow = HorizontalWrapMode.Overflow;
+        titleText = title;
 
         BuildTabs();
         BuildModeButtons();
@@ -1043,7 +1293,7 @@ public partial class LogDrivenDemo : MonoBehaviour
         tabRts.Clear();
         int n = scenarios.Count;
         if (n == 0) return;
-        float x0 = 447f, xEnd = 1490f, gap = 5f;
+        float x0 = 441f, xEnd = 1492f, gap = 5f;
         float w = Mathf.Min(146f, (xEnd - x0 - gap * (n - 1)) / n);
         for (int i = 0; i < n; i++)
         {
@@ -1057,6 +1307,11 @@ public partial class LogDrivenDemo : MonoBehaviour
             int fs = 16;
             if (TextWidth(label, fs) > w - 6f) fs = 13;
             if (TextWidth(label, fs) > w - 6f) fs = 11;
+            if (TextWidth(label, fs) > w - 6f)
+            {
+                while (label.Length > 2 && TextWidth(label + "…", fs) > w - 6f) label = label.Substring(0, label.Length - 1);
+                label += "…";
+            }
             var t = TextAtTL(tab.transform, "Label", label, fs, MutedInk, TextAnchor.MiddleCenter, 0f, 4f, w, 44f);
             t.horizontalOverflow = HorizontalWrapMode.Overflow;
             tabBg.Add(tab.GetComponent<Image>());
@@ -1068,18 +1323,23 @@ public partial class LogDrivenDemo : MonoBehaviour
 
     private void BuildModeButtons()
     {
-        filmBtnImg = MakeModeButton("ModeFilm", "回放", 1500f, out filmBtnRt, out filmBtnText);
-        obsBtnImg = MakeModeButton("ModeObs", "观测", 1577f, out obsBtnRt, out obsBtnText);
-        editBtnImg = MakeModeButton("ModeEdit", "编辑", 1654f, out editBtnRt, out editBtnText);
-        rerunBtnImg = MakeModeButton("ModeRerun", "重跑", 1731f, out rerunBtnRt, out rerunBtnText);
+        filmBtnImg = MakeModeButton("ModeFilm", "回放", 1497f, out filmBtnRt, out filmBtnText);
+        obsBtnImg = MakeModeButton("ModeObs", "观测", 1542.3f, out obsBtnRt, out obsBtnText);
+        editBtnImg = MakeModeButton("ModeEdit", "编辑", 1587.6f, out editBtnRt, out editBtnText);
+        packBtnImg = MakeModeButton("ModePack", "剧本", 1632.9f, out packBtnRt, out packBtnText);
+        stageBtnImg = MakeModeButton("ModeStage", "场景", 1678.2f, out stageBtnRt, out stageBtnText);
+        directorBtnImg = MakeModeButton("ModeDirector", "导演", 1723.5f, out directorBtnRt, out directorBtnText);
+        rerunBtnImg = MakeModeButton("ModeRerun", "重跑", 1768.8f, out rerunBtnRt, out rerunBtnText);
     }
 
     private Image MakeModeButton(string name, string label, float x, out RectTransform rt, out Text text)
     {
-        var p = PanelAtTL(canvas.transform, name, Parchment, x, 88f, 75f, 52f);
+        const float bw = 41f;
+        var p = PanelAtTL(canvas.transform, name, Parchment, x, 88f, bw, 52f);
         var e = p.AddComponent<Outline>(); e.effectColor = Brown; e.effectDistance = new Vector2(2f, -2f); e.useGraphicAlpha = true;
         rt = (RectTransform)p.transform;
-        text = TextAtTL(p.transform, "Label", label, 17, MutedInk, TextAnchor.MiddleCenter, 0f, 4f, 75f, 44f);
+        text = TextAtTL(p.transform, "Label", label, 16, MutedInk, TextAnchor.MiddleCenter, 0f, 4f, bw, 44f);
+        text.horizontalOverflow = HorizontalWrapMode.Overflow;
         return p.GetComponent<Image>();
     }
 
@@ -1089,7 +1349,7 @@ public partial class LogDrivenDemo : MonoBehaviour
             new Vector2(0.5f, 0.5f), new Vector2(0f, -488f), new Vector2(1680f, 24f), false);
         provTextC.horizontalOverflow = HorizontalWrapMode.Overflow;
         var hint = TextNode(canvas.transform, "Hint",
-            "1–9 场景 · Tab 切换 回放/观测/编辑 · ←/→ 轮次或镜头 · W/S 换人 · 空格 自动 · R 重置 · F5 重跑下一 seed · F2 刷新页签 · 点击页签 / 名册 / 时间轴 / 动态行",
+            "1–9 场景 · Tab 切换 回放/观测/编辑/剧本/场景/导演 · ←/→ 轮次或镜头或幕 · W/S 换人/场馆/选项 · 空格 自动 · R 重置 · F5 重跑 / 试跑 · F2 刷新页签 · 点击页签 / 名册 / 时间轴 / 动态行",
             14, new Color(0.36f, 0.31f, 0.26f, 0.95f), TextAnchor.MiddleCenter,
             new Vector2(0.5f, 0.5f), new Vector2(0f, -508f), new Vector2(1680f, 20f), false);
         hint.horizontalOverflow = HorizontalWrapMode.Overflow;
@@ -1107,7 +1367,7 @@ public partial class LogDrivenDemo : MonoBehaviour
             edge.effectDistance = new Vector2(2f, -2f);
             edge.useGraphicAlpha = true;
             Box(chip.transform, new Vector2(-152, 0), new Vector2(6, 36), GroupColors[i]);
-            TextNode(chip.transform, "Label" + i, GroupIds[i] + " " + GroupLabels[i], 16, Ink, TextAnchor.MiddleLeft,
+            stripLabels[i] = TextNode(chip.transform, "Label" + i, GroupIds[i] + " " + GroupLabels[i], 16, Ink, TextAnchor.MiddleLeft,
                 new Vector2(0.5f, 0.5f), new Vector2(-45, 9), new Vector2(190, 22), false);
             stripValues[i] = TextNode(chip.transform, "Value" + i, "", 18, Ink, TextAnchor.MiddleRight,
                 new Vector2(0.5f, 0.5f), new Vector2(120, 9), new Vector2(70, 24), false);
@@ -1137,7 +1397,7 @@ public partial class LogDrivenDemo : MonoBehaviour
     {
         // 30 round ticks along the bottom; ticks before the current round are steel blue, the current
         // round is gold, and rounds that own a shot carry a brown diamond marker above the tick.
-        var strip = Panel(canvas.transform, "RailStrip", Parchment, new Vector2(0f, -432f), new Vector2(1060f, 58f));
+        var strip = Panel(canvas.transform, "RailStrip", Parchment, new Vector2(0f, -432f), new Vector2(1124f, 58f));
         var edge = strip.AddComponent<Outline>();
         edge.effectColor = Brown;
         edge.effectDistance = new Vector2(2f, -2f);
@@ -1149,10 +1409,17 @@ public partial class LogDrivenDemo : MonoBehaviour
         {
             railTicks[i] = Box(strip.transform, new Vector2(-464f + i * 32f, 0f), new Vector2(22f, 14f), new Color(0.88f, 0.85f, 0.79f, 1f));
         }
-        TextNode(strip.transform, "R1", "R1", 14, MutedInk, TextAnchor.MiddleLeft,
-            new Vector2(0.5f, 0.5f), new Vector2(-503f, 0f), new Vector2(36f, 22f), false);
-        TextNode(strip.transform, "R30", "R30", 14, MutedInk, TextAnchor.MiddleRight,
-            new Vector2(0.5f, 0.5f), new Vector2(501f, 0f), new Vector2(40f, 22f), false);
+        railStartText = TextNode(strip.transform, "R1", "第1轮", 14, MutedInk, TextAnchor.MiddleLeft,
+            new Vector2(0.5f, 0.5f), new Vector2(-497f, 0f), new Vector2(44f, 22f), false);
+        railEndText = TextNode(strip.transform, "R30", "第30轮", 14, MutedInk, TextAnchor.MiddleRight,
+            new Vector2(0.5f, 0.5f), new Vector2(499f, 0f), new Vector2(56f, 22f), false);
+    }
+
+    // First tick x for the current scenario's round count (ticks are centred in the strip).
+    private float RailX0()
+    {
+        int n = Mathf.Clamp(RoundsCount(), 1, railTicks.Length);
+        return -((n - 1) * 32f) * 0.5f;
     }
 
     private void RebuildRailMarkers()
@@ -1167,11 +1434,12 @@ public partial class LogDrivenDemo : MonoBehaviour
         railMarkerRounds.Clear();
         if (log == null || log.shots == null) return;
         int n = Mathf.Min(RoundsCount(), 30);
+        float x0 = RailX0();
         var seen = new HashSet<int>();
         foreach (var s in log.shots)
         {
             if (s == null || s.round_index < 0 || s.round_index >= n || !seen.Add(s.round_index)) continue;
-            var m = Box(railStripT, new Vector2(-464f + s.round_index * 32f, 16f), new Vector2(8f, 8f), Brown);
+            var m = Box(railStripT, new Vector2(x0 + s.round_index * 32f, 16f), new Vector2(8f, 8f), Brown);
             m.gameObject.name = "Marker";
             m.rectTransform.localRotation = Quaternion.Euler(0f, 0f, 45f);
             railMarkers.Add(m);
@@ -1181,12 +1449,25 @@ public partial class LogDrivenDemo : MonoBehaviour
 
     private void RefreshRail(int curRoundIdx)
     {
+        int n = Mathf.Clamp(RoundsCount(), 1, railTicks.Length);
+        float x0 = RailX0();
         for (int i = 0; i < railTicks.Length; i++)
         {
             if (railTicks[i] == null) continue;
+            bool on = i < n;
+            if (railTicks[i].gameObject.activeSelf != on) railTicks[i].gameObject.SetActive(on);
+            if (!on) continue;
+            railTicks[i].rectTransform.anchoredPosition = new Vector2(x0 + i * 32f, 0f);
             Color c = i < curRoundIdx ? new Color(0.62f, 0.69f, 0.78f, 1f)
                 : (i == curRoundIdx ? new Color(0.85f, 0.62f, 0.18f, 1f) : new Color(0.88f, 0.85f, 0.79f, 1f));
             railTicks[i].color = c;
+        }
+        if (railStartText != null) railStartText.rectTransform.anchoredPosition = new Vector2(x0 - 39f, 0f);
+        if (railEndText != null)
+        {
+            string t = "第" + n + "轮";
+            if (railEndText.text != t) railEndText.text = t;
+            railEndText.rectTransform.anchoredPosition = new Vector2(x0 + (n - 1) * 32f + 45f, 0f);
         }
         for (int i = 0; i < railMarkers.Count; i++)
             railMarkers[i].color = railMarkerRounds[i] == curRoundIdx ? new Color(0.85f, 0.62f, 0.18f, 1f) : Brown;
@@ -1202,20 +1483,35 @@ public partial class LogDrivenDemo : MonoBehaviour
         }
         if (filmBtnImg != null)
         {
-            bool film = !obsMode && !editMode;
+            bool film = !obsMode && !editMode && !packMode && !stageMode && !directorMode;
             filmBtnImg.color = film ? GoldActive : Parchment;
             filmBtnText.color = film ? Color.white : MutedInk;
             obsBtnImg.color = obsMode ? GoldActive : Parchment;
             obsBtnText.color = obsMode ? Color.white : MutedInk;
             editBtnImg.color = editMode ? GoldActive : Parchment;
             editBtnText.color = editMode ? Color.white : MutedInk;
+            if (packBtnImg != null)
+            {
+                packBtnImg.color = packMode ? GoldActive : Parchment;
+                packBtnText.color = packMode ? Color.white : MutedInk;
+            }
+        }
+        if (stageBtnImg != null)
+        {
+            stageBtnImg.color = stageMode ? GoldActive : Parchment;
+            stageBtnText.color = stageMode ? Color.white : MutedInk;
+        }
+        if (directorBtnImg != null)
+        {
+            directorBtnImg.color = directorMode ? GoldActive : Parchment;
+            directorBtnText.color = directorMode ? Color.white : MutedInk;
         }
         if (rerunBtnImg != null)
         {
             bool running = sandboxProc != null;
             rerunBtnImg.color = running ? GoldActive : Parchment;
             rerunBtnText.text = running ? "重跑中" : "重跑";
-            rerunBtnText.fontSize = running ? 15 : 17;
+            rerunBtnText.fontSize = running ? 13 : 16;
             rerunBtnText.color = running ? Color.white : MutedInk;
         }
     }
@@ -1230,18 +1526,20 @@ public partial class LogDrivenDemo : MonoBehaviour
         if (!string.IsNullOrEmpty(m.stats))
             statsText.text = m.stats + (string.IsNullOrEmpty(m.displayNote) ? "" : " ｜ " + m.displayNote);
         else
-            statsText.text = "events " + m.eventCount + " · messages " + m.messageCount + " · shots " + m.shotCount
-                + " · " + F2(m.total) + " s" + (m.validated ? " · 已校验" : "");
+            statsText.text = "消息 " + m.messageCount + " 条 · 镜头 " + m.shotCount + " 个 · 全程 " + F2(m.total) + " 秒"
+                + (m.validated ? " · 已校验" : "");
         bool fromSandbox = curScn >= 0 && curScn < scenarios.Count && scenarios[curScn].fromSandbox;
-        if (fromSandbox)
-            provTextC.text = "沙盒场景 " + m.scenarioId + "（" + m.arm + " · seed " + m.seed + "）· runs/sandbox/scenario_"
-                + m.scenarioId + ".json · " + (m.textNote ?? "") + " · " + (m.validated ? "已校验" : "未校验");
-        else if (!string.IsNullOrEmpty(m.scenarioId) && m.scenarioId != "log_driven")
-            provTextC.text = "场景 " + m.scenarioId + "（" + m.arm + " · seed " + m.seed + "）· scenarios/scenario_"
-                + m.scenarioId + ".json · " + (m.textNote ?? "") + " · " + (m.validated ? "已校验" : "未校验");
-        else
-            provTextC.text = "数据：demo_data.json（treatment）+ log_driven.json · 台词 = 日志原文 · 态度 = 状态查表 · 每条镜头 / 态度可回溯到 event_id";
+        string packName = m != null && !string.IsNullOrEmpty(m.packTitle) ? m.packTitle : "";
+        string prov = (fromSandbox ? "沙盒派生场景" : "内置场景")
+            + (packName.Length > 0 ? " · 剧本「" + packName + "」" : "")
+            + " · 随机种子 " + m.seed
+            + (string.IsNullOrEmpty(m.textNote) ? "" : " · " + m.textNote)
+            + " · " + (m.validated ? "已校验" : "未校验");
+        provTextC.text = prov;
         if (editMode) RefreshEditorBadge();
+        if (packMode) RefreshPackStatus();
+        if (stageMode) RefreshStageBadge();
+        if (directorMode) RefreshDirectorBadge();
     }
 
     private void RefreshFilmChrome(int idx)
@@ -1249,7 +1547,8 @@ public partial class LogDrivenDemo : MonoBehaviour
         if (idx < 0 || idx >= views.Count) return;
         var s = views[idx].shot;
         int count = log != null && log.meta != null ? (log.meta.shotCount > 0 ? log.meta.shotCount : views.Count) : views.Count;
-        if (statusBadgeText != null) statusBadgeText.text = "回放 · " + s.shot_id + "/" + count + " · R" + s.round + " · " + s.rule;
+        string label = string.IsNullOrEmpty(s.rule_title) ? s.rule_note : s.rule_title;
+        if (statusBadgeText != null) statusBadgeText.text = "回放 · 第 " + (idx + 1) + "/" + count + " 镜 · 第 " + s.round + " 轮 · " + label;
         RefreshStrip(s.round_index);
         RefreshRail(s.round_index);
     }
@@ -1270,6 +1569,9 @@ public partial class LogDrivenDemo : MonoBehaviour
         log = sc.log;
         eventById = sc.events;
         messageById = sc.messages;
+        ApplyMetaLabels(log.meta);
+        for (int i = 0; i < 5; i++)
+            if (stripLabels[i] != null) stripLabels[i].text = GroupIds[i] + " " + GroupLabels[i];
         total = log.meta != null ? log.meta.total : 0f;
         if (total <= 0f && log.shots != null)
             foreach (var s in log.shots) if (s != null) total = Mathf.Max(total, s.t0 + s.dur);
@@ -1286,39 +1588,67 @@ public partial class LogDrivenDemo : MonoBehaviour
         RefreshHeader();
         if (obsMode) RefreshObserver();
         else if (editMode) RebuildEditor();
+        else if (packMode) RefreshPackStatus();
+        else if (stageMode) StageOnScenarioActivated();
+        else if (directorMode) DirectorOnScenarioActivated();
         else if (views.Count > 0) RefreshFilmChrome(0);
         else if (statusBadgeText != null) statusBadgeText.text = "回放 · 无镜头";
+        if (!directorMode) DirectorOnScenarioActivated();
     }
 
     private int CurrentViewMode()
     {
-        return editMode ? 2 : (obsMode ? 1 : 0);
+        return directorMode ? 5 : (stageMode ? 4 : (packMode ? 3 : (editMode ? 2 : (obsMode ? 1 : 0))));
     }
 
     private void SetMode(int mode)
     {
-        bool obs = mode == 1, edit = mode == 2;
-        if (obsMode == obs && editMode == edit) return;
+        bool obs = mode == 1, edit = mode == 2, pack = mode == 3, stage = mode == 4, dir = mode == 5;
+        if (obsMode == obs && editMode == edit && packMode == pack && stageMode == stage && directorMode == dir) return;
         if (editMode && editorCfg != null && !string.IsNullOrEmpty(editorSrcId)) editDrafts[editorSrcId] = editorCfg;
         bool wasEdit = editMode;
+        bool wasStage = stageMode;
+        bool wasDirector = directorMode;
+        if (packMode && !pack) CommitFocusedField();
         obsMode = obs;
         editMode = edit;
+        packMode = pack;
+        stageMode = stage;
+        directorMode = dir;
         if (edit && !wasEdit) LoadEditorForCurrent();
         if (!edit && !captureMode && UnityEngine.EventSystems.EventSystem.current != null)
             UnityEngine.EventSystems.EventSystem.current.SetSelectedGameObject(null);
         UpdateModeVisibility();
         RefreshTabs();
         if (obs) { obsDirty = true; obsPlayTimer = 0f; }
-        else { curShot = -1; }
+        else if (!pack && !stage && !dir) { curShot = -1; }
         if (edit) { RefreshHeader(); RebuildEditor(); }
+        if (pack) { RefreshHeader(); OnEnterPackMode(); }
+        if (stage) { RefreshHeader(); OnEnterStageMode(); }
+        if (dir) { RefreshHeader(); OnEnterDirectorMode(); }
+        if (wasStage && !stage) stagePlaying = false;
+        if (wasDirector && !dir) drPlaying = false;
     }
 
     private void UpdateModeVisibility()
     {
         if (obsRoot != null && obsRoot.activeSelf != obsMode) obsRoot.SetActive(obsMode);
-        bool filmVisible = !obsMode && !editMode;
+        bool filmVisible = !obsMode && !editMode && !packMode && !stageMode && !directorMode;
         if (shotsRootT != null && shotsRootT.gameObject.activeSelf != filmVisible) shotsRootT.gameObject.SetActive(filmVisible);
         if (editRoot != null && editRoot.activeSelf != editMode) editRoot.SetActive(editMode);
+        if (packRoot != null && packRoot.activeSelf != packMode) packRoot.SetActive(packMode);
+        if (stageRoot != null && stageRoot.activeSelf != stageMode) stageRoot.SetActive(stageMode);
+        if (dirRoot != null && dirRoot.activeSelf != directorMode) dirRoot.SetActive(directorMode);
+        if (titleText != null)
+        {
+            string t = directorMode ? "引擎场景 · 导演台"
+                : stageMode ? "引擎场景 · 场景台"
+                : packMode ? "引擎场景 · 剧本台"
+                : editMode ? "引擎场景 · 编辑台"
+                : obsMode ? "引擎场景 · 观测台"
+                : "引擎场景 · 回放台";
+            if (titleText.text != t) titleText.text = t;
+        }
     }
 
     private void JumpShot(int idx)
@@ -1435,7 +1765,7 @@ public partial class LogDrivenDemo : MonoBehaviour
                 rc.bg = cellGo.GetComponent<Image>();
                 rc.outline = outline;
                 rc.strip = stripGo.GetComponent<Image>();
-                TextAtTL(cellGo.transform, "id", a.id, 13, Ink, TextAnchor.MiddleLeft, 5f, 6f, 56f, 18f);
+                TextAtTL(cellGo.transform, "id", SeatLabel(a.id), 13, Ink, TextAnchor.MiddleLeft, 5f, 6f, 56f, 18f);
                 rc.pct = TextAtTL(cellGo.transform, "pct", "", 13, Ink, TextAnchor.MiddleRight, 42f, 6f, 55f, 18f);
                 PanelAtTL(cellGo.transform, "track", TrackGrey, 4f, 27f, 94f, 4f);
                 var fillGo = PanelAtTL(cellGo.transform, "fill", GroupColors[gi], 4f, 27f, 0f, 4f);
@@ -1582,7 +1912,7 @@ public partial class LogDrivenDemo : MonoBehaviour
                 if (m != null && m.round == round.round && !string.IsNullOrEmpty(m.sender)) spoke.Add(m.sender);
 
         // roster
-        rosterTitle.text = "群体名册 · R" + round.round + " · 点击个体";
+        rosterTitle.text = "群体名册 · 第 " + round.round + " 轮 · 点击个体";
         for (int i = 0; i < rosterCells.Count; i++)
         {
             var c = rosterCells[i];
@@ -1603,7 +1933,7 @@ public partial class LogDrivenDemo : MonoBehaviour
         // detail
         Color gc = GroupColor(st.group_id);
         detailBand.color = BandTint(gc);
-        detailBandText.text = st.group_id + " " + GroupLabel(st.group_id) + " · " + st.id;
+        detailBandText.text = st.group_id + " " + GroupLabel(st.group_id) + " · " + SeatLabel(st.id);
         detailRole.text = RoleLabel(st.role);
         int fi = Array.IndexOf(GroupIds, st.group_id);
         Sprite fs = fi >= 0 ? faceSprites[fi] : null;
@@ -1615,7 +1945,7 @@ public partial class LogDrivenDemo : MonoBehaviour
             : (st.belief < 0.4f ? new Color(0.20f, 0.42f, 0.68f, 1f) : new Color(0.42f, 0.34f, 0.24f, 1f));
         detailBehChip.color = BehaviorColor(st.behavior);
         detailBehText.text = BehaviorLabel(st.behavior);
-        detailReachVoice.text = "触达 " + F2(st.reach) + " · 发声 " + F2(st.voice) + " · role " + st.role;
+        detailReachVoice.text = "触达 " + F2(st.reach) + " · 发声 " + F2(st.voice) + " · " + RoleLabel(st.role);
 
         detailTileValue[0].text = F2(st.trust);
         detailTileValue[1].text = st.valence.ToString("+0.00;-0.00;0.00", CultureInfo.InvariantCulture);
@@ -1630,7 +1960,7 @@ public partial class LogDrivenDemo : MonoBehaviour
         SetTileBar(4, st.retrieval, gc);
 
         // sparkline
-        sparkTitle.text = "信念轨迹 R1–R" + rounds.Length + " · 当前 R" + round.round + "（横线 0.6）";
+        sparkTitle.text = "信念轨迹 第 1–" + rounds.Length + " 轮 · 当前第 " + round.round + " 轮（红线 0.6）";
         for (int i = 0; i < 30; i++)
         {
             bool on = i < rounds.Length;
@@ -1654,13 +1984,13 @@ public partial class LogDrivenDemo : MonoBehaviour
                 if (m.visibility != "public" && m.visibility != "post" && m.visibility != "media") continue;
                 if (last == null || m.round >= last.round) last = m;
             }
-        recentTitle.text = last != null ? "最近公开发言 · R" + last.round + " · " + last.kind : "最近公开发言";
-        recentText.text = last != null ? (last.text ?? "") : ("R" + round.round + " 前尚未公开发言");
+        recentTitle.text = last != null ? "最近公开发言 · 第 " + last.round + " 轮 · " + KindLabel(last.kind) : "最近公开发言";
+        recentText.text = last != null ? (last.text ?? "") : ("第 " + round.round + " 轮前尚未公开发言");
 
         RefreshActivity(round);
 
         if (statusBadgeText != null)
-            statusBadgeText.text = "观测 · R" + round.round + "/" + rounds.Length + " · " + obsAgent + (obsPlaying ? " · 自动" : "");
+            statusBadgeText.text = "观测 · 第 " + round.round + "/" + rounds.Length + " 轮 · " + AgentName(obsAgent) + (obsPlaying ? " · 自动" : "");
         RefreshStrip(obsRound);
         RefreshRail(obsRound);
     }
@@ -1668,17 +1998,17 @@ public partial class LogDrivenDemo : MonoBehaviour
     private void RefreshActivity(DemoRound round)
     {
         int r = round.round;
-        actHeader.text = "本轮动态 · R" + r + " · " + obsAgent + (obsPlaying ? " · 自动播放中" : "");
+        actHeader.text = "本轮动态 · 第 " + r + " 轮 · " + AgentName(obsAgent) + (obsPlaying ? " · 自动播放中" : "");
 
         deliv.Clear();
         if (log.events != null)
             foreach (var e in log.events)
                 if (e != null && e.round == r && e.recipient == obsAgent) deliv.Add(e);
         deliv.Sort((a, b) => Mathf.Abs(b.belief_after - b.belief_before).CompareTo(Mathf.Abs(a.belief_after - a.belief_before)));
-        delivHeader.text = "收到消息 · 本轮 " + deliv.Count + " 条（按 |Δ信念| 取前 " + delivRows.Length + "，点击行选中发送者）";
+        delivHeader.text = "收到消息 · 本轮 " + deliv.Count + " 条（按信念变化大小取前 " + delivRows.Length + "，点击行选中发送者）";
         int dn = Mathf.Min(deliv.Count, delivRows.Length);
         if (delivEmpty.gameObject.activeSelf != (dn == 0)) delivEmpty.gameObject.SetActive(dn == 0);
-        delivEmpty.text = obsAgent + " 本轮没有收到消息";
+        delivEmpty.text = AgentName(obsAgent) + " 本轮没有收到消息";
         for (int i = 0; i < delivRows.Length; i++)
         {
             var row = delivRows[i];
@@ -1691,11 +2021,12 @@ public partial class LogDrivenDemo : MonoBehaviour
             row.swatch.color = sc;
             LogMessage m;
             messageById.TryGetValue(e.message_id, out m);
-            string kind = m != null ? m.kind : "?";
-            string vis = m != null ? m.visibility : "?";
+            string kind = m != null ? KindLabel(m.kind) : "消息";
+            string vis = m != null ? VisibilityLabel(m.visibility) : "";
+            string visNote = vis.Length > 0 && vis != "公开" && vis != "私下" ? "（" + vis + "）" : "";
             float d = e.belief_after - e.belief_before;
-            row.line1.text = "<color=#" + ColorUtility.ToHtmlStringRGB(BandTint(sc)) + ">" + e.sender + "</color> → " + e.recipient
-                + " · " + kind + "/" + vis + " · " + F3(e.belief_before) + "→" + F3(e.belief_after) + "（Δ " + Signed3(d) + "）";
+            row.line1.text = "<color=#" + ColorUtility.ToHtmlStringRGB(BandTint(sc)) + ">" + AgentName(e.sender) + "</color> → " + AgentName(e.recipient)
+                + " · " + kind + visNote + " · 信念 " + F3(e.belief_before) + "→" + F3(e.belief_after) + "（" + Signed3(d) + "）";
             row.line2.text = m != null && m.text != null ? m.text : "";
         }
 
@@ -1703,10 +2034,10 @@ public partial class LogDrivenDemo : MonoBehaviour
         if (log.messages != null)
             foreach (var m in log.messages)
                 if (m != null && m.round == r && m.sender == obsAgent) sent.Add(m);
-        sentHeader.text = "发出消息 · " + obsAgent + " · " + sent.Count + " 条";
+        sentHeader.text = "发出消息 · " + AgentName(obsAgent) + " · " + sent.Count + " 条";
         int sn = Mathf.Min(sent.Count, sentRows.Length);
         if (sentEmpty.gameObject.activeSelf != (sn == 0)) sentEmpty.gameObject.SetActive(sn == 0);
-        sentEmpty.text = obsAgent + " 本轮没有发出消息";
+        sentEmpty.text = AgentName(obsAgent) + " 本轮没有发出消息";
         for (int i = 0; i < sentRows.Length; i++)
         {
             var row = sentRows[i];
@@ -1715,8 +2046,8 @@ public partial class LogDrivenDemo : MonoBehaviour
             if (!on) continue;
             var m = sent[i];
             row.swatch.color = GroupColor(GroupOf(m.sender));
-            row.line1.text = m.kind + "/" + m.visibility + " · " + m.channel + " · " + (string.IsNullOrEmpty(m.sdqc) ? "—" : m.sdqc)
-                + " · 送达 " + m.recipients + " 人 · max Δ " + Signed3(m.max_delta);
+            row.line1.text = KindLabel(m.kind) + " · " + VisibilityLabel(m.visibility) + " · " + ChannelLabel(m.channel)
+                + " · " + SdqcLabel(m.sdqc) + " · 送达 " + m.recipients + " 人 · 最大变化 " + Signed3(m.max_delta);
             row.line2.text = m.text ?? "";
         }
     }
@@ -1769,28 +2100,34 @@ public partial class LogDrivenDemo : MonoBehaviour
         LogMessage msg;
         bool hasEvent = eventById.TryGetValue(v.shot.event_id, out ev);
         bool hasMessage = messageById.TryGetValue(v.shot.message_id, out msg);
-        string title = "<color=#" + hexGold + ">证据行</color>  event_id " + v.shot.event_id
-            + "  ·  message_id " + v.shot.message_id;
+        string evLab = "";
+        if (!string.IsNullOrEmpty(v.shot.event_id))
+            EventLabels.TryGetValue(v.shot.event_id, out evLab);
+        if (evLab == null) evLab = "";
+        string title = "<color=#" + hexGold + ">依据</color>  "
+            + (evLab.Length > 0 ? evLab : (msg != null ? KindLabel(msg.kind) : "当轮互动"))
+            + (msg != null && evLab.Length > 0 ? "  ·  " + KindLabel(msg.kind) : "");
         if (msg != null && !string.IsNullOrEmpty(msg.text_source))
             title += "  ·  <color=#" + hexGold + ">台词</color> "
-                + (msg.text_source == "llm" ? "模型" : (msg.text_source == "scenario" ? "场景" : "模板"));
+                + (msg.text_source == "llm" ? "模型" : (msg.text_source == "scenario" ? "剧本原文" : "模板"));
         TextNode(panel.transform, "EvTitle", title, 20, Ink, TextAnchor.MiddleLeft,
             new Vector2(0f, 0.5f), new Vector2(left, top), new Vector2(innerW, 28f), false);
         if (hasEvent && hasMessage)
         {
-            TextNode(panel.transform, "EvRow", ev.sender + " → " + ev.recipient + "  ·  R" + ev.round
-                + "  ·  送达 " + msg.recipients + " 人  ·  kind=" + msg.kind + " / visibility=" + msg.visibility + " / channel=" + msg.channel,
+            TextNode(panel.transform, "EvRow", AgentName(ev.sender) + " → " + AgentName(ev.recipient) + "  ·  第 " + ev.round + " 轮"
+                + "  ·  送达 " + msg.recipients + " 人  ·  " + KindLabel(msg.kind) + " / " + VisibilityLabel(msg.visibility)
+                + " / " + ChannelLabel(msg.channel),
                 18, new Color(0.25f, 0.21f, 0.17f, 1f), TextAnchor.MiddleLeft,
                 new Vector2(0f, 0.5f), new Vector2(left, top - 42f), new Vector2(innerW, 26f), false);
             float delta = ev.belief_after - ev.belief_before;
-            TextNode(panel.transform, "EvNumbers", "belief " + F3(ev.belief_before) + " → " + F3(ev.belief_after)
-                + "（Δ " + Signed3(delta) + "）  ·  trust " + F2(ev.trust) + "  ·  confidence " + F3(ev.confidence),
+            TextNode(panel.transform, "EvNumbers", "信念 " + F3(ev.belief_before) + " → " + F3(ev.belief_after)
+                + "（" + Signed3(delta) + "）  ·  信任 " + F2(ev.trust) + "  ·  置信 " + F3(ev.confidence),
                 20, Ink, TextAnchor.MiddleLeft,
                 new Vector2(0f, 0.5f), new Vector2(left, top - 84f), new Vector2(innerW, 28f), false);
         }
-        string rulePlain = "选镜  " + v.shot.rule_title + "（" + v.shot.rule + "）— " + v.shot.rule_note;
+        string rulePlain = v.shot.rule_title + " — " + v.shot.rule_note;
         TextNode(panel.transform, "EvRule", "<color=#" + hexGold + ">选镜</color>  " + v.shot.rule_title
-            + "（" + v.shot.rule + "）— " + v.shot.rule_note, 17, new Color(0.25f, 0.21f, 0.17f, 1f), TextAnchor.UpperLeft,
+            + " — " + v.shot.rule_note, 17, new Color(0.25f, 0.21f, 0.17f, 1f), TextAnchor.UpperLeft,
             new Vector2(0f, 1f), new Vector2(left, top - 108f), new Vector2(innerW, 48f), false);
         float attY = top - 108f - (LineCount(rulePlain, 17f, innerW) - 1) * 23f - 46f;
         string hexAtt = ColorUtility.ToHtmlStringRGB(AttitudeFill(v.shot.attitude));
@@ -1832,9 +2169,9 @@ public partial class LogDrivenDemo : MonoBehaviour
         TextNode(tagChip.transform, "ChannelTagText", tag, 15, new Color(1f, 0.94f, 0.80f, 1f), TextAnchor.MiddleCenter,
             new Vector2(0.5f, 0.5f), Vector2.zero, new Vector2(46f, 22f), false);
         cursor += 46f + 8f;
-        TextNode(b.root.transform, "Name", name, 26, BubbleInk, TextAnchor.MiddleLeft,
-            new Vector2(0f, 0.5f), new Vector2(cursor, headerY), new Vector2(150f, 34f), false);
         float nameW = TextWidth(name, 26f);
+        TextNode(b.root.transform, "Name", name, 26, BubbleInk, TextAnchor.MiddleLeft,
+            new Vector2(0f, 0.5f), new Vector2(cursor, headerY), new Vector2(Mathf.Max(150f, nameW + 14f), 34f), false);
         float roleW = TextWidth(role, 16f);
         TextNode(b.root.transform, "Role", role, 16, RoleInk, TextAnchor.MiddleLeft,
             new Vector2(0f, 0.5f), new Vector2(cursor + nameW + 6f, headerY - 1f), new Vector2(140f, 26f), false);
@@ -1878,8 +2215,10 @@ public partial class LogDrivenDemo : MonoBehaviour
         v.cardRt = (RectTransform)card.transform;
         v.cardGroup = card.AddComponent<CanvasGroup>();
         Color gc = GroupColor(s.speaker_group);
+        string dispName = AgentName(s.speaker);
+        string dispRole = RoleUnlessInName(dispName, s.role_label);
         var band = Panel(card.transform, "Band", BandTint(gc), new Vector2(0f, 238f), new Vector2(424f, 46f));
-        TextNode(band.transform, "BandText", s.speaker_group + " " + GroupLabel(s.speaker_group) + " · " + s.speaker,
+        TextNode(band.transform, "BandText", s.speaker_group + " " + GroupLabel(s.speaker_group) + " · " + dispName,
             22, Color.white, TextAnchor.MiddleCenter, new Vector2(0.5f, 0.5f), Vector2.zero, new Vector2(410f, 34f), false);
         var frame = Panel(card.transform, "PortraitFrame", new Color(0.20f, 0.15f, 0.11f, 1f), new Vector2(0f, 88f), new Vector2(330f, 236f));
         var fedge = frame.AddComponent<Outline>();
@@ -1888,9 +2227,9 @@ public partial class LogDrivenDemo : MonoBehaviour
         fedge.useGraphicAlpha = true;
         var face = ImageNode(frame.transform, "Face", CloseupSprite(s.speaker_group), Color.white, new Vector2(0.5f, 0.5f), Vector2.zero, new Vector2(306f, 212f));
         face.preserveAspect = true;
-        TextNode(card.transform, "SpeakerName", s.speaker, 30, Ink, TextAnchor.MiddleCenter,
+        TextNode(card.transform, "SpeakerName", dispName, 30, Ink, TextAnchor.MiddleCenter,
             new Vector2(0.5f, 0.5f), new Vector2(0f, -68f), new Vector2(400f, 40f), false);
-        TextNode(card.transform, "SpeakerRole", s.role_label, 19, new Color(0.35f, 0.28f, 0.20f, 1f), TextAnchor.MiddleCenter,
+        TextNode(card.transform, "SpeakerRole", dispRole, 19, new Color(0.35f, 0.28f, 0.20f, 1f), TextAnchor.MiddleCenter,
             new Vector2(0.5f, 0.5f), new Vector2(0f, -106f), new Vector2(400f, 28f), false);
         var attChip = Panel(card.transform, "AttChip", AttitudeFill(s.attitude), new Vector2(0f, -148f), new Vector2(76f, 30f));
         var attEdge = attChip.AddComponent<Outline>();
@@ -1902,14 +2241,14 @@ public partial class LogDrivenDemo : MonoBehaviour
         DemoAgentState st = AgentAt(round, s.speaker);
         string stateLine = st != null
             ? "信念 " + F2(st.belief) + " · 信任 " + F2(st.trust) + " · 唤醒 " + F2(st.arousal) + " · 不确定 " + F2(st.uncertainty)
-            : "媒体账号 · 无个体状态（仅 50 个个体）";
+            : "媒体出口账号 · 没有个人状态";
         TextNode(card.transform, "StateLine", stateLine, 15, new Color(0.35f, 0.31f, 0.27f, 1f), TextAnchor.MiddleCenter,
             new Vector2(0.5f, 0.5f), new Vector2(0f, -196f), new Vector2(416f, 24f), false);
 
         // --- speech bubble (right, top) ---
         string body = msg != null ? msg.text : "";
         int fontSize = 36;
-        float headerW = 30f + 46f + 8f + TextWidth(s.speaker, 26f) + 6f + TextWidth(s.role_label, 16f) + 8f + TextWidth(s.attitude, 18f) + 18f + 24f;
+        float headerW = 30f + 46f + 8f + TextWidth(dispName, 26f) + 6f + TextWidth(dispRole, 16f) + 8f + TextWidth(s.attitude, 18f) + 18f + 24f;
         float bodyW = TextWidth(body, fontSize) + 30f + 24f + 14f;
         float width = Mathf.Clamp(Mathf.Max(480f, Mathf.Max(headerW + 16f, bodyW)), 480f, 830f);
         if (body.Length > 21)
@@ -1925,7 +2264,7 @@ public partial class LogDrivenDemo : MonoBehaviour
             }
             width = Mathf.Clamp(Mathf.Max(480f, Mathf.Max(headerW + 16f, cap * fontSize + 30f + 24f + 10f)), 480f, 932f);
         }
-        v.bubble = MakeSpeech(v.root.transform, s.channel_tag, s.speaker, s.role_label, s.attitude, body, width, fontSize, SpeechBubbleHome);
+        v.bubble = MakeSpeech(v.root.transform, s.channel_tag, dispName, dispRole, s.attitude, body, width, fontSize, SpeechBubbleHome);
         v.bubble.root.SetActive(false);
 
         // --- evidence panel (right, bottom) ---
@@ -1947,15 +2286,15 @@ public partial class LogDrivenDemo : MonoBehaviour
         v.cardRt = (RectTransform)card.transform;
         v.cardGroup = card.AddComponent<CanvasGroup>();
         var band = Panel(card.transform, "Band", BandTint(gc), new Vector2(0f, 136f), new Vector2(1108f, 52f));
-        TextNode(band.transform, "BandText", "媒体报道 · " + s.speaker + " · " + s.role_label, 24, Color.white, TextAnchor.MiddleCenter,
+        TextNode(band.transform, "BandText", "媒体报道 · " + AgentName(s.speaker) + " · " + s.role_label, 24, Color.white, TextAnchor.MiddleCenter,
             new Vector2(0.5f, 0.5f), Vector2.zero, new Vector2(1080f, 36f), false);
         string text = msg != null ? msg.text : "";
         var head = TextNode(card.transform, "Headline", text, 40, BubbleInk, TextAnchor.MiddleCenter,
             new Vector2(0.5f, 0.5f), new Vector2(0f, 38f), new Vector2(1040f, 100f), false);
         head.horizontalOverflow = HorizontalWrapMode.Wrap;
-        string sub = "R" + s.round + " · " + s.message_id;
+        string sub = "第 " + s.round + " 轮 · 送达 " + (msg != null ? msg.recipients.ToString() : "—") + " 人";
         if (msg != null)
-            sub += " · 送达 " + msg.recipients + " 人 · 最大 Δbelief " + Signed3(msg.max_delta) + " → " + msg.top_recipient
+            sub += " · 最大变化 " + Signed3(msg.max_delta) + " → " + AgentName(msg.top_recipient)
                 + "（" + F2(msg.top_belief_before) + " → " + F2(msg.top_belief_after) + "）";
         TextNode(card.transform, "SubRow", sub, 20, new Color(0.35f, 0.28f, 0.20f, 1f), TextAnchor.MiddleCenter,
             new Vector2(0.5f, 0.5f), new Vector2(0f, -46f), new Vector2(1040f, 30f), false);
@@ -1974,7 +2313,7 @@ public partial class LogDrivenDemo : MonoBehaviour
     {
         var s = v.shot;
         DemoRound round = ScenarioRound(s.round_index);
-        string armName = log != null && log.meta != null && !string.IsNullOrEmpty(log.meta.arm) ? log.meta.arm : "treatment";
+        string armName = log != null && log.meta != null && !string.IsNullOrEmpty(log.meta.shortName) ? log.meta.shortName : "示例";
         int seed = log != null && log.meta != null ? log.meta.seed : 0;
 
         var card = Panel(v.root.transform, "SummaryCard", Parchment, new Vector2(0f, 85f), new Vector2(1180f, 480f));
@@ -1985,7 +2324,7 @@ public partial class LogDrivenDemo : MonoBehaviour
         v.cardRt = (RectTransform)card.transform;
         v.cardGroup = card.AddComponent<CanvasGroup>();
         var band = Panel(card.transform, "Band", new Color(0.15f, 0.41f, 0.68f, 1f), new Vector2(0f, 204f), new Vector2(1168f, 54f));
-        TextNode(band.transform, "BandText", "Round " + s.round + " · " + armName + " 终态 · seed " + seed, 25, Color.white, TextAnchor.MiddleCenter,
+        TextNode(band.transform, "BandText", "第 " + s.round + " 轮 · " + armName + " 终局 · 随机种子 " + seed, 25, Color.white, TextAnchor.MiddleCenter,
             new Vector2(0.5f, 0.5f), Vector2.zero, new Vector2(1140f, 38f), false);
 
         float[] rowY = { 128f, 66f, 4f, -58f, -120f };
@@ -2014,16 +2353,17 @@ public partial class LogDrivenDemo : MonoBehaviour
         int t50 = -1;
         if (log != null && log.meta != null) t50 = log.meta.t50;
         if (t50 == 0 && armTreatment != null) t50 = Mathf.RoundToInt(armTreatment.t50);
-        string overallLine = "全体信念均值 " + F2(overall) + " · T50(.6) = " + (t50 >= 0 ? t50.ToString() : "—") + " · " + OpinionLine(overall);
+        string overallLine = "全体信念均值 " + F2(overall) + " · 跨过 0.6 门槛："
+            + (t50 > 0 ? "第 " + t50 + " 轮" : "未跨过") + " · " + OpinionLine(overall);
         TextNode(card.transform, "Overall", overallLine, 25, Ink, TextAnchor.MiddleCenter,
             new Vector2(0.5f, 0.5f), new Vector2(0f, -186f), new Vector2(1100f, 34f), false);
-        string logLine = "日志规模  " + log.meta.eventCount + " 事件行 · " + log.meta.messageCount + " 消息 · "
-            + log.meta.expressionCount + " 表达 · " + log.meta.rounds + " 轮 · " + log.meta.agents + " 个体";
+        string logLine = "模拟规模  " + log.meta.eventCount + " 条事件 · " + log.meta.messageCount + " 条消息 · "
+            + log.meta.expressionCount + " 条表达 · " + log.meta.rounds + " 轮 · " + log.meta.agents + " 人";
         TextNode(card.transform, "LogScale", logLine, 18, new Color(0.35f, 0.28f, 0.20f, 1f), TextAnchor.MiddleCenter,
             new Vector2(0.5f, 0.5f), new Vector2(0f, -222f), new Vector2(1100f, 28f), false);
 
         var foot = TextNode(v.root.transform, "SummaryFoot",
-            "汇总口径：场景数据（" + armName + " · seed " + seed + " · R" + s.round + " 群体均值 · t50）+ 日志 meta 规模 · 无单条事件行",
+            "口径：群体均值取示例运行第 " + s.round + " 轮（随机种子 " + seed + "）；规模为整场模拟的统计",
             17, MutedInk, TextAnchor.MiddleCenter, new Vector2(0.5f, 0.5f), new Vector2(0f, -205f), new Vector2(1200f, 26f), false);
         v.footnoteGroup = foot.gameObject.AddComponent<CanvasGroup>();
     }
@@ -2097,14 +2437,14 @@ public partial class LogDrivenDemo : MonoBehaviour
         }
         if (string.IsNullOrEmpty(sandboxRepo))
         {
-            ShowSandboxBanner(2, "未找到引擎目录（scripts/sandbox_runner.py）——重跑需在仓库的 unity_viewer/Build 中运行", 12f);
+            ShowSandboxBanner(2, "未找到模拟引擎目录——重跑需从完整仓库的播放器运行", 12f);
             return;
         }
         if (curScn < 0 || curScn >= scenarios.Count) return;
         var sc = scenarios[curScn];
         if (string.IsNullOrEmpty(sc.sourceRel) || !File.Exists(Path.Combine(sandboxRepo, sc.sourceRel)))
         {
-            ShowSandboxBanner(2, "当前场景没有可用于重跑的来源文件（" + (LogScenarioId() ?? "?") + "）", 12f);
+            ShowSandboxBanner(2, "当前场景没有可用于重跑的来源文件", 12f);
             return;
         }
         StartSandboxJob(sc, "");
@@ -2115,24 +2455,28 @@ public partial class LogDrivenDemo : MonoBehaviour
         if (sandboxProc != null) return;
         var m = sc.log.meta;
         int nextSeed = m.seed + 1;
-        string label = (string.IsNullOrEmpty(m.shortName) ? m.scenarioId : m.shortName) + " → seed " + nextSeed;
+        string label = (string.IsNullOrEmpty(m.shortName) ? m.scenarioId : m.shortName) + " → 随机种子 " + nextSeed;
         string extra = "--set seed=" + nextSeed + (string.IsNullOrEmpty(extraSet) ? "" : " --set " + extraSet);
         StartSandboxProcess(label, sc.sourceRel, extra, false);
     }
 
     private void StartSandboxProcess(string label, string configRel, string extraArgs, bool editorRun)
     {
+        StartSandboxProcessCore(label, "--config " + configRel + (string.IsNullOrEmpty(extraArgs) ? "" : " " + extraArgs), editorRun);
+    }
+
+    private void StartSandboxProcessCore(string label, string coreArgs, bool editorRun)
+    {
         if (sandboxProc != null) return;
         string jobsDir = Path.Combine(sandboxRepo, "runs", "sandbox", "jobs");
         try { Directory.CreateDirectory(jobsDir); }
-        catch (Exception exc) { ShowSandboxBanner(2, "无法创建 runs/sandbox/jobs：" + exc.Message, 12f); return; }
+        catch (Exception exc) { ShowSandboxBanner(2, "无法创建沙盒工作目录：" + exc.Message, 12f); return; }
         sandboxProgressPath = Path.Combine(jobsDir, "player_job.json");
         try { if (File.Exists(sandboxProgressPath)) File.Delete(sandboxProgressPath); }
         catch (Exception) { }
         string py = Environment.GetEnvironmentVariable("COGMEM_PYTHON");
         if (string.IsNullOrEmpty(py)) py = "python";
-        string arguments = "-u scripts/sandbox_runner.py --config " + configRel
-            + (string.IsNullOrEmpty(extraArgs) ? "" : " " + extraArgs)
+        string arguments = "-u scripts/sandbox_runner.py " + coreArgs
             + " --progress-file runs/sandbox/jobs/player_job.json";
         var psi = new System.Diagnostics.ProcessStartInfo();
         psi.FileName = py;
@@ -2213,8 +2557,8 @@ public partial class LogDrivenDemo : MonoBehaviour
         if (!exited)
         {
             if (p != null && p.stage == "run")
-                ShowSandboxBanner(0, "沙盒重跑中：" + sandboxJobLabel + " · R" + p.round + "/" + p.rounds + " · "
-                    + p.elapsed.ToString("0", CultureInfo.InvariantCulture) + " s（引擎约 3 分钟，可先看其他页签）", 0f);
+                ShowSandboxBanner(0, "沙盒重跑中：" + sandboxJobLabel + " · 第 " + p.round + "/" + p.rounds + " 轮 · "
+                    + p.elapsed.ToString("0", CultureInfo.InvariantCulture) + " 秒（约 3 分钟，可先看其他页签）", 0f);
             return;
         }
         int code = -1;
@@ -2253,7 +2597,7 @@ public partial class LogDrivenDemo : MonoBehaviour
         }
         if (string.IsNullOrEmpty(sandboxRepo))
         {
-            ShowSandboxBanner(2, "未找到引擎目录（scripts/sandbox_runner.py）——无法读取 runs/sandbox/ 的场景", 8f);
+            ShowSandboxBanner(2, "未找到模拟引擎目录——无法读取沙盒派生的场景", 8f);
             return;
         }
         string prevId = LogScenarioId();
@@ -2265,7 +2609,8 @@ public partial class LogDrivenDemo : MonoBehaviour
         if (idx < 0) idx = Mathf.Clamp(prevIdx, 0, Mathf.Max(0, scenarios.Count - 1));
         if (scenarios.Count > 0) ActivateScenario(idx);
         RefreshTabs();
-        string msg = "已刷新沙盒页签 · " + sandboxScenarios.Count + " 个 · 当前 " + (LogScenarioId() ?? "-");
+        string msg = "已刷新沙盒页签 · " + sandboxScenarios.Count + " 个 · 当前「"
+            + (log != null && log.meta != null && !string.IsNullOrEmpty(log.meta.shortName) ? log.meta.shortName : "-") + "」";
         if (log != null && log.meta != null && !string.IsNullOrEmpty(log.meta.textNote))
             msg += " · " + log.meta.textNote;
         ShowSandboxBanner(1, msg, 6f);
@@ -2280,7 +2625,7 @@ public partial class LogDrivenDemo : MonoBehaviour
         LoadSandboxScenarios();
         CombineScenarios();
         BuildTabs();
-        string t50 = p != null && p.t50 > 0 ? p.t50.ToString(CultureInfo.InvariantCulture) : "—";
+        string t50 = p != null && p.t50 > 0 ? "第 " + p.t50.ToString(CultureInfo.InvariantCulture) + " 轮跨线" : "未跨线";
         string finalText = p != null ? F3(p.final) : "?";
         sandboxState = "done";
         if (fromEditor)
@@ -2294,14 +2639,14 @@ public partial class LogDrivenDemo : MonoBehaviour
                 RefreshTabs();
                 RefreshHeader();
                 RebuildEditor();
-                ShowSandboxBanner(1, "沙盒完成：" + sid + " · final " + finalText + " · T50 " + t50 + " → 对比 B 已更新", 9f);
+                ShowSandboxBanner(1, "沙盒完成 · 终局 " + finalText + " · " + t50 + " → 对比 B 已更新", 9f);
             }
             else
             {
                 int idx = ScenarioIndexById(sid);
                 if (idx < 0) idx = ScenarioIndexById(prevId);
                 if (idx >= 0) ActivateScenario(idx);
-                ShowSandboxBanner(1, "沙盒完成：" + sid + " · final " + finalText + " · T50 " + t50 + " → 已切到新页签", 9f);
+                ShowSandboxBanner(1, "沙盒完成 · 终局 " + finalText + " · " + t50 + " → 已切到新页签", 9f);
                 RefreshTabs();
             }
             return;
@@ -2309,7 +2654,7 @@ public partial class LogDrivenDemo : MonoBehaviour
         int idx2 = ScenarioIndexById(sid);
         if (idx2 < 0) idx2 = ScenarioIndexById(prevId);
         if (idx2 >= 0) ActivateScenario(idx2);
-        ShowSandboxBanner(1, "沙盒完成：" + sid + " · final " + finalText + " · T50 " + t50 + " → 已切到新页签", 9f);
+        ShowSandboxBanner(1, "沙盒完成 · 终局 " + finalText + " · " + t50 + (packMode ? " → 已入页签（点「回放」或「观测」查看）" : " → 已切到新页签"), 9f);
         RefreshTabs();
         if (editMode) RebuildEditor();
     }

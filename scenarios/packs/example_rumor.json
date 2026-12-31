@@ -1,0 +1,242 @@
+{
+  "pack_id": "example_rumor",
+  "pack_version": 1,
+  "title": "充电宝自燃传闻（最小示例）",
+  "script_file": "../example_rumor.json",
+  "groups": [
+    {
+      "group_id": "A",
+      "label": "普通用户",
+      "role": "consumer",
+      "count": 4,
+      "reach": 0.2,
+      "credibility": 0.5,
+      "voice": 0.4,
+      "privacy_concern": 0.6,
+      "initial_belief": 0.15,
+      "initial_affect": {"valence": -0.1, "arousal": 0.4, "uncertainty": 0.5},
+      "trust": {"B": 0.55, "C": 0.5, "D": 0.45, "E": 0.5},
+      "color": "#E05A5A",
+      "initial_behavior": "using"
+    },
+    {
+      "group_id": "B",
+      "label": "科技媒体",
+      "role": "journalist",
+      "count": 2,
+      "reach": 0.8,
+      "credibility": 0.55,
+      "voice": 0.85,
+      "privacy_concern": 0.3,
+      "initial_belief": 0.2,
+      "initial_affect": {"valence": -0.15, "arousal": 0.55, "uncertainty": 0.4},
+      "trust": {"C": 0.4, "A": 0.6, "D": 0.5, "E": 0.6},
+      "color": "#D9A35A"
+    },
+    {
+      "group_id": "C",
+      "label": "厂商公关",
+      "role": "company",
+      "count": 2,
+      "reach": 0.9,
+      "credibility": 0.45,
+      "voice": 0.8,
+      "privacy_concern": 0.3,
+      "initial_belief": 0.1,
+      "initial_affect": {"valence": -0.3, "arousal": 0.5, "uncertainty": 0.45},
+      "trust": {"A": 0.5, "B": 0.35, "D": 0.4, "E": 0.5},
+      "color": "#4A90D9",
+      "institution": true
+    },
+    {
+      "group_id": "D",
+      "label": "评测博主",
+      "role": "reviewer",
+      "count": 3,
+      "reach": 0.5,
+      "credibility": 0.75,
+      "voice": 0.6,
+      "privacy_concern": 0.35,
+      "initial_belief": 0.2,
+      "initial_affect": {"valence": 0.0, "arousal": 0.35, "uncertainty": 0.4},
+      "trust": {"A": 0.6, "B": 0.6, "C": 0.35, "E": 0.55},
+      "color": "#7A9A5A"
+    },
+    {
+      "group_id": "E",
+      "label": "行业分析师",
+      "role": "analyst",
+      "count": 2,
+      "reach": 0.4,
+      "credibility": 0.85,
+      "voice": 0.5,
+      "privacy_concern": 0.3,
+      "initial_belief": 0.15,
+      "initial_affect": {"valence": 0.0, "arousal": 0.3, "uncertainty": 0.3},
+      "trust": {"A": 0.55, "B": 0.55, "C": 0.45, "D": 0.6},
+      "color": "#5AAE8A"
+    }
+  ],
+  "outlets": [
+    {"outlet_id": "news", "label": "新闻快讯", "kind": "media", "reach": 0.85, "credibility": 0.5},
+    {"outlet_id": "company_blog", "label": "厂商声明", "kind": "company", "reach": 0.85, "credibility": 0.4},
+    {"outlet_id": "lab_test", "label": "第三方检测", "kind": "independent", "reach": 0.5, "credibility": 0.9}
+  ],
+  "behavior": {
+    "role": "consumer",
+    "triggered": "stopped",
+    "weights": {"belief": 0.45, "distrust": 0.25, "arousal": 0.15, "peers": 0.15},
+    "trust_drift": -0.005,
+    "blocks": ["publish", "forward"]
+  },
+  "copy": {
+    "templates": {
+      "Support": "这说法我也有点信，宁可信其有。",
+      "Deny": "没凭没据的，先别急着信。",
+      "Query": "有检测报告吗？",
+      "Comment": "我先看看后续。"
+    },
+    "forward_text": "你听说充电宝那事了吗？群里都在转。",
+    "forward_credibility": 0.55,
+    "role_gate": {"consumer": 0.5, "journalist": 1.0, "company": 0.8, "reviewer": 0.8, "analyst": 0.8},
+    "default_gate": 0.6,
+    "sdqc": {"trust_low": 0.4, "belief_high": 0.55, "trust_high": 0.55, "belief_low": 0.45, "uncertainty_high": 0.55}
+  },
+  "streams": [
+    {
+      "stream_id": "e02_news",
+      "type": "repeat",
+      "source_event": "e02_news",
+      "rounds_key": "news_repeat",
+      "credibility_key": "news_cred",
+      "label": "快讯重复轮数",
+      "cred_label": "快讯可信度",
+      "note": "快讯首发 + 后续重复报道"
+    },
+    {
+      "stream_id": "multi_source",
+      "type": "alternate",
+      "rounds_key": "second_source_rounds",
+      "members": ["lab_test", "e02_news"],
+      "label": "第二来源轮数",
+      "note": "第三方检测与新闻快讯逐轮交替"
+    },
+    {
+      "stream_id": "lab_test",
+      "type": "publish",
+      "outlet_id": "lab_test",
+      "text": "第三方检测：抽检样品未发现自燃，网帖说法存疑。",
+      "stance": 0.2,
+      "credibility_default": 0.9,
+      "credibility_key": "second_source_cred",
+      "kind": "media",
+      "sdqc": "Deny",
+      "cred_label": "第二来源可信度",
+      "note": "第三方检测"
+    }
+  ],
+  "knobs": {
+    "news_repeat": {"type": "int", "min": 1, "max": "rounds", "default": 1, "label": "快讯重复轮数"},
+    "news_cred": {"type": "float", "nullable": true, "min": 0.0, "max": 1.0, "default": null, "label": "快讯可信度"},
+    "second_source_rounds": {"type": "int", "min": 0, "max": "rounds", "default": 0, "label": "第二来源轮数"},
+    "second_source_cred": {"type": "float", "nullable": true, "min": 0.0, "max": 1.0, "default": null, "label": "第二来源可信度"}
+  },
+  "ignition": {
+    "credible_news": {
+      "via": "media",
+      "outlet_id": "news",
+      "text": "快讯：网传某品牌充电宝充电时自燃，厂商暂未回应。",
+      "stance": 0.7,
+      "credibility": 0.9
+    }
+  },
+  "director": {
+    "outlet_group": "B",
+    "group_voice_order": ["A", "D", "E", "C"]
+  },
+  "labels": {
+    "groups": {"A": "普通用户", "B": "科技媒体", "C": "厂商公关", "D": "评测博主", "E": "行业分析师"},
+    "roles": {
+      "consumer": "普通用户",
+      "journalist": "科技媒体",
+      "company": "厂商公关",
+      "reviewer": "评测博主",
+      "analyst": "行业分析师",
+      "media": "科技媒体"
+    },
+    "behaviors": {"stay": "保持默认", "using": "仍在使用", "stopped": "已停用"},
+    "events": {"e01_user_post": "用户发帖", "e02_news": "快讯报道", "e03_company": "厂商声明"},
+    "disabled_metric": "终局停用人数",
+    "role_fallback": "媒体"
+  },
+  "voice": {
+    "prompt_version": "v2.1-example",
+    "system": "你是多智能体社会传播模拟中的「发声写手」：给定一位虚拟用户的群体身份、此刻的内在状态、刚看到的消息，以及他此刻要表达的传播标签，写出他此刻会说的一句中文台词。\n写作铁律：\n1. 群体是第一位的：台词必须一眼听得出是哪个群体的人在说——用词、关注点、句式、行事逻辑都要带这个群体的底色，遮住名字也能认出群体。内在状态只决定他此刻信多少、急不急，不改变他说话的方式和行事逻辑。\n2. 类型红线优先于内在状态和群体风格：Support 必须明确站在「信」的一边，不许说「拿不准 / 再看看」；Deny 必须明确站在「不信」的一边，不许留「可能是真的」的尾巴；Query 必须追问或要证据，不直接判真假；Comment 只围观、评论、说自己在意什么或在等什么，绝不判断真假——不能出现「是真的 / 不是真的 / 站不住脚 / 没依据」这类结论，也不要求别人拿证据。\n3. 状态 → 台词 → 行为 要一致：在守住类型红线的前提下，相信程度高就往「信」上说、低就往「不信」上说，并用本群体的方式说；对厂商信任低就别替厂商说话，信任高就别骂厂商；情绪负面就冷或不安，情绪上头就更急更冲，不确定感高就更迟疑、更爱要证据；台词里说的事必须和自己做过的事一致：只有已停用的普通用户才能说「我已经不用了」，还在用的不能说自己停了，其他群体不会做停用这种个人操作。\n4. 只能使用给定信息：不得编造新的事实、数字、人名、机构名、新证据或新的技术细节；可以呼应刚看到的消息，但不复述原句；不要出现「标签」「信念值」「模拟」等设定词。\n5. 格式：只写 1 句口语化的中文台词，不超过 28 个汉字（含标点不超过 34 个字符），不要写成两句；只输出台词本身：不要引号、不要解释、不要“台词：”之类的前缀。",
+    "group_profiles": {
+      "A": {
+        "title": "普通用户",
+        "identity": "这款充电宝的普通用户，人数最多；最在意安全，对厂商的信任中等偏低，人微言轻。",
+        "voice": "第一人称、口语化、短句、情绪直白：只讲自己的充电宝和充电体验，不做技术论证。",
+        "vocab": "我的充电宝、半夜充电、发烫、不敢用了、心里发慌。",
+        "action": "唯一会真的「停用这款充电宝」的群体：行为显示已停用就可以直说已经不用了；还在用就还没停，不能谎称停了。",
+        "traits": "可信度 0.50 · 触达 0.20 · 发言意愿 0.40 · 安全关注度 0.60 · 对厂商初始信任 0.50"
+      },
+      "B": {
+        "title": "科技媒体记者",
+        "identity": "跑消费电子条线的记者，消息灵通、发声意愿最高，靠报道吃饭，不轻易把自己绑在一方。",
+        "voice": "第三人称、克制、爱用「据……」「有消息称」；短句，带一点新闻腔。",
+        "vocab": "网传、求证、厂商回应、安全测试、实验室数据。",
+        "action": "更愿意公开追问或转述进展，不替厂商洗地，也不轻信单条网帖。",
+        "traits": "可信度 0.55 · 触达 0.80 · 发言意愿 0.85 · 安全关注度 0.30 · 对厂商初始信任 0.40"
+      },
+      "C": {
+        "title": "厂商公关",
+        "identity": "这家充电宝厂商的公关人员，是机构在本模拟里的代言人；信任度天然被网民戴有色眼镜看。",
+        "voice": "有分寸的官方腔、爱用「请大家」「以官方通报为准」「正在核实」，避免口语化情绪。",
+        "vocab": "核查、官方通报、质检报告、批次、请放心、以官方为准。",
+        "action": "主要任务是辟谣和安抚；不会承认传闻属实，也不会去参加「停用」这种个人行为。",
+        "traits": "可信度 0.45 · 触达 0.90 · 发言意愿 0.80 · 安全关注度 0.30 · 对网民初始信任 0.50"
+      },
+      "D": {
+        "title": "评测博主",
+        "identity": "拆机和实测的数码博主，有一定公信力，说话靠数据和手感。",
+        "voice": "懂行、爱摆事实但不长篇大论：常用「测了一下」「拆开看」；不站队，只讲自己看到的。",
+        "vocab": "实测、拆机、温升曲线、保护板、电芯、别急着下结论。",
+        "action": "倾向公开求证或做旁观式点评，等更多实测结果出来再表态。",
+        "traits": "可信度 0.75 · 触达 0.50 · 发言意愿 0.60 · 安全关注度 0.35 · 对厂商初始信任 0.35"
+      },
+      "E": {
+        "title": "行业分析师",
+        "identity": "看电池产业链的分析师，关注召回成本和品牌声誉，说话稳。",
+        "voice": "冷静、书面、偏行业视角：常用「从行业看」「如果属实」「按惯例」；短句。",
+        "vocab": "召回、送检、品牌声誉、行业惯例、以监管为准。",
+        "action": "不急着站队，偏好评论和等待监管、检测结论。",
+        "traits": "可信度 0.85 · 触达 0.40 · 发言意愿 0.50 · 安全关注度 0.30 · 对厂商初始信任 0.45"
+      }
+    },
+    "sdqc_desc": {
+      "Support": "支持传闻 —— 你倾向于相信“充电宝充电时会自燃”的说法，公开表态相信、附和，或提醒别人小心。",
+      "Deny": "否认传闻 —— 你不相信“充电宝自燃”的说法，公开认为传闻不实，劝别人别被带节奏。",
+      "Query": "求证 —— 你觉得证据不足，公开追问真相或要求核实。",
+      "Comment": "评论 —— 你只是围观、评论，不判断传闻真假，也不要求别人拿证据：说说本群体在意什么、在等什么，或平静地讲一句当下的看法。"
+    },
+    "trust_subject": "厂商",
+    "trust_gloss": {"high": "比较信任厂商", "mid": "对厂商半信半疑", "low": "不信任厂商的说法"},
+    "behavior_lines": {
+      "consumer": {
+        "triggered": "你已经停用了这款充电宝（可以说「我已经不用了」，但别硬塞）",
+        "open": "你还在用这款充电宝（你还没停用，不能说自己已经不用了）"
+      }
+    },
+    "comment_hint": "用你所在群体的口吻说这句话；如果这个类型和你群体的天然立场拧着（比如厂商公关公开支持传闻、媒体只观望不站队），保留这种别扭和张力，但立场必须和类型一致。不要提到任何数字或标签名。",
+    "rumor_hint": "你心里已经基本相信这个传闻（相信程度 ≥ 0.60 才会转发）；用对熟人的私聊口气说（比如“跟你说个事 / 你留意下”），不要写成公告或报告；可以是提醒、担忧、压低声音的爆料或笃定。类型：转述传闻（私下）。不要提到任何数字或标签名。",
+    "max_chars": 34,
+    "max_cjk": 28,
+    "lint": {
+      "comment_conclusive": "是真的|站不住脚|没(有)?依据|空穴来风|纯属谣|实锤|肯定会|不可能起火|是假的|说不通|没问题",
+      "support_against": ["不是真的", "站不住脚", "别被带节奏", "别信", "纯属谣", "不可能起火"],
+      "deny_affirm_words": ["八成是真", "可能是真", "确有其事", "宁可错杀", "别大意", "不是空穴来风"],
+      "rumor_deny_words": ["不是真的", "别信", "站不住脚", "纯属谣", "假消息", "别被带节奏", "不可能起火", "证据不足", "证据还不够", "别急着采信", "别急着信这", "未必站", "别太当真", "不好说", "存疑", "观望", "等等看", "先别信", "可能是假"]
+    }
+  }
+}

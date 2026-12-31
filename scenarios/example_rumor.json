@@ -1,0 +1,55 @@
+{
+  "scenario": "example_rumor",
+  "title": "充电宝自燃传闻（最小示例）",
+  "claim_id": "powerbank_fire",
+  "claim_text": "某品牌充电宝在充电时会自燃，已经有人被烧伤。",
+  "truth": "目前只有一条无法核实的网帖；厂商和第三方检测都还没有确认事故，抽检样品也未发现自燃。",
+  "conditions": ["none"],
+  "events": [
+    {
+      "id": "e01_user_post",
+      "round": 1,
+      "order": 1,
+      "sender": "A-1",
+      "visibility": "public",
+      "recipients": "all",
+      "kind": "comment",
+      "stance": 0.75,
+      "credibility": 0.35,
+      "channel": "public",
+      "conditions": ["none"],
+      "text": "我的充电宝昨晚充电时烫得吓人，感觉真的会自燃，大家小心。",
+      "sdqc": "Support"
+    },
+    {
+      "id": "e02_news",
+      "round": 1,
+      "order": 2,
+      "outlet_id": "news",
+      "visibility": "media",
+      "recipients": "all",
+      "kind": "media",
+      "stance": 0.7,
+      "credibility": 0.5,
+      "channel": "media",
+      "conditions": ["none"],
+      "text": "网传某品牌充电宝充电时自燃，厂商暂未回应。",
+      "sdqc": "Support"
+    },
+    {
+      "id": "e03_company",
+      "round": 2,
+      "order": 1,
+      "sender": "C-1",
+      "visibility": "public",
+      "recipients": "all",
+      "kind": "debunk",
+      "stance": 0.0,
+      "credibility": 0.85,
+      "channel": "public",
+      "conditions": ["none"],
+      "text": "经核查，目前没有可证实的事故记录，请以官方通报为准。",
+      "sdqc": "Deny"
+    }
+  ]
+}

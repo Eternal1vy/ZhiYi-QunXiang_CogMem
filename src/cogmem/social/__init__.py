@@ -3,7 +3,7 @@
 from .types import ClaimState, Message, SocialConfig, SocialSummary, TraceRow
 from .world import MultiAgentWorld, SocialAgent
 from .metrics import mean_belief, peak, penetration, persistence, series_from_snapshots, half_life, intervention_efficacy, js_divergence, sdqc, sdqc_distribution, t50
-from .society import ExpressionRecord, GroupSpec, GroupSnapshot, MediaOutlet, PublicRecord, SocialKernel, smartwatch_groups, smartwatch_outlets
+from .society import BehaviorRule, CopyPack, DEFAULT_COPY, ExpressionRecord, GroupSpec, GroupSnapshot, MediaOutlet, PublicRecord, SocialKernel
 
 __all__ = [
     "ClaimState",
@@ -30,6 +30,7 @@ __all__ = [
     "SocialKernel",
     "SocialSummary",
     "TraceRow",
-    "smartwatch_groups",
-    "smartwatch_outlets",
+    "BehaviorRule",
+    "CopyPack",
+    "DEFAULT_COPY",
 ]

@@ -69,8 +69,163 @@ public partial class LogDrivenDemo : MonoBehaviour
         "e06_user_disables", "e07_analyst_audit", "e08_media_followup", "e09_company_debunk", "e10_audit_result",
         "e11_user_residual", "e12_final_announcement", "e13_platform_takedown"
     };
-    private static readonly string[] OutletIds = { "tech_daily", "company_blog", "independent_lab" };
-    private static readonly string[] OutletLabels = { "科技日报 tech_daily", "公司公告 company_blog", "独立实验室 independent_lab" };
+    // Fallbacks matching the default smartwatch pack (scenarios/packs/smartwatch_privacy.json); a
+    // scenario JSON that carries meta.outlets / meta.streams / meta.eventIds overrides them.
+    private static readonly string[] DefaultStreamTargets = { "e03_media_story", "independent_lab", "multi_source" };
+    private static readonly LogOutletInfo[] DefaultOutlets =
+    {
+        new LogOutletInfo { id = "tech_daily", label = "科技日报", kind = "media", reach = 0.85f, credibility = 0.55f },
+        new LogOutletInfo { id = "company_blog", label = "公司公告", kind = "company", reach = 0.90f, credibility = 0.35f },
+        new LogOutletInfo { id = "independent_lab", label = "独立安全实验室", kind = "independent", reach = 0.50f, credibility = 0.90f },
+    };
+
+    private LogMeta ActiveMeta()
+    {
+        return log != null ? log.meta : null;
+    }
+
+    private string KnobLabel(string key, string fallback)
+    {
+        var m = ActiveMeta();
+        if (m != null && m.knobs != null)
+            foreach (var k in m.knobs)
+                if (k != null && k.key == key && !string.IsNullOrEmpty(k.label)) return k.label;
+        return fallback;
+    }
+
+    private string OutletLabel(string id)
+    {
+        var o = FindOutlet(MetaOutlets(ActiveMeta()), id);
+        return o != null && !string.IsNullOrEmpty(o.label) ? o.label : id;
+    }
+
+    private string StreamLabel(string id)
+    {
+        var m = ActiveMeta();
+        if (m != null && m.streams != null)
+            foreach (var s in m.streams)
+                if (s != null && s.id == id)
+                    return !string.IsNullOrEmpty(s.label) ? s.label : (!string.IsNullOrEmpty(s.note) ? s.note : id);
+        if (id == "e03_media_story" || id == "e02_news") return "首发报道重复";
+        if (id == "multi_source") return "多来源交替";
+        if (id == "independent_lab" || id == "lab_test") return "独立复核";
+        return id;
+    }
+
+    private string TargetLabel(string t)
+    {
+        if (string.IsNullOrEmpty(t)) return "";
+        if (t.StartsWith("iv:", StringComparison.Ordinal))
+        {
+            string pid = t.Substring(3);
+            if (editorCfg != null)
+                foreach (var iv in editorCfg.ivs)
+                    if (iv.id == pid) return "第 " + iv.round + " 轮的" + iv.Title();
+            return "本配置的发布";
+        }
+        var m = ActiveMeta();
+        if (m != null && m.streams != null)
+            foreach (var s in m.streams)
+                if (s != null && s.id == t) return StreamLabel(t);
+        return EventLabel(t);
+    }
+
+    private static string PersonShort(string aid)
+    {
+        if (string.IsNullOrEmpty(aid)) return "—";
+        int dash = aid.IndexOf('-');
+        if (dash > 0 && dash < aid.Length - 1)
+        {
+            int gi = Array.IndexOf(GroupIds, aid.Substring(0, dash));
+            if (gi >= 0) return GroupLabels[gi] + aid.Substring(dash + 1) + "号";
+        }
+        return aid;
+    }
+
+    private string EditorShort()
+    {
+        if (log != null && log.meta != null && !string.IsNullOrEmpty(log.meta.shortName)) return log.meta.shortName;
+        return "当前场景";
+    }
+
+    private string IvHead(EditIv iv)
+    {
+        return "第 " + iv.round + " 轮 · " + iv.Title();
+    }
+
+    private string IvPreview(EditIv iv)
+    {
+        if (iv.action == "retract") return "撤回 → " + TargetLabel(iv.target);
+        string t = (iv.text ?? "").Replace("\n", " ").Trim();
+        if (t.Length > 28) t = t.Substring(0, 28) + "…";
+        string head = iv.via == "media"
+            ? ("媒体 · " + OutletLabel(iv.outletId))
+            : ("个体 · " + PersonShort(iv.sender) + (iv.visibility == "private" ? " 私密给 " + iv.recipients.Count + " 人" : " 公开"));
+        return head + " · " + (t.Length > 0 ? t : "（正文为空）");
+    }
+
+    private static LogOutletInfo[] MetaOutlets(LogMeta meta)
+    {
+        return meta != null && meta.outlets != null && meta.outlets.Length > 0 ? meta.outlets : DefaultOutlets;
+    }
+
+    private static string DefaultOutletId(LogMeta meta)
+    {
+        var os = MetaOutlets(meta);
+        return os.Length > 0 && os[0] != null ? os[0].id : "tech_daily";
+    }
+
+    private static bool HasOutlet(LogMeta meta, string id)
+    {
+        foreach (var o in MetaOutlets(meta)) if (o != null && o.id == id) return true;
+        return false;
+    }
+
+    private static LogOutletInfo FindOutlet(LogOutletInfo[] outlets, string id)
+    {
+        foreach (var o in outlets) if (o != null && o.id == id) return o;
+        return null;
+    }
+
+    private static string[] MetaStreamIds(LogMeta meta)
+    {
+        if (meta != null && meta.streams != null && meta.streams.Length > 0)
+        {
+            var ids = new List<string>();
+            foreach (var s in meta.streams) if (s != null && !string.IsNullOrEmpty(s.id)) ids.Add(s.id);
+            ids.Sort(StringComparer.Ordinal);
+            if (ids.Count > 0) return ids.ToArray();
+        }
+        return DefaultStreamTargets;
+    }
+
+    private static string DefaultStreamTarget(LogMeta meta)
+    {
+        var ids = MetaStreamIds(meta);
+        return ids.Length > 0 ? ids[0] : "e03_media_story";
+    }
+
+    private static string[] MetaEventIds(LogMeta meta)
+    {
+        return meta != null && meta.eventIds != null && meta.eventIds.Length > 0 ? meta.eventIds : EventTargets;
+    }
+
+    private static string TrimZero(float v)
+    {
+        return v.ToString("0.00", CultureInfo.InvariantCulture).TrimStart('0');
+    }
+
+    // Largest font size in [min, max] whose estimated width fits a chip of width w.
+    private static int FitChipFont(string s, float w, int max, int min)
+    {
+        for (int fs = max; fs > min; fs--)
+        {
+            float est = 0f;
+            foreach (char ch in s) est += ch >= 0x2E80 ? fs : (ch == ' ' ? fs * 0.32f : fs * 0.58f);
+            if (est <= w - 6f) return fs;
+        }
+        return min;
+    }
 
     // ---- model ---------------------------------------------------------------------------
 
@@ -156,7 +311,7 @@ public partial class LogDrivenDemo : MonoBehaviour
             return c;
         }
 
-        public static EditConfig FromJson(string json)
+        public static EditConfig FromJson(string json, LogMeta meta)
         {
             var o = MiniJson.Parse(json) as Dictionary<string, object>;
             if (o == null) return null;
@@ -197,7 +352,7 @@ public partial class LogDrivenDemo : MonoBehaviour
                 for (int i = 0; i < list.Count; i++)
                 {
                     var d = list[i] as Dictionary<string, object>;
-                    if (d != null) c.ivs.Add(EditIv.FromJson(d, i));
+                    if (d != null) c.ivs.Add(EditIv.FromJson(d, i, meta));
                 }
             }
             if (c.seedGroup != null)
@@ -234,15 +389,6 @@ public partial class LogDrivenDemo : MonoBehaviour
             if (action == "retract") return "撤回";
             if (via == "media") return "媒体发布";
             return visibility == "private" ? "个体发布 · 私密" : "个体发布 · 公开";
-        }
-
-        public string Preview()
-        {
-            if (action == "retract") return "撤回 → " + target;
-            string t = (text ?? "").Replace("\n", " ").Trim();
-            if (t.Length > 28) t = t.Substring(0, 28) + "…";
-            string head = via == "media" ? ("媒体 " + outletId) : ("个体 " + sender + (visibility == "private" ? " 私密 ×" + recipients.Count : " 公开"));
-            return head + " · " + (t.Length > 0 ? t : "（正文为空）");
         }
 
         public string ToJson()
@@ -299,7 +445,7 @@ public partial class LogDrivenDemo : MonoBehaviour
             return c;
         }
 
-        public static EditIv FromJson(Dictionary<string, object> o, int index)
+        public static EditIv FromJson(Dictionary<string, object> o, int index, LogMeta meta)
         {
             var iv = new EditIv();
             iv.id = JGetStr(o, "id", "iv" + (index + 1).ToString("00"));
@@ -307,7 +453,7 @@ public partial class LogDrivenDemo : MonoBehaviour
             iv.round = Mathf.Max(1, JGetInt(o, "round", 1));
             if (iv.action == "retract")
             {
-                iv.target = JGetStr(o, "target", "e03_media_story");
+                iv.target = JGetStr(o, "target", DefaultStreamTarget(meta));
                 return iv;
             }
             iv.via = JGetStr(o, "via", "media") == "agent" ? "agent" : "media";
@@ -318,8 +464,8 @@ public partial class LogDrivenDemo : MonoBehaviour
             iv.sdqc = JGetStr(o, "sdqc", "");
             if (iv.via == "media")
             {
-                iv.outletId = JGetStr(o, "outlet_id", "tech_daily");
-                if (Array.IndexOf(OutletIds, iv.outletId) < 0) iv.outletId = "tech_daily";
+                iv.outletId = JGetStr(o, "outlet_id", DefaultOutletId(meta));
+                if (!HasOutlet(meta, iv.outletId)) iv.outletId = DefaultOutletId(meta);
                 iv.kind = JGetStr(o, "kind", "media");
             }
             else
@@ -561,7 +707,7 @@ public partial class LogDrivenDemo : MonoBehaviour
             string raw = File.ReadAllText(full, Encoding.UTF8);
             string cfgJson = ExtractConfigJson(raw);
             if (cfgJson == null) return null;
-            return EditConfig.FromJson(cfgJson);
+            return EditConfig.FromJson(cfgJson, sc.log != null ? sc.log.meta : null);
         }
         catch (Exception) { return null; }
     }
@@ -592,11 +738,11 @@ public partial class LogDrivenDemo : MonoBehaviour
         return r.ToString("0.###", CultureInfo.InvariantCulture);
     }
 
-    private static List<string> EdDiff(EditConfig c, EditConfig b)
+    private List<string> EdDiff(EditConfig c, EditConfig b)
     {
         var r = new List<string>();
         if (c == null || b == null) return r;
-        if (c.seed != b.seed) r.Add("seed " + b.seed + "→" + c.seed);
+        if (c.seed != b.seed) r.Add("随机种子 " + b.seed + "→" + c.seed);
         if (c.rounds != b.rounds) r.Add("总轮数 " + b.rounds + "→" + c.rounds);
         if (!SameF(c.basePublicRate, b.basePublicRate)) r.Add("公开发声率 " + Num(b.basePublicRate) + "→" + Num(c.basePublicRate));
         if (!SameF(c.peerPressure, b.peerPressure)) r.Add("同伴压力 " + Num(b.peerPressure) + "→" + Num(c.peerPressure));
@@ -608,12 +754,14 @@ public partial class LogDrivenDemo : MonoBehaviour
                 + (c.seedCount == 0 ? "无" : c.seedCount.ToString(CultureInfo.InvariantCulture)));
         if (c.hasSeedBelief != b.hasSeedBelief || (c.hasSeedBelief && !SameF(c.seedBelief, b.seedBelief)))
             r.Add("种子信念 " + (b.hasSeedBelief ? Num(b.seedBelief) : "无") + "→" + (c.hasSeedBelief ? Num(c.seedBelief) : "无"));
-        if (c.mediaRepetition != b.mediaRepetition) r.Add("e03 重复轮数 " + b.mediaRepetition + "→" + c.mediaRepetition);
+        if (c.mediaRepetition != b.mediaRepetition)
+            r.Add(KnobLabel("media_repetition", "首发报道重复轮数") + " " + b.mediaRepetition + "→" + c.mediaRepetition);
         if (c.hasStoryCred != b.hasStoryCred || (c.hasStoryCred && !SameF(c.storyCred, b.storyCred)))
-            r.Add("e03 可信度 " + (b.hasStoryCred ? Num(b.storyCred) : "默认") + "→" + (c.hasStoryCred ? Num(c.storyCred) : "默认"));
-        if (c.multiSourceRounds != b.multiSourceRounds) r.Add("多来源轮数 " + b.multiSourceRounds + "→" + c.multiSourceRounds);
+            r.Add(KnobLabel("story_credibility", "首发报道可信度") + " " + (b.hasStoryCred ? Num(b.storyCred) : "默认") + "→" + (c.hasStoryCred ? Num(c.storyCred) : "默认"));
+        if (c.multiSourceRounds != b.multiSourceRounds)
+            r.Add(KnobLabel("multi_source_rounds", "多来源交替轮数") + " " + b.multiSourceRounds + "→" + c.multiSourceRounds);
         if (c.hasMultiSourceCred != b.hasMultiSourceCred || (c.hasMultiSourceCred && !SameF(c.multiSourceCred, b.multiSourceCred)))
-            r.Add("第二来源可信度 " + (b.hasMultiSourceCred ? Num(b.multiSourceCred) : "默认") + "→" + (c.hasMultiSourceCred ? Num(c.multiSourceCred) : "默认"));
+            r.Add(KnobLabel("multi_source_credibility", "第二来源可信度") + " " + (b.hasMultiSourceCred ? Num(b.multiSourceCred) : "默认") + "→" + (c.hasMultiSourceCred ? Num(c.multiSourceCred) : "默认"));
         for (int i = 0; i < 5; i++)
         {
             string g = GroupIds[i];
@@ -628,11 +776,6 @@ public partial class LogDrivenDemo : MonoBehaviour
             r.Add("干预 " + c.ivs.Count + " 条（" + extra + "）");
         }
         return r;
-    }
-
-    private string OutSid()
-    {
-        return editorCfg == null ? "custom" : "custom_" + editorCfg.baseId + "_s" + editorCfg.seed.ToString(CultureInfo.InvariantCulture);
     }
 
     private void SyncEditorValues()
@@ -812,7 +955,7 @@ public partial class LogDrivenDemo : MonoBehaviour
     }
 
     private InputField EInput(Transform parent, string name, string value, float x, float y, float w, float h, int fontSize,
-        bool multiline, Action<string> onChanged, Action<string> onEndEdit)
+        bool multiline, Action<string> onChanged, Action<string> onEndEdit, int charLimit = -1)
     {
         var go = PanelAtTL(parent, name, EdInputBg, x, y, w, h);
         var edge = go.AddComponent<Outline>();
@@ -845,7 +988,7 @@ public partial class LogDrivenDemo : MonoBehaviour
         field.customCaretColor = true;
         field.caretColor = Ink;
         field.selectionColor = new Color(0.85f, 0.62f, 0.18f, 0.45f);
-        field.characterLimit = multiline ? 240 : 24;
+        field.characterLimit = charLimit > 0 ? charLimit : (multiline ? 240 : 24);
         field.text = value ?? "";
         if (onChanged != null) field.onValueChanged.AddListener(v => onChanged(v));
         if (onEndEdit != null) field.onEndEdit.AddListener(v => onEndEdit(v));
@@ -952,7 +1095,7 @@ public partial class LogDrivenDemo : MonoBehaviour
         if (editorCfg == null) LoadEditorForCurrent();
         if (editorCfg == null)
         {
-            TextAtTL(t, "E_noCfg", "当前场景没有可编辑的配置（meta.config）——请切到由 export_scenarios.py 导出的 8 个基础场景之一", 18, MutedInk, TextAnchor.MiddleCenter, 105f, 480f, 1710f, 40f);
+            TextAtTL(t, "E_noCfg", "当前场景没有可编辑的配置——请切到内置的场景之一（如「8轮·约半数扩散」）", 18, MutedInk, TextAnchor.MiddleCenter, 105f, 480f, 1710f, 40f);
             editorRebuilding = false;
             RefreshEditorBadge();
             return;
@@ -991,7 +1134,7 @@ public partial class LogDrivenDemo : MonoBehaviour
         {
             var d = EdDiff(editorCfg, editorBase);
             if (d.Count == 0)
-                eSummaryText.text = "与 base 默认配置一致。\n改上方参数或在中间添加干预后，点下方「运行此配置」；运行在后台执行，完成后自动填入右侧对比 B。";
+                eSummaryText.text = "与原配置一致。\n改上方参数或在中间添加干预后，点下方「运行此配置」；运行在后台执行，完成后自动填入右侧对比 B。";
             else
             {
                 int show = Mathf.Min(d.Count, 6);
@@ -1002,7 +1145,7 @@ public partial class LogDrivenDemo : MonoBehaviour
             }
         }
         if (eOutIdText != null)
-            eOutIdText.text = "输出 " + OutSid() + " → runs/sandbox/scenario_" + OutSid() + ".json";
+            eOutIdText.text = "完成后生成新场景「" + EditorShort() + " · 种子 " + editorCfg.seed.ToString(CultureInfo.InvariantCulture) + "」，出现在页签末尾";
         if (eTotalText != null)
         {
             int tot = editorCfg.TotalAgents();
@@ -1024,7 +1167,7 @@ public partial class LogDrivenDemo : MonoBehaviour
         var d = EdDiff(editorCfg, editorBase);
         string s = "编辑 · " + (d.Count == 0 ? "未修改" : d.Count + " 处改动");
         if (!string.IsNullOrEmpty(lastEditorResultId) && cmpBId == lastEditorResultId)
-            s += " · 上次结果 " + lastEditorResultId + " 已入对比 B";
+            s += " · 上次结果已入对比 B";
         statusBadgeText.text = s;
         UpdateRunBtn();
     }
@@ -1069,10 +1212,10 @@ public partial class LogDrivenDemo : MonoBehaviour
         }
         catch (Exception exc)
         {
-            ShowSandboxBanner(2, "无法写入配置 " + jobCfgRel + "：" + exc.Message, 12f);
+            ShowSandboxBanner(2, "无法写入草稿配置：" + exc.Message, 12f);
             return;
         }
-        StartSandboxProcess("编辑 → " + OutSid(), jobCfgRel, "", true);
+        StartSandboxProcess("编辑 · " + EditorShort() + " · 种子 " + editorCfg.seed.ToString(CultureInfo.InvariantCulture), jobCfgRel, "", true);
     }
 
     // ---- params panel ---------------------------------------------------------------------
@@ -1082,13 +1225,13 @@ public partial class LogDrivenDemo : MonoBehaviour
         var cfg = editorCfg;
         var panel = ECard(root, "EditParams", Parchment, 105f, 204f, 672f, 800f);
         var pt = panel.transform;
-        TextAtTL(pt, "Title", "参数 · " + editorSrcId, 19, Ink, TextAnchor.MiddleLeft, 14f, 8f, 360f, 26f);
-        TextAtTL(pt, "Sub", "基于 base " + cfg.baseId + " · 改动只进草稿", 12, MutedInk, TextAnchor.MiddleRight, 330f, 12f, 328f, 20f);
+        TextAtTL(pt, "Title", "参数 · " + EditorShort(), 19, Ink, TextAnchor.MiddleLeft, 14f, 8f, 360f, 26f);
+        TextAtTL(pt, "Sub", "与原配置相比的改动只进草稿", 12, MutedInk, TextAnchor.MiddleRight, 330f, 12f, 328f, 20f);
 
         float c1 = 12f, c2 = 340f, lw = 114f;
 
         // --- col 1 ---
-        var slSeed = TextAtTL(pt, "lbl_seed", "种子 seed", 14, Ink, TextAnchor.MiddleLeft, c1, 44f, lw, 26f);
+        var slSeed = TextAtTL(pt, "lbl_seed", "随机种子", 14, Ink, TextAnchor.MiddleLeft, c1, 44f, lw, 26f);
         slSeed.horizontalOverflow = HorizontalWrapMode.Overflow;
         EInput(pt, "E_seed", cfg.seed.ToString(CultureInfo.InvariantCulture), c1 + lw, 44f, 92f, 26f, 14, false, null, v =>
         {
@@ -1106,7 +1249,7 @@ public partial class LogDrivenDemo : MonoBehaviour
             editorPending = Time.realtimeSinceStartup;
         }, 13);
 
-        ERowSlider(pt, c1, 80f, lw, "轮数 rounds", "rounds", 1f, 60f, 1f, true, cfg.rounds, true, v =>
+        ERowSlider(pt, c1, 80f, lw, "总轮数", "rounds", 1f, 60f, 1f, true, cfg.rounds, true, v =>
         {
             int r = Mathf.RoundToInt(v);
             cfg.rounds = r;
@@ -1147,10 +1290,10 @@ public partial class LogDrivenDemo : MonoBehaviour
         ERowSlider(pt, c1, 328f, lw, "种子信念", "seed_belief", 0f, 1f, 0.01f, false, cfg.hasSeedBelief ? cfg.seedBelief : 0.85f, sgIdx >= 0 && cfg.hasSeedBelief, v => cfg.seedBelief = v, "0.00");
 
         // --- col 2 ---
-        ERowSlider(pt, c2, 44f, lw, "e03 重复轮数", "media_rep", 1f, cfg.rounds, 1f, true, cfg.mediaRepetition, true, v => cfg.mediaRepetition = Mathf.RoundToInt(v), null);
-        ERowCred(pt, c2, 80f, 110f, "e03 可信度", "story_cred", 80f, cfg.hasStoryCred, cfg.storyCred, 0.55f, h => cfg.hasStoryCred = h, v => cfg.storyCred = v);
-        ERowSlider(pt, c2, 116f, lw, "多来源轮数", "ms_rounds", 0f, cfg.rounds, 1f, true, cfg.multiSourceRounds, true, v => cfg.multiSourceRounds = Mathf.RoundToInt(v), null);
-        ERowCred(pt, c2, 152f, 110f, "第二来源可信度", "ms_cred", 80f, cfg.hasMultiSourceCred, cfg.multiSourceCred, 0.90f, h => cfg.hasMultiSourceCred = h, v => cfg.multiSourceCred = v);
+        ERowSlider(pt, c2, 44f, lw, KnobLabel("media_repetition", "首发报道重复轮数"), "media_rep", 1f, cfg.rounds, 1f, true, cfg.mediaRepetition, true, v => cfg.mediaRepetition = Mathf.RoundToInt(v), null);
+        ERowCred(pt, c2, 80f, 110f, KnobLabel("story_credibility", "首发报道可信度"), "story_cred", 80f, cfg.hasStoryCred, cfg.storyCred, 0.55f, h => cfg.hasStoryCred = h, v => cfg.storyCred = v);
+        ERowSlider(pt, c2, 116f, lw, KnobLabel("multi_source_rounds", "多来源交替轮数"), "ms_rounds", 0f, cfg.rounds, 1f, true, cfg.multiSourceRounds, true, v => cfg.multiSourceRounds = Mathf.RoundToInt(v), null);
+        ERowCred(pt, c2, 152f, 110f, KnobLabel("multi_source_credibility", "第二来源可信度"), "ms_cred", 80f, cfg.hasMultiSourceCred, cfg.multiSourceCred, 0.90f, h => cfg.hasMultiSourceCred = h, v => cfg.multiSourceCred = v);
 
         var gh = TextAtTL(pt, "GrpHead", "人群构成 · 人数 / 初始信念（每组 1–60 · 总人数 ≤ 200）", 13, MutedInk, TextAnchor.MiddleLeft, c2, 192f, 318f, 20f);
         gh.horizontalOverflow = HorizontalWrapMode.Overflow;
@@ -1186,12 +1329,12 @@ public partial class LogDrivenDemo : MonoBehaviour
             SetSliderVisual(s, cfg.beliefs[i]);
         }
         eTotalText = TextAtTL(pt, "Total", "", 13, MutedInk, TextAnchor.MiddleLeft, c2, 472f, 318f, 20f);
-        var gnote = TextAtTL(pt, "GrpNote", "改人数会重排个体 id（如 A-1…）；个体消息的发送者 / 收件人按新人群自动校正。", 12, MutedInk, TextAnchor.UpperLeft, c2, 494f, 318f, 30f);
+        var gnote = TextAtTL(pt, "GrpNote", "改人数会重新编排组内成员；个体消息的发送者 / 收件人会自动校正。", 12, MutedInk, TextAnchor.UpperLeft, c2, 494f, 318f, 30f);
         gnote.lineSpacing = 1.0f;
 
         // --- summary + actions ---
         var sbox = PanelAtTL(pt, "SummaryBox", TileBg, 12f, 526f, 648f, 148f);
-        TextAtTL(sbox.transform, "SumTitle", "相对 base 默认配置的改动（运行前预览）", 13, Ink, TextAnchor.MiddleLeft, 10f, 5f, 400f, 20f);
+        TextAtTL(sbox.transform, "SumTitle", "与原配置相比的改动（运行前预览）", 13, Ink, TextAnchor.MiddleLeft, 10f, 5f, 400f, 20f);
         eSummaryText = TextAtTL(sbox.transform, "SumText", "", 13, EdInkSoft, TextAnchor.UpperLeft, 10f, 28f, 628f, 114f);
         eSummaryText.verticalOverflow = VerticalWrapMode.Truncate;
         eSummaryText.lineSpacing = 1.05f;
@@ -1206,7 +1349,7 @@ public partial class LogDrivenDemo : MonoBehaviour
         }, 15);
         eRunImg = MakeChip(pt, "E_run", "运行此配置（约 3 分钟 · 后台执行 · 完成后自动进入对比 B）", 142f, 704f, 514f, 44f, () => StartEditorRun(), 15);
         eRunText = eChipTexts["E_run"];
-        var foot = TextAtTL(pt, "EdFoot", "「运行此配置」把上方草稿写到 runs/sandbox/jobs/player_edit.json，由 scripts/sandbox_runner.py 重算引擎（约 3 分钟，可切页签或回放等待），完成后新场景进入页签并自动成为对比 B。", 12, MutedInk, TextAnchor.UpperLeft, 14f, 754f, 644f, 40f);
+        var foot = TextAtTL(pt, "EdFoot", "「运行此配置」会在后台用当前草稿重算一遍（约 3 分钟，期间可以切页签或回放等待）；完成后新场景进入页签末尾，并自动填进右侧对比 B。", 12, MutedInk, TextAnchor.UpperLeft, 14f, 754f, 644f, 40f);
         foot.lineSpacing = 1.0f;
     }
 
@@ -1254,7 +1397,7 @@ public partial class LogDrivenDemo : MonoBehaviour
         if (kind == "retract")
         {
             iv.action = "retract";
-            iv.target = "e03_media_story";
+            iv.target = DefaultStreamTarget(ActiveMeta());
         }
         else if (kind == "agent")
         {
@@ -1272,13 +1415,15 @@ public partial class LogDrivenDemo : MonoBehaviour
         {
             iv.action = "publish";
             iv.via = "media";
-            iv.outletId = "tech_daily";
+            var meta = ActiveMeta();
+            iv.outletId = DefaultOutletId(meta);
             iv.kind = "media";
             iv.text = "";
             iv.stance = 0f;
             iv.sdqc = "";
             iv.hasCred = false;
-            iv.cred = 0.55f;
+            var dflt = FindOutlet(MetaOutlets(meta), iv.outletId);
+            iv.cred = dflt != null ? dflt.credibility : 0.55f;
         }
         return iv;
     }
@@ -1306,7 +1451,7 @@ public partial class LogDrivenDemo : MonoBehaviour
         var order = SortedIvIndices(cfg);
         if (order.Count == 0)
         {
-            var em = TextAtTL(pt, "Empty", "还没有干预。\n用上方按钮在指定轮次发布消息（媒体 / 个体）或撤回数据流 / 场景事件。\n每条干预在「轮次 round」开始时执行，效果可在右侧「结果对比」查看。", 13, MutedInk, TextAnchor.UpperLeft, 16f, 92f, 528f, 74f);
+            var em = TextAtTL(pt, "Empty", "还没有干预。\n用上方按钮在指定轮次发布消息（媒体 / 个体）或撤回数据流 / 场景事件。\n每条干预在所选轮次开始时执行，效果可在右侧「结果对比」查看。", 13, MutedInk, TextAnchor.UpperLeft, 16f, 92f, 528f, 74f);
             em.lineSpacing = 1.12f;
         }
         int shown = Mathf.Min(3, order.Count);
@@ -1321,9 +1466,9 @@ public partial class LogDrivenDemo : MonoBehaviour
             ce.enabled = sel;
             string idCopy = iv.id;
             EHitAdd((RectTransform)card.transform, () => { editorSelIvId = idCopy; editorPending = Time.realtimeSinceStartup; });
-            var t1 = TextAtTL(card.transform, "l1", "R" + iv.round + " · " + iv.Title() + " · " + iv.id, 14, Ink, TextAnchor.MiddleLeft, 10f, 3f, 470f, 22f);
+            var t1 = TextAtTL(card.transform, "l1", IvHead(iv), 14, Ink, TextAnchor.MiddleLeft, 10f, 3f, 470f, 22f);
             t1.horizontalOverflow = HorizontalWrapMode.Overflow;
-            var t2 = TextAtTL(card.transform, "l2", iv.Preview(), 12, MutedInk, TextAnchor.MiddleLeft, 10f, 26f, 470f, 20f);
+            var t2 = TextAtTL(card.transform, "l2", IvPreview(iv), 12, MutedInk, TextAnchor.MiddleLeft, 10f, 26f, 470f, 20f);
             t2.horizontalOverflow = HorizontalWrapMode.Overflow;
             MakeChip(card.transform, "E_del_" + iv.id, "×", 494f, 11f, 30f, 30f, () =>
             {
@@ -1340,7 +1485,15 @@ public partial class LogDrivenDemo : MonoBehaviour
         foreach (var iv in cfg.ivs) if (iv.id == editorSelIvId) { cur = iv; break; }
         if (cur == null)
         {
-            var hint = TextAtTL(d.transform, "NoSel", "选中上方一条干预卡片，在这里编辑它的轮次、渠道、正文等参数。\n\n三类干预：\n· 发布 · 媒体 —— 在 round 轮由某个出口（科技日报 / 公司公告 / 独立安全实验室）发一条消息；\n· 发布 · 个体 —— 由某个人物公开发或私发给指定收件人；\n· 撤回 —— 从 round 轮起停掉一条内置数据流、一个场景事件，或本配置里的某条发布。", 13, MutedInk, TextAnchor.UpperLeft, 14f, 10f, 504f, 300f);
+            var outs0 = MetaOutlets(ActiveMeta());
+            string outNames = "";
+            for (int k = 0; k < outs0.Length; k++)
+            {
+                if (outs0[k] == null) continue;
+                if (outNames.Length > 0) outNames += " / ";
+                outNames += outs0[k].label;
+            }
+            var hint = TextAtTL(d.transform, "NoSel", "选中上方一条干预卡片，在这里编辑它的轮次、出口、正文等。\n\n三类干预：\n· 发布 · 媒体 —— 在指定轮次由某个出口（" + outNames + "）发一条消息；\n· 发布 · 个体 —— 由某个人物公开发，或私下发给指定的几个人；\n· 撤回 —— 从指定轮次起停掉一条内置数据流、一个场景事件，或本配置里的某条发布。", 13, MutedInk, TextAnchor.UpperLeft, 14f, 10f, 504f, 300f);
             hint.lineSpacing = 1.15f;
             return;
         }
@@ -1350,14 +1503,14 @@ public partial class LogDrivenDemo : MonoBehaviour
     private void BuildIvDetail(Transform d, EditIv iv)
     {
         var cfg = editorCfg;
-        TextAtTL(d, "h", iv.id + " · " + iv.Title(), 16, Ink, TextAnchor.MiddleLeft, 12f, 6f, 360f, 26f);
+        TextAtTL(d, "h", iv.Title() + " · 第 " + iv.round + " 轮", 16, Ink, TextAnchor.MiddleLeft, 12f, 6f, 360f, 26f);
         MakeChip(d, "E_delIv", "删除此条", 430f, 6f, 90f, 26f, () =>
         {
             cfg.ivs.Remove(iv);
             editorSelIvId = "";
             editorPending = Time.realtimeSinceStartup;
         }, 13);
-        ERowSlider(d, 12f, 38f, 92f, "轮次 round", "iv_round", 1f, cfg.rounds, 1f, true, Mathf.Clamp(iv.round, 1, cfg.rounds), true, v => iv.round = Mathf.RoundToInt(v), null);
+        ERowSlider(d, 12f, 38f, 92f, "执行轮次", "iv_round", 1f, cfg.rounds, 1f, true, Mathf.Clamp(iv.round, 1, cfg.rounds), true, v => iv.round = Mathf.RoundToInt(v), null);
         if (iv.action == "retract") BuildRetractDetail(d, iv);
         else if (iv.via == "agent") BuildAgentDetail(d, iv);
         else BuildMediaDetail(d, iv);
@@ -1367,13 +1520,13 @@ public partial class LogDrivenDemo : MonoBehaviour
 
     private void BuildSdqcRow(Transform d, EditIv iv, float labelX, float chipX, float y, float chipW)
     {
-        var lb = TextAtTL(d, "lbl_sdqc", "SDQC", 13, Ink, TextAnchor.MiddleLeft, labelX, y + 2f, 60f, 22f);
+        var lb = TextAtTL(d, "lbl_sdqc", "消息类型", 13, Ink, TextAnchor.MiddleLeft, labelX, y + 2f, 64f, 22f);
         lb.horizontalOverflow = HorizontalWrapMode.Overflow;
         for (int k = 0; k < SdqcLabels.Length; k++)
         {
             string v = SdqcLabels[k];
             string name = "E_sdqc_" + (v == "" ? "none" : v);
-            ChipEx(d, name, v == "" ? "无" : v, chipX + k * (chipW + 4f), y, chipW, 26f, () =>
+            ChipEx(d, name, v == "" ? "无" : SdqcLabel(v), chipX + k * (chipW + 4f), y, chipW, 26f, () =>
             {
                 iv.sdqc = v;
                 editorPending = Time.realtimeSinceStartup;
@@ -1383,29 +1536,43 @@ public partial class LogDrivenDemo : MonoBehaviour
 
     private void BuildMediaDetail(Transform d, EditIv iv)
     {
-        TextAtTL(d, "OutL", "媒体出口 outlet（可信度 / 触达决定谁能看到）", 13, Ink, TextAnchor.MiddleLeft, 12f, 72f, 420f, 20f);
-        for (int k = 0; k < OutletIds.Length; k++)
+        var outlets = MetaOutlets(ActiveMeta());
+        TextAtTL(d, "OutL", "发布出口（可信度和触达决定谁能看到）", 13, Ink, TextAnchor.MiddleLeft, 12f, 72f, 420f, 20f);
+        for (int k = 0; k < outlets.Length; k++)
         {
-            string oid = OutletIds[k];
-            ChipEx(d, "E_outlet_" + oid, OutletLabels[k], 12f + k * 172f, 94f, 168f, 28f, () =>
+            var o = outlets[k];
+            if (o == null) continue;
+            string oid = o.id;
+            string otext = string.IsNullOrEmpty(o.label) ? oid : o.label;
+            ChipEx(d, "E_outlet_" + oid, otext, 12f + k * 172f, 94f, 168f, 28f, () =>
             {
                 iv.outletId = oid;
                 editorPending = Time.realtimeSinceStartup;
-            }, k == 2 ? 12 : 13, iv.outletId == oid, GoldActive, Parchment, Color.white, Ink);
+            }, FitChipFont(otext, 168f, 13, 10), iv.outletId == oid, GoldActive, Parchment, Color.white, Ink);
         }
         BuildSdqcRow(d, iv, 12f, 78f, 130f, 86f);
-        ERowSlider(d, 12f, 162f, 110f, "立场 stance", "iv_stance", 0f, 1f, 0.01f, false, iv.stance, true, v => iv.stance = v, "0.00");
+        ERowSlider(d, 12f, 162f, 110f, "立场", "iv_stance", 0f, 1f, 0.01f, false, iv.stance, true, v => iv.stance = v, "0.00");
         TextAtTL(d, "StanceNote", "0 = 辟谣倾向 · 1 = 传谣倾向", 12, MutedInk, TextAnchor.MiddleLeft, 12f, 190f, 320f, 18f);
-        ERowCred(d, 12f, 212f, 110f, "可信度 cred", "iv_cred", 80f, iv.hasCred, iv.cred, 0.55f, h => iv.hasCred = h, v => iv.cred = v);
-        TextAtTL(d, "TextL", "正文 text（必填）", 13, Ink, TextAnchor.MiddleLeft, 12f, 246f, 220f, 20f);
-        string info = iv.outletId == "company_blog" ? "company_blog · cred .35 · reach .90"
-            : (iv.outletId == "independent_lab" ? "independent_lab · cred .90 · reach .50" : "tech_daily · cred .55 · reach .85");
+        ERowCred(d, 12f, 212f, 110f, "可信度", "iv_cred", 80f, iv.hasCred, iv.cred, 0.55f, h => iv.hasCred = h, v => iv.cred = v);
+        TextAtTL(d, "TextL", "正文（必填）", 13, Ink, TextAnchor.MiddleLeft, 12f, 246f, 220f, 20f);
+        var curOut = FindOutlet(outlets, iv.outletId);
+        string info = curOut != null
+            ? curOut.label + " · 默认可信度 " + TrimZero(curOut.credibility) + " · 触达 " + TrimZero(curOut.reach)
+            : OutletLabel(iv.outletId);
         var inf = TextAtTL(d, "OutletInfo", info, 12, MutedInk, TextAnchor.MiddleRight, 260f, 248f, 260f, 18f);
         inf.horizontalOverflow = HorizontalWrapMode.Overflow;
         EInput(d, "E_ivText", iv.text, 12f, 268f, 508f, 114f, 14, true, v => iv.text = v, null);
-        var notes = TextAtTL(d, "OutNote", "出口默认（可信度 / 触达）：科技日报 .55 / .85 · 公司公告 .35 / .90 · 独立实验室 .90 / .50。可信度留空 = 出口默认；出口决定触达哪些人。", 12, MutedInk, TextAnchor.UpperLeft, 12f, 392f, 508f, 34f);
+        var noteSb = new StringBuilder("出口默认（可信度 / 触达）：");
+        for (int k = 0; k < outlets.Length; k++)
+        {
+            if (outlets[k] == null) continue;
+            if (k > 0) noteSb.Append(" · ");
+            noteSb.Append(outlets[k].label).Append(' ').Append(TrimZero(outlets[k].credibility)).Append(" / ").Append(TrimZero(outlets[k].reach));
+        }
+        noteSb.Append("。可信度选「默认」就按出口默认算；触达决定这条消息能送到多少人。");
+        var notes = TextAtTL(d, "OutNote", noteSb.ToString(), 12, MutedInk, TextAnchor.UpperLeft, 12f, 392f, 508f, 34f);
         notes.lineSpacing = 1.0f;
-        var eng = TextAtTL(d, "EngNote", "引擎在 round 轮把这条消息按出口触达投递给个体；kind 固定为 media，sdqc 只是标签（Support / Deny / Query / Comment 或无）。", 12, MutedInk, TextAnchor.UpperLeft, 12f, 436f, 508f, 50f);
+        var eng = TextAtTL(d, "EngNote", "这条消息在指定轮次由出口按触达范围投递给个体；消息类型只是给下游的标签（支持 / 否认 / 求证 / 评论 或无）。", 12, MutedInk, TextAnchor.UpperLeft, 12f, 436f, 508f, 50f);
         eng.lineSpacing = 1.0f;
     }
 
@@ -1425,7 +1592,7 @@ public partial class LogDrivenDemo : MonoBehaviour
         var cfg = editorCfg;
         TextAtTL(d, "KindL", "类型", 13, Ink, TextAnchor.MiddleLeft, 12f, 74f, 64f, 24f);
         string[] kinds = { "comment", "debunk", "rumor" };
-        string[] kindLabels = { "评论 comment", "辟谣 debunk", "传闻 rumor" };
+        string[] kindLabels = { "评论", "辟谣", "传闻" };
         for (int k = 0; k < kinds.Length; k++)
         {
             string kk = kinds[k];
@@ -1436,30 +1603,30 @@ public partial class LogDrivenDemo : MonoBehaviour
             }, 13, (string.IsNullOrEmpty(iv.kind) ? "comment" : iv.kind) == kk, GoldActive, Parchment, Color.white, Ink);
         }
         TextAtTL(d, "VisL", "可见", 13, Ink, TextAnchor.MiddleLeft, 12f, 108f, 64f, 24f);
-        ChipEx(d, "E_vis_public", "公开 public", 84f, 106f, 120f, 28f, () =>
+        ChipEx(d, "E_vis_public", "公开", 84f, 106f, 120f, 28f, () =>
         {
             iv.visibility = "public";
             editorPending = Time.realtimeSinceStartup;
         }, 13, iv.visibility != "private", GoldActive, Parchment, Color.white, Ink);
-        ChipEx(d, "E_vis_private", "私密 private", 208f, 106f, 120f, 28f, () =>
+        ChipEx(d, "E_vis_private", "私密", 208f, 106f, 120f, 28f, () =>
         {
             iv.visibility = "private";
             editorPending = Time.realtimeSinceStartup;
         }, 13, iv.visibility == "private", GoldActive, Parchment, Color.white, Ink);
         TextAtTL(d, "SenderL", "发送者", 13, Ink, TextAnchor.MiddleLeft, 340f, 108f, 50f, 24f);
-        MakeChip(d, "E_senderPrev", "◀", 392f, 106f, 28f, 28f, () => CycleSender(iv, -1), 12);
-        TextAtTL(d, "SenderName", iv.sender, 14, Ink, TextAnchor.MiddleCenter, 420f, 106f, 46f, 28f);
-        MakeChip(d, "E_senderNext", "▶", 466f, 106f, 28f, 28f, () => CycleSender(iv, 1), 12);
+        MakeChip(d, "E_senderPrev", "◀", 392f, 106f, 24f, 28f, () => CycleSender(iv, -1), 12);
+        TextAtTL(d, "SenderName", PersonShort(iv.sender), 12, Ink, TextAnchor.MiddleCenter, 416f, 106f, 78f, 28f);
+        MakeChip(d, "E_senderNext", "▶", 494f, 106f, 24f, 28f, () => CycleSender(iv, 1), 12);
 
         BuildSdqcRow(d, iv, 12f, 78f, 142f, 86f);
-        ERowSlider(d, 12f, 178f, 110f, "立场 stance", "iv_stance", 0f, 1f, 0.01f, false, iv.stance, true, v => iv.stance = v, "0.00");
-        ERowCred(d, 12f, 212f, 110f, "可信度 cred", "iv_cred", 80f, iv.hasCred, iv.cred, 0.5f, h => iv.hasCred = h, v => iv.cred = v);
-        TextAtTL(d, "TextL", "正文 text（必填）", 13, Ink, TextAnchor.MiddleLeft, 12f, 244f, 300f, 20f);
+        ERowSlider(d, 12f, 178f, 110f, "立场", "iv_stance", 0f, 1f, 0.01f, false, iv.stance, true, v => iv.stance = v, "0.00");
+        ERowCred(d, 12f, 212f, 110f, "可信度", "iv_cred", 80f, iv.hasCred, iv.cred, 0.5f, h => iv.hasCred = h, v => iv.cred = v);
+        TextAtTL(d, "TextL", "正文（必填）", 13, Ink, TextAnchor.MiddleLeft, 12f, 244f, 300f, 20f);
         EInput(d, "E_ivText", iv.text, 12f, 266f, 508f, 80f, 14, true, v => iv.text = v, null);
 
         if (iv.visibility == "private")
         {
-            var rl = TextAtTL(d, "RcptL", "收件人 recipients（必选 · 不能只发给自己）", 13, Ink, TextAnchor.MiddleLeft, 12f, 352f, 380f, 20f);
+            var rl = TextAtTL(d, "RcptL", "收件人（必选 · 不能只发给自己）", 13, Ink, TextAnchor.MiddleLeft, 12f, 352f, 380f, 20f);
             rl.horizontalOverflow = HorizontalWrapMode.Overflow;
             var rn = TextAtTL(d, "RcptN", "已选 " + iv.recipients.Count + " 人", 12, MutedInk, TextAnchor.MiddleRight, 392f, 354f, 128f, 18f);
             rn.horizontalOverflow = HorizontalWrapMode.Overflow;
@@ -1504,45 +1671,60 @@ public partial class LogDrivenDemo : MonoBehaviour
         }
         else
         {
-            var pn = TextAtTL(d, "PubNote", "公开消息会投递给所有个体（受选择性接触影响），无需选择收件人；切到「私密 private」可指定收件人，私密消息只发给列出的个体。", 12, MutedInk, TextAnchor.UpperLeft, 12f, 354f, 508f, 36f);
+            var pn = TextAtTL(d, "PubNote", "公开消息会投递给所有人（受选择性接触影响），无需选择收件人；切到「私密」可以指定收件人，只有列出的个体能收到。", 12, MutedInk, TextAnchor.UpperLeft, 12f, 354f, 508f, 36f);
             pn.lineSpacing = 1.0f;
         }
         float engY = iv.visibility == "private" ? 494f : 398f;
-        var eng = TextAtTL(d, "EngNote", "公开 / 私密都在 round 轮发出；可信度留空取发送者默认；channel 随可见性。", 12, MutedInk, TextAnchor.UpperLeft, 12f, engY, 508f, 20f);
+        var eng = TextAtTL(d, "EngNote", "公开和私密都在指定轮次发出；可信度选「默认」就按发送者默认处理。", 12, MutedInk, TextAnchor.UpperLeft, 12f, engY, 508f, 20f);
         eng.horizontalOverflow = HorizontalWrapMode.Overflow;
     }
 
     private void BuildRetractDetail(Transform d, EditIv iv)
     {
         var cfg = editorCfg;
-        TextAtTL(d, "StreamL", "数据流 stream（引擎内置的重复发布流）", 13, Ink, TextAnchor.MiddleLeft, 12f, 72f, 420f, 20f);
-        string[] streams = { "e03_media_story", "independent_lab", "multi_source" };
+        var meta = ActiveMeta();
+        TextAtTL(d, "StreamL", "数据流（内置的重复发布流）", 13, Ink, TextAnchor.MiddleLeft, 12f, 72f, 420f, 20f);
+        string[] streams = MetaStreamIds(meta);
         for (int k = 0; k < streams.Length; k++)
         {
             string t = streams[k];
-            ChipEx(d, "E_tgt_" + t, t, 12f + k * 174f, 94f, 168f, 28f, () =>
+            string slab = StreamLabel(t);
+            ChipEx(d, "E_tgt_" + t, slab, 12f + k * 174f, 94f, 168f, 28f, () =>
             {
                 iv.target = t;
                 editorPending = Time.realtimeSinceStartup;
-            }, 13, iv.target == t, GoldActive, Parchment, Color.white, Ink);
+            }, FitChipFont(slab, 168f, 13, 10), iv.target == t, GoldActive, Parchment, Color.white, Ink);
         }
-        var sn = TextAtTL(d, "StreamN", "e03_media_story = e03 首发 + 媒体重复轮 + 多来源轮里的 e03 · independent_lab = 独立实验室复核 · multi_source = 交替多来源整条流", 12, MutedInk, TextAnchor.UpperLeft, 12f, 126f, 508f, 32f);
-        sn.lineSpacing = 1.0f;
-        TextAtTL(d, "EventL", "场景事件 event（该事件从 round 起不再发生）", 13, Ink, TextAnchor.MiddleLeft, 12f, 160f, 508f, 20f);
-        int k2 = 0;
-        for (int i = 0; i < EventTargets.Length; i++)
+        string streamNote = null;
+        if (meta != null && meta.streams != null && meta.streams.Length > 0)
         {
-            string t = EventTargets[i];
-            if (t == "e03_media_story") continue;
+            var parts = new List<string>();
+            foreach (var id in streams)
+                foreach (var s in meta.streams)
+                    if (s != null && s.id == id && !string.IsNullOrEmpty(s.note)) { parts.Add(s.note); break; }
+            if (parts.Count > 0) streamNote = string.Join(" · ", parts.ToArray());
+        }
+        if (string.IsNullOrEmpty(streamNote))
+            streamNote = "首发报道的重复发布 · 独立复核 · 交替多来源整条流";
+        var sn = TextAtTL(d, "StreamN", streamNote, 12, MutedInk, TextAnchor.UpperLeft, 12f, 126f, 508f, 32f);
+        sn.lineSpacing = 1.0f;
+        TextAtTL(d, "EventL", "场景事件（选中的事件从该轮起不再发生）", 13, Ink, TextAnchor.MiddleLeft, 12f, 160f, 508f, 20f);
+        var evIds = MetaEventIds(meta);
+        int k2 = 0;
+        for (int i = 0; i < evIds.Length; i++)
+        {
+            string t = evIds[i];
+            if (Array.IndexOf(streams, t) >= 0) continue;
             int col = k2 % 3, row = k2 / 3;
             k2++;
-            ChipEx(d, "E_tgt_" + t, t, 12f + col * 174f, 182f + row * 30f, 168f, 26f, () =>
+            string elab = EventLabel(t);
+            ChipEx(d, "E_tgt_" + t, elab, 12f + col * 174f, 182f + row * 30f, 168f, 26f, () =>
             {
                 iv.target = t;
                 editorPending = Time.realtimeSinceStartup;
-            }, 12, iv.target == t, GoldActive, Parchment, Color.white, Ink);
+            }, FitChipFont(elab, 168f, 12, 9), iv.target == t, GoldActive, Parchment, Color.white, Ink);
         }
-        TextAtTL(d, "IvL", "本配置的发布 iv:*（撤回后该条发布不再生效）", 13, Ink, TextAnchor.MiddleLeft, 12f, 304f, 508f, 20f);
+        TextAtTL(d, "IvL", "本配置里添加的发布（撤回后该条发布不再生效）", 13, Ink, TextAnchor.MiddleLeft, 12f, 304f, 508f, 20f);
         int kp = 0;
         foreach (var pub in cfg.ivs)
         {
@@ -1550,13 +1732,14 @@ public partial class LogDrivenDemo : MonoBehaviour
             string t = "iv:" + pub.id;
             int col = kp % 4, row = kp / 4;
             kp++;
-            ChipEx(d, "E_tgt_" + t, t, 12f + col * 130f, 326f + row * 30f, 124f, 26f, () =>
+            string plab = "第" + pub.round + "轮 " + pub.Title();
+            ChipEx(d, "E_tgt_" + t, plab, 12f + col * 130f, 326f + row * 30f, 124f, 26f, () =>
             {
                 iv.target = t;
                 editorPending = Time.realtimeSinceStartup;
-            }, 13, iv.target == t, GoldActive, Parchment, Color.white, Ink);
+            }, FitChipFont(plab, 124f, 12, 9), iv.target == t, GoldActive, Parchment, Color.white, Ink);
         }
-        var eng = TextAtTL(d, "EngNote", "撤回在 round 轮生效：该数据流 / 事件从该轮起停止（round 之前照常）。撤回 iv:* 时，若发布轮次 ≥ 撤回轮次则该条发布被跳过。", 12, MutedInk, TextAnchor.UpperLeft, 12f, 452f, 508f, 50f);
+        var eng = TextAtTL(d, "EngNote", "撤回从指定轮次起生效：该数据流 / 事件在这一轮之前照常，此后停止。撤回一条发布时，如果它的发布轮次不早于撤回轮次，就整条跳过。", 12, MutedInk, TextAnchor.UpperLeft, 12f, 452f, 508f, 50f);
         eng.lineSpacing = 1.0f;
     }
 
@@ -1631,13 +1814,12 @@ public partial class LogDrivenDemo : MonoBehaviour
 
     private void MakeCmpSelector(Transform parent, float y, string label, string id, bool allowNone)
     {
-        string text = string.IsNullOrEmpty(id) ? (allowNone ? "（无：请选择或运行）" : "（无）") : id;
+        string text = string.IsNullOrEmpty(id) ? (allowNone ? "（无：请选择或运行）" : "（无）") : "（已保存的结果）";
         int idx = ScenarioIndexById(id);
         if (idx >= 0)
         {
             var m = scenarios[idx].log.meta;
-            string sn = string.IsNullOrEmpty(m.shortName) ? m.scenarioId : m.shortName;
-            text = id + " · " + sn;
+            text = string.IsNullOrEmpty(m.shortName) ? m.title : m.shortName;
         }
         TextAtTL(parent, "CmpL" + label, label, 16, Ink, TextAnchor.MiddleLeft, 14f, y, 22f, 26f);
         MakeChip(parent, "E_cmp" + label + "Prev", "◀", 38f, y, 30f, 26f, () => CycleCmp(label, -1), 12);
@@ -1715,7 +1897,7 @@ public partial class LogDrivenDemo : MonoBehaviour
         TextAtTL(pt, "ThA", "A 基准", 13, EdCmpA, TextAnchor.MiddleRight, 170f, ty, 92f, 22f);
         TextAtTL(pt, "ThB", "B 对照", 13, EdCmpB, TextAnchor.MiddleRight, 266f, ty, 92f, 22f);
         TextAtTL(pt, "ThD", "Δ B−A", 13, MutedInk, TextAnchor.MiddleRight, 362f, ty, 74f, 22f);
-        string[] labels = { "终局均值", "峰值均值", "过线轮次 T50", "终局关闭上传人数" };
+        string[] labels = { "终局均值", "峰值均值", "首次跨线轮次", DisabledMetricLabel };
         for (int r = 0; r < 4; r++)
         {
             float ry = 338f + r * 26f;
@@ -1768,8 +1950,8 @@ public partial class LogDrivenDemo : MonoBehaviour
             gtd.horizontalOverflow = HorizontalWrapMode.Overflow;
         }
 
-        string noteA = a != null ? ("A · " + a.id + "：" + a.title + (string.IsNullOrEmpty(a.note) ? "" : "\n   " + a.note)) : "A · 未选择";
-        string noteB = b != null ? ("B · " + b.id + "：" + b.title + (string.IsNullOrEmpty(b.note) ? "" : "\n   " + b.note))
+        string noteA = a != null ? ("A · " + a.title + (string.IsNullOrEmpty(a.note) ? "" : "\n   " + a.note)) : "A · 未选择";
+        string noteB = b != null ? ("B · " + b.title + (string.IsNullOrEmpty(b.note) ? "" : "\n   " + b.note))
             : "B · 未选择：点中间「运行此配置」，完成后新结果自动填到这里；也可用 ◀ ▶ 选任一场景作对照。";
         eCmpNoteText = TextAtTL(pt, "CmpNote", noteA + "\n" + noteB, 12, MutedInk, TextAnchor.UpperLeft, 16f, 600f, 420f, 128f);
         eCmpNoteText.verticalOverflow = VerticalWrapMode.Truncate;

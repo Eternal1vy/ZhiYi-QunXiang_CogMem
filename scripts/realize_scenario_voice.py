@@ -16,13 +16,17 @@ Modes
                        temperature + lint), write the text layer, and apply the lines to the
                        scenario JSON (text / text_source=llm / meta.textLayer / meta.textNote) for
                        files under runs/sandbox/; --no-apply skips that, --out-scenario writes a
-                       renamed copy instead (for library scenarios)
+                       renamed copy instead (for library scenarios), --apply-library explicitly
+                       applies to a library scenario JSON in place (events/shots/rounds are
+                       self-checked unchanged)
 
     python scripts/realize_scenario_voice.py runs/sandbox/scenario_custom_seq_k8_s7.json --preview 6
     COGMEM_LLM_API_KEY=... python scripts/realize_scenario_voice.py runs/sandbox/scenario_custom_seq_k8_s7.json --limit 8
     COGMEM_LLM_API_KEY=... python scripts/realize_scenario_voice.py runs/sandbox/scenario_custom_seq_k8_s7.json
     python scripts/realize_scenario_voice.py unity_viewer/Assets/StreamingAssets/scenarios/scenario_seq_k8.json \
         --out-scenario runs/sandbox/scenario_seq_k8_voice.json
+    COGMEM_LLM_API_KEY=... python scripts/realize_scenario_voice.py \
+        unity_viewer/Assets/StreamingAssets/scenarios/scenario_seq_k8.json --apply-library
 
 The key is read from COGMEM_LLM_API_KEY, never stored.  After applying, press F2 in the player to
 reload the sandbox tabs (or restart it).  The text layer runs/sandbox/voice_<scenarioId>.json is
@@ -50,12 +54,12 @@ sys.path.insert(0, str(ROOT / "src"))
 sys.path.insert(0, str(ROOT / "scripts"))
 
 from cogmem.llm.base import OpenAICompatClient  # noqa: E402
+from cogmem.social.pack import Pack, pack_for_scenario  # noqa: E402
 from llm_voice import (  # noqa: E402
-    PROMPT_VERSION, SDQC_DESC, STATE_KEYS, SYSTEM, build_user_prompt, cjk_count, clean_line,
-    is_llm_target, label_of, lint_line, prompt_digest, recent_received,
+    STATE_KEYS, build_user_prompt, cjk_count, clean_line, is_llm_target, label_of, lint_line,
+    prompt_digest, prompt_version, recent_received, system_prompt,
 )
 
-SCENARIO_FILE = ROOT / "scenarios" / "smartwatch_privacy.json"
 SANDBOX_DIR = ROOT / "runs" / "sandbox"
 FROZEN_LAYER = ROOT / "runs" / "social_eval" / "llm_voice_text.json"
 RETRY_FEEDBACK = "\n\n【重写】你上一稿写的是「{prev}」，不合格：{errs}。请严格按全部要求重写 1 句，只输出台词本身。"
@@ -133,9 +137,11 @@ def target_messages(data: dict) -> list[dict]:
 
 
 def build_jobs(data: dict, ctx: dict, claim: str, truth: str, existing: dict,
-               model: str, temperature: float) -> list[dict]:
+               model: str, temperature: float, pack: Pack) -> list[dict]:
     targets = target_messages(data)
     targets.sort(key=lambda m: (int(m["round"]), ctx["first_idx"].get(m["message_id"], 0)))
+    system = system_prompt(pack)
+    sdqc_desc = pack.voice.sdqc_desc
     jobs: list[dict] = []
     for m in targets:
         mid = m["message_id"]
@@ -143,21 +149,22 @@ def build_jobs(data: dict, ctx: dict, claim: str, truth: str, existing: dict,
         if state is None:
             raise SystemExit(f"{mid}: no agent state for {m['sender']} @ R{m['round']} in rounds")
         label = label_of(m)
-        if label != "Rumor" and label not in SDQC_DESC:
+        if label != "Rumor" and label not in sdqc_desc:
             raise SystemExit(f"{mid}: comment target has unknown sdqc {m.get('sdqc')!r}")
         template = template_of(m)
         pm = {"mid": mid, "idx": ctx["first_idx"].get(mid, 0), "round": int(m["round"]),
               "sender": m["sender"], "kind": m["kind"], "visibility": m["visibility"], "sdqc": m["sdqc"]}
         received = recent_received(pm, ctx["ev_idx"], ctx["tpl_msgs"])
         group_count = ctx["group_counts"].get(state["group_id"], 1)
-        user = build_user_prompt(pm, state, received, claim, truth, ctx["rounds_total"], group_count)
-        digest = prompt_digest(SYSTEM, user)
+        user = build_user_prompt(pm, state, received, claim, truth, ctx["rounds_total"], group_count,
+                                 pack=pack)
+        digest = prompt_digest(system, user)
         cached = None
         old = existing.get(mid)
         if (old and old.get("source") == "llm" and old.get("prompt_sha256") == digest
                 and old.get("model") == model
                 and abs(float(old.get("temperature", -1)) - temperature) < 1e-9
-                and old.get("text") and not lint_line(label, old["text"], template)):
+                and old.get("text") and not lint_line(label, old["text"], template, pack=pack)):
             cached = old
         jobs.append({"mid": mid, "m": pm, "round": int(m["round"]), "sender": m["sender"],
                      "kind": m["kind"], "visibility": m["visibility"], "label": label,
@@ -185,23 +192,24 @@ def pick_preview(jobs: list[dict], n: int) -> list[dict]:
 
 
 def print_header(data: dict, jobs: list[dict], layer_rel: str, model: str, temperature: float,
-                 n_scen: int, n_cached: int) -> None:
+                 n_scen: int, n_cached: int, pack: Pack) -> None:
     meta = data["meta"]
     sid = meta.get("scenarioId") or "?"
     by_label = Counter(j["label"] for j in jobs)
     labels = " · ".join(f"{l} {by_label[l]}" for l in LABEL_ORDER if by_label.get(l)) or "—"
+    system = system_prompt(pack)
     print(f"场景 {sid}「{meta.get('title', '')}」")
     print(f"  {meta.get('rounds')} 轮 · {meta.get('agents')} 人 · {len(data['messages'])} 条消息 = "
           f"LLM 目标 {len(jobs)}（{labels}）+ 场景/干预原文 {n_scen}")
-    print(f"  prompt {PROMPT_VERSION} · system_sha256 {hashlib.sha256(SYSTEM.encode('utf-8')).hexdigest()[:16]}"
+    print(f"  prompt {prompt_version(pack)} · system_sha256 {hashlib.sha256(system.encode('utf-8')).hexdigest()[:16]}"
           f" · model {model} · temperature {temperature:g}")
     print(f"  text layer {layer_rel} · cached {n_cached} / pending {len(jobs) - n_cached}")
 
 
-def print_preview(picked: list[dict], total: int) -> None:
+def print_preview(picked: list[dict], total: int, pack: Pack) -> None:
     print()
-    print(f"===== SYSTEM（prompt {PROMPT_VERSION}，所有消息共用）=====")
-    print(SYSTEM)
+    print(f"===== SYSTEM（prompt {prompt_version(pack)}，所有消息共用）=====")
+    print(system_prompt(pack))
     for i, j in enumerate(picked, 1):
         g = j["state"]["group_id"]
         cache_note = "命中缓存（批量时不重生成）" if j["cached"] is not None else "待生成"
@@ -219,23 +227,24 @@ def print_preview(picked: list[dict], total: int) -> None:
 
 
 def generate(job: dict, llm: OpenAICompatClient, temperature: float, max_tokens: int,
-             retries: int) -> dict:
+             retries: int, pack: Pack) -> dict:
     t0 = time.time()
     feedback = ""
     best = None  # (n_errs, text, errs)
     api_error = ""
     attempts = 0
+    system = system_prompt(pack)
     for _ in range(1 + retries):
         attempts += 1
         try:
-            raw = llm.complete(system=SYSTEM, user=job["user"] + feedback,
+            raw = llm.complete(system=system, user=job["user"] + feedback,
                                temperature=temperature, max_tokens=max_tokens)
         except Exception as exc:  # noqa: BLE001 - network errors are retried, then reported
             api_error = f"{type(exc).__name__}: {exc}"
             time.sleep(1.0 + 1.5 * attempts)
             continue
         text = clean_line(raw)
-        errs = lint_line(job["label"], text, job["template"])
+        errs = lint_line(job["label"], text, job["template"], pack=pack)
         if best is None or len(errs) < best[0]:
             best = (len(errs), text, errs)
         if not errs:
@@ -250,7 +259,7 @@ def generate(job: dict, llm: OpenAICompatClient, temperature: float, max_tokens:
 
 
 def assemble_layer(data: dict, jobs: list[dict], results: dict, ctx: dict, args,
-                   prev_meta: dict, scn_path: Path) -> dict:
+                   prev_meta: dict, scn_path: Path, pack: Pack) -> dict:
     sid = data["meta"].get("scenarioId") or scn_path.stem
     llm_entries: dict[str, dict] = {}
     regenerated = 0
@@ -310,8 +319,8 @@ def assemble_layer(data: dict, jobs: list[dict], results: dict, ctx: dict, args,
         by_label[j["label"]] = by_label.get(j["label"], 0) + 1
     now = datetime.now(timezone.utc).isoformat(timespec="seconds")
     meta = {
-        "prompt_version": PROMPT_VERSION,
-        "system_sha256": hashlib.sha256(SYSTEM.encode("utf-8")).hexdigest()[:16],
+        "prompt_version": prompt_version(pack),
+        "system_sha256": hashlib.sha256(system_prompt(pack).encode("utf-8")).hexdigest()[:16],
         "model": args.model, "base_url": args.base_url, "temperature": args.temperature,
         "max_tokens": args.max_tokens,
         "generated_at": now if regenerated or not prev_meta.get("generated_at") else prev_meta["generated_at"],
@@ -358,11 +367,11 @@ def apply_layer(data: dict, layer: dict, layer_rel: str) -> tuple[int, int]:
         "model": lm.get("model", ""), "temperature": float(lm.get("temperature", 0.0) or 0.0),
         "generatedAt": lm.get("generated_at", ""), "llm": llm_n, "scenario": scen_n, "template": 0,
     }
-    meta["textNote"] = f"台词 = {lm.get('model', '?')} 依群体画像 + 当轮状态实现（{llm_n} 条）+ 场景原文（{scen_n} 条）"
+    meta["textNote"] = f"台词：模型按人物设定与当轮状态撰写（{llm_n} 条）+ 剧本原文（{scen_n} 条）"
     return llm_n, scen_n
 
 
-def verify_applied(data: dict, layer: dict, snapshot: dict) -> list[str]:
+def verify_applied(data: dict, layer: dict, snapshot: dict, pack: Pack) -> list[str]:
     """Self-check of the applied scenario JSON (text layer consistency + untouched engine data)."""
     errs: list[str] = []
     meta, messages = data["meta"], data["messages"]
@@ -383,7 +392,7 @@ def verify_applied(data: dict, layer: dict, snapshot: dict) -> list[str]:
             llm_n += 1
             if m.get("text_source") != "llm" or m.get("text") != e.get("text"):
                 errs.append(f"{mid}: not applied")
-            elif lint_line(label_of(m), m["text"], template_of(m)):
+            elif lint_line(label_of(m), m["text"], template_of(m), pack=pack):
                 errs.append(f"{mid}: lint failed after apply")
             if not m.get("template_text"):
                 errs.append(f"{mid}: template_text lost")
@@ -422,6 +431,10 @@ def main() -> None:
                     help="smoke: generate only the first N pending lines, print samples, write nothing")
     ap.add_argument("--apply", action="store_true",
                     help="apply to the scenario JSON in place (default for files under runs/sandbox/)")
+    ap.add_argument("--apply-library", action="store_true",
+                    help="explicitly allow applying in place to a library scenario JSON "
+                         "(unity_viewer/Assets/StreamingAssets/scenarios/); events/shots/rounds are "
+                         "self-checked unchanged before the file is rewritten")
     ap.add_argument("--no-apply", action="store_true", help="never touch the scenario JSON (text layer only)")
     ap.add_argument("--out-scenario", default="",
                     help="write the applied scenario to a new path (for library scenarios)")
@@ -443,8 +456,8 @@ def main() -> None:
         raise SystemExit(f"{scn_path}: not a scenario JSON (meta / messages missing)")
     meta = data["meta"]
     sid = str(meta.get("scenarioId") or scn_path.stem)
-    scen = json.loads(SCENARIO_FILE.read_text(encoding="utf-8"))
-    claim, truth = scen["claim_text"], scen["truth"]
+    pack = pack_for_scenario(data)
+    claim, truth = pack.script["claim_text"], pack.script["truth"]
     ctx = scenario_context(data)
 
     layer_path = Path(args.layer).resolve() if args.layer else SANDBOX_DIR / f"voice_{sid}.json"
@@ -459,7 +472,7 @@ def main() -> None:
         except (json.JSONDecodeError, OSError):
             existing, prev_meta = {}, {}
 
-    jobs = build_jobs(data, ctx, claim, truth, existing, args.model, args.temperature)
+    jobs = build_jobs(data, ctx, claim, truth, existing, args.model, args.temperature, pack)
     n_scen = len(data["messages"]) - len(jobs)
 
     if args.only:
@@ -480,7 +493,7 @@ def main() -> None:
     # ---- preview: prompts only, no key, no write ----
     preview_ids = [x.strip() for x in args.preview_ids.split(",") if x.strip()]
     if args.preview or preview_ids:
-        print_header(data, jobs, layer_rel, args.model, args.temperature, n_scen, n_cached)
+        print_header(data, jobs, layer_rel, args.model, args.temperature, n_scen, n_cached, pack)
         if not jobs:
             print("这个场景没有 LLM 目标（全是场景原文 / 干预）。")
             return
@@ -492,7 +505,7 @@ def main() -> None:
             picked = [by_id[x] for x in preview_ids if x in by_id]
         else:
             picked = pick_preview(jobs, max(1, args.preview))
-        print_preview(picked, len(jobs))
+        print_preview(picked, len(jobs), pack)
         print("后续：先用 --limit N 出样例；确认后去掉 --preview 批量（需要 COGMEM_LLM_API_KEY）。")
         return
 
@@ -515,7 +528,7 @@ def main() -> None:
         progress = [0]
 
         def run(job: dict):
-            res = generate(job, llm, args.temperature, args.max_tokens, args.retries)
+            res = generate(job, llm, args.temperature, args.max_tokens, args.retries, pack)
             progress[0] += 1
             status = "ok" if not res["errs"] else "FAIL " + "；".join(res["errs"])
             err = f" err={res['error']}" if res.get("error") and not res["text"] else ""
@@ -545,7 +558,7 @@ def main() -> None:
         return
 
     # ---- batch: summary, write layer, apply ----
-    layer = assemble_layer(data, jobs, results, ctx, args, prev_meta, scn_path)
+    layer = assemble_layer(data, jobs, results, ctx, args, prev_meta, scn_path, pack)
     lm, texts = layer["meta"], layer["texts"]
     llm_ids = [j["mid"] for j in jobs]
     job_by_mid = {j["mid"]: j for j in jobs}
@@ -604,7 +617,7 @@ def main() -> None:
         m2["shortName"] = args.short or ((meta.get("shortName") or sid) + "·台词")
         m2["title"] = args.title or ((meta.get("title") or sid) + "（LLM 台词）")
         m2["order"] = 99 if args.order is None else args.order
-        errs = verify_applied(merged, layer, snapshot)
+        errs = verify_applied(merged, layer, snapshot, pack)
         if errs:
             raise SystemExit("applied scenario failed self-check: " + "；".join(errs[:6]))
         _atomic_write_text(out_path, json.dumps(merged, ensure_ascii=False, separators=(",", ":")))
@@ -612,21 +625,27 @@ def main() -> None:
               f"台词 模型 {llm_n} / 场景 {scen_n} · {m2['textNote']}")
         return
 
-    want_apply = args.apply or (not args.no_apply and is_under(scn_path, SANDBOX_DIR))
+    want_apply = args.apply or args.apply_library or (not args.no_apply and is_under(scn_path, SANDBOX_DIR))
     if not want_apply:
         print("场景 JSON 未改动（只写了文本层）。runs/sandbox/ 下的场景默认会直接应用；"
-              "库场景可加 --out-scenario runs/sandbox/scenario_<id>_voice.json")
+              "库场景可加 --out-scenario runs/sandbox/scenario_<id>_voice.json，"
+              "或加 --apply-library 原位改写库场景")
         return
-    if not is_under(scn_path, SANDBOX_DIR):
+    if not is_under(scn_path, SANDBOX_DIR) and not args.apply_library:
         raise SystemExit("--apply 只改写 runs/sandbox/ 下的场景 JSON（库场景 JSON 是冻结资产）；"
-                         "库场景请用 --out-scenario runs/sandbox/scenario_<id>_voice.json")
+                         "库场景请用 --out-scenario runs/sandbox/scenario_<id>_voice.json 另存，"
+                         "或用 --apply-library 显式原位改写")
     llm_n, scen_n = apply_layer(data, layer, layer_rel)
-    errs = verify_applied(data, layer, snapshot)
+    errs = verify_applied(data, layer, snapshot, pack)
     if errs:
         raise SystemExit("applied scenario failed self-check: " + "；".join(errs[:6]))
     _atomic_write_text(scn_path, json.dumps(data, ensure_ascii=False, separators=(",", ":")))
     print(f"applied {rel_to_root(scn_path)} · 台词 模型 {llm_n} / 场景 {scen_n} · {data['meta']['textNote']}")
-    print("在观测台按 F2 刷新沙盒页签（或重启程序）即可看到模型台词与新的来源行。")
+    if is_under(scn_path, SANDBOX_DIR):
+        print("在观测台按 F2 刷新沙盒页签（或重启程序）即可看到模型台词与新的来源行。")
+    else:
+        print("库场景已原位改写（events / shots / rounds 已自检未变）：重新构建或运行 unity_viewer/Build 时，"
+              "把本文件同步到 Build/SmartwatchLogDriven_Data/StreamingAssets/scenarios/ 即可看到模型台词。")
 
 
 if __name__ == "__main__":

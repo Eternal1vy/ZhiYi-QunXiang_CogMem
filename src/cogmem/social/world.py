@@ -66,10 +66,12 @@ class SocialAgent:
         behavior: str = "stay",
         trust_in_company: float = 0.5,
         behavior_threshold: float = 0.55,
+        institution_role: str = "",
     ) -> None:
         self.name = name
         self.claim_id = claim_id
         self.role = role
+        self.institution_role = institution_role
         self.color = color
         self.group_id = group_id
         self.reach = _clip(reach)
@@ -144,7 +146,9 @@ class SocialAgent:
         if cfg.micro_macro_coupling > 0.0:
             # Claim/message-specific retrieval feeds the micro->macro gain.
             self.kernel.recall(message.text, scene=message.channel)
-        if message.sender_role == "company":
+        if self.institution_role and message.sender_role == self.institution_role:
+            # Institution voices are never trusted more than the receiver's own
+            # trust_in_company (capped below) and move that trust afterwards.
             trust = min(trust, self.trust_in_company)
         credibility = message.sender_credibility if message.sender_credibility is not None else message.credibility
         if message.kind == "prebunk":
@@ -169,7 +173,7 @@ class SocialAgent:
                 weight *= max(0.10, 1.0 - cfg.confirmation_bias * 2 * (before - 0.5))
         weight *= self._micro_macro_gain(cfg, message)
         weight *= 1.0 + self.rng.uniform(-0.08, 0.08)
-        if message.sender_role == "company":
+        if self.institution_role and message.sender_role == self.institution_role:
             if message.kind in ("debunk", "announcement", "comment"):
                 self.trust_in_company = _clip(self.trust_in_company + 0.03 * credibility)
             elif message.kind == "rumor":
