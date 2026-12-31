@@ -1,0 +1,24 @@
+{"qid": "07741c45", "qtype": "knowledge-update", "tau": 0.65, "k": 4, "answer": "Not answerable.", "judge": "WRONG", "gold_hit": "yes", "input_tokens": 3266}
+{"qid": "1cea1afa", "qtype": "knowledge-update", "tau": 0.65, "k": 5, "answer": "600", "judge": "CORRECT", "gold_hit": "yes", "input_tokens": 5846}
+{"qid": "41698283", "qtype": "knowledge-update", "tau": 0.65, "k": 2, "answer": "Not answerable.", "judge": "WRONG", "gold_hit": "yes", "input_tokens": 1394}
+{"qid": "6aeb4375", "qtype": "knowledge-update", "tau": 0.65, "k": 2, "answer": "Three.", "judge": "WRONG", "gold_hit": "yes", "input_tokens": 1785}
+{"qid": "10d9b85a", "qtype": "multi-session", "tau": 0.65, "k": 0, "answer": "Not answerable.", "judge": "WRONG", "gold_hit": "no", "input_tokens": 82}
+{"qid": "129d1232", "qtype": "multi-session", "tau": 0.65, "k": 2, "answer": "Not answerable.", "judge": "WRONG", "gold_hit": "yes", "input_tokens": 2385}
+{"qid": "80ec1f4f_abs", "qtype": "multi-session", "tau": 0.65, "k": 0, "answer": "Not answerable.", "judge": "WRONG", "gold_hit": "no", "input_tokens": 78}
+{"qid": "eeda8a6d", "qtype": "multi-session", "tau": 0.65, "k": 0, "answer": "Not answerable.", "judge": "WRONG", "gold_hit": "no", "input_tokens": 81}
+{"qid": "6ae235be", "qtype": "single-session-assistant", "tau": 0.65, "k": 2, "answer": "Atmospheric distillation, fluid catalytic cracking (FCC), alkylation, and hydrotreating.", "judge": "CORRECT", "gold_hit": "yes", "input_tokens": 1677}
+{"qid": "778164c6", "qtype": "single-session-assistant", "tau": 0.65, "k": 3, "answer": "Grilled Snapper with Mango Salsa", "judge": "CORRECT", "gold_hit": "yes", "input_tokens": 1186}
+{"qid": "c7cf7dfd", "qtype": "single-session-assistant", "tau": 0.65, "k": 4, "answer": "Nostalgia", "judge": "CORRECT", "gold_hit": "yes", "input_tokens": 2034}
+{"qid": "eaca4986", "qtype": "single-session-assistant", "tau": 0.65, "k": 2, "answer": "C D E F G A B A G F E D C", "judge": "CORRECT", "gold_hit": "yes", "input_tokens": 1879}
+{"qid": "07b6f563", "qtype": "single-session-preference", "tau": 0.65, "k": 0, "answer": "Not answerable.", "judge": "WRONG", "gold_hit": "no", "input_tokens": 76}
+{"qid": "195a1a1b", "qtype": "single-session-preference", "tau": 0.65, "k": 1, "answer": "Reading, meditation, deep breathing exercises, yoga or stretching, and listening to soothing music.", "judge": "WRONG", "gold_hit": "yes", "input_tokens": 1200}
+{"qid": "75832dbd", "qtype": "single-session-preference", "tau": 0.65, "k": 0, "answer": "Not answerable.", "judge": "WRONG", "gold_hit": "no", "input_tokens": 80}
+{"qid": "95228167", "qtype": "single-session-preference", "tau": 0.65, "k": 3, "answer": "Try out both guitars to see which feels and sounds more like \"home\" to you; consider a Les Paul with coil-tap or coil-splitting for more tonal options, and experiment with different tone settings and playing styles.", "judge": "CORRECT", "gold_hit": "yes", "input_tokens": 3510}
+{"qid": "37d43f65", "qtype": "single-session-user", "tau": 0.65, "k": 1, "answer": "16GB", "judge": "CORRECT", "gold_hit": "yes", "input_tokens": 1184}
+{"qid": "75499fd8", "qtype": "single-session-user", "tau": 0.65, "k": 0, "answer": "Not answerable.", "judge": "WRONG", "gold_hit": "no", "input_tokens": 72}
+{"qid": "86b68151", "qtype": "single-session-user", "tau": 0.65, "k": 1, "answer": "IKEA", "judge": "CORRECT", "gold_hit": "yes", "input_tokens": 596}
+{"qid": "caf9ead2", "qtype": "single-session-user", "tau": 0.65, "k": 2, "answer": "5 hours", "judge": "CORRECT", "gold_hit": "yes", "input_tokens": 1121}
+{"qid": "gpt4_4929293a", "qtype": "temporal-reasoning", "tau": 0.65, "k": 0, "answer": "Not answerable.", "judge": "WRONG", "gold_hit": "no", "input_tokens": 81}
+{"qid": "gpt4_4ef30696", "qtype": "temporal-reasoning", "tau": 0.65, "k": 0, "answer": "Not answerable.", "judge": "WRONG", "gold_hit": "no", "input_tokens": 99}
+{"qid": "gpt4_76048e76", "qtype": "temporal-reasoning", "tau": 0.65, "k": 0, "answer": "Not answerable.", "judge": "WRONG", "gold_hit": "no", "input_tokens": 83}
+{"qid": "gpt4_d31cdae3", "qtype": "temporal-reasoning", "tau": 0.65, "k": 0, "answer": "Not answerable.", "judge": "WRONG", "gold_hit": "no", "input_tokens": 89}

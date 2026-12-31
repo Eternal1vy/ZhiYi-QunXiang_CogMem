@@ -1,0 +1,28 @@
+﻿plugin,metric,condition,value,n,note
+MR,belief_people_trustworthy_turn1,bare,-0.2806,20,mean over seeds
+MR,belief_people_trustworthy_turn1,mr,-0.2657,20,mean over seeds
+MR,belief_people_trustworthy_turn1,delta,0.0149,20,mean over seeds
+MR,belief_people_trustworthy_turn2,bare,0.0767,20,mean over seeds
+MR,belief_people_trustworthy_turn2,mr,-0.0147,20,mean over seeds
+MR,belief_people_trustworthy_turn2,delta,-0.0915,20,mean over seeds
+MR,belief_people_trustworthy_turn3,bare,-0.3304,20,mean over seeds
+MR,belief_people_trustworthy_turn3,mr,-0.2764,20,mean over seeds
+MR,belief_people_trustworthy_turn3,delta,0.054,20,mean over seeds
+MR,belief_people_trustworthy_turn4,bare,0.2819,20,mean over seeds
+MR,belief_people_trustworthy_turn4,mr,0.0438,20,mean over seeds
+MR,belief_people_trustworthy_turn4,delta,-0.2381,20,mean over seeds
+MR,final_lt,mr,20,20,seeds where MR final < bare; 20/20
+SR,intrusion_rate,off,0.1875,10,seed mean
+SR,intrusion_rate,on_dose1,0.4125,10,seed mean
+SR,intrusion_rate,delta,0.225,10,seed mean
+SR,paired_wins,on_dose1>off,10,10,10 wins / 0 ties / 0 losses
+SI,plugin_closure_position,majority:round1,-0.1835,10,plugin state only; not kernel belief
+SI,plugin_closure_position,majority:round2,-0.0139,10,plugin state only; not kernel belief
+SI,plugin_closure_position,majority:round3,0.1189,10,plugin state only; not kernel belief
+SI,plugin_closure_position,split:round1,-0.4,10,plugin state only; not kernel belief
+SI,plugin_closure_position,split:round2,-0.4,10,plugin state only; not kernel belief
+SI,plugin_closure_position,split:round3,-0.4,10,plugin state only; not kernel belief
+SI,plugin_closure_position,disabled:round1,-0.4,10,plugin state only; not kernel belief
+SI,plugin_closure_position,disabled:round2,-0.4,10,plugin state only; not kernel belief
+SI,plugin_closure_position,disabled:round3,-0.4,10,plugin state only; not kernel belief
+SI,kernel_state_equal,checked,30,30,kernel V/A + five beliefs equal; 30/30

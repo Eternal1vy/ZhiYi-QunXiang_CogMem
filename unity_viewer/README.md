@@ -132,5 +132,5 @@ R                观测 / 场景 / 导演回到开头（回放：重播）；Esc
 
 - 字体 `Assets/Resources/Demo/NotoSansSC-VF.ttf`（`Resources.Load<Font>("Demo/NotoSansSC-VF")`，失败回退 `LegacyRuntime.ttf`）：Noto Sans SC，SIL OFL 1.1。
 - 群体头像 `Assets/Resources/Demo/closeup_A/B/C/E.png`、`portrait_A..E.png`（由 LPC 角色精灵裁切放大；`closeup_D` 缺失时自动回退 `portrait_D`）：LPC 素材包，OGA-BY 3.0 / CC-BY-SA 3.0 / GPL 3.0，逐项作者见 `LPC_CREDITS/*.txt`。
-- 场景模式素材（`LogDrivenStage.cs` 运行时按名加载）：`stage2_meeting_bg.png`、`stage2_home_bg.png`（本项目 PIL 重绘）；`stage2_street_bg.png`（Kenney Tiny City，CC0）；`stage2_workplace_bg.png`（LPC Revised: The Office + Kenney 盆栽，OGA-BY 3.0）；`agent_A..E_front.png`（LPC 角色，同上）；`sit_0..5.png`（LPC Be Seated!，**CC-BY-SA 3.0**，Eliza Wyatt / Redshrike）；`prop_ring_table.png`、`prop_chair.png`（程序绘制）；`prop_thin_monitor.png`（沿用原 Storyboard 工程的显示器素材）。
+- 场景模式素材（`LogDrivenStage.cs` 运行时按名加载）：`stage2_meeting_bg.png`、`stage2_home_bg.png`（本项目 PIL 重绘）；`stage2_street_bg.png`（Kenney Tiny City，CC0）；`stage2_workplace_bg.png`（LPC Revised: The Office + Kenney 盆栽，OGA-BY 3.0）；`agent_A..E_front.png`（LPC 角色，同上）；`sit_0..5.png`（LPC Be Seated!，**CC-BY-SA 3.0**，Eliza Wyatt / Redshrike）；`prop_ring_table.png`、`prop_chair.png`、`prop_thin_monitor.png`（程序绘制 / PIL 自绘）。
 - 完整说明见仓库根 `THIRD_PARTY_NOTICES.md`（场景素材在第 4 节）。

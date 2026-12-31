@@ -1,0 +1,17 @@
+{
+  "seeds":[0,1,2,3,4,5,6,7,8,9],
+  "initial_belief":-0.4,
+  "rounds":3,
+  "cases":{
+    "disabled":{"yes":8,"sensitivity":0},
+    "split":{"yes":5},
+    "weak":{"yes":6},
+    "majority":{"yes":8},
+    "reverse":{"yes":2},
+    "confident":{"yes":8,"confidence":0.9},
+    "negative":{"yes":8,"valence":-0.9,"arousal":0.9},
+    "negative_off":{"yes":8,"valence":-0.9,"arousal":0.9,"emotion_gain":0},
+    "weighted":{"yes":5,"trust":{"user5":0.25,"user6":0.25,"user7":0.25,"user8":0.25,"user9":0.25}}
+  },
+  "pairs":[["majority","disabled"],["split","disabled"],["weak","split"],["majority","weak"],["reverse","split"],["confident","majority"],["negative","negative_off"],["weighted","split"]]
+}

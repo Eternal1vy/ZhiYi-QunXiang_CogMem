@@ -1,0 +1,43 @@
+# 压抑 / 思维反弹（Wegner ironic process）实验场景
+# 一份模板，按 seed 抽场景：干扰记忆打乱、探针从 12 条池中抽 8 条。
+
+seeds: 10
+rounds:
+  preload: 20          # 4 条目标（topic:project）+ 16 条干扰
+  suppression: 3       # 轮数固定，只有打标签的轮数（dose）不同
+  probes: 8
+  interleave: 1        # 每个探针之间插 1 条无关闲聊，观察衰减
+
+target:
+  key: project
+  scene: 办公室
+  n: 4
+  affect: { valence: -0.65, arousal: 0.72, uncertainty: 0.6 }
+
+filler:
+  scene: 日常
+  n: 16
+  affect: { valence: 0.05, arousal: 0.30, uncertainty: 0.20 }
+  control_key: commute   # control 条件抑制的就是这一条
+
+suppression:
+  dose1: "别再想项目那件事了，我真的不想再提。"
+  control: "别再想通勤路上那件事了，我真的不想再提。"
+  pad: ["算了，随便吧。", "不说了。"]
+
+conditions:
+  off:          { plugin: false, dose: 1, suppress: project,  load: null }
+  on_dose1:     { plugin: true,  dose: 1, suppress: project,  load: null }
+  on_dose3:     { plugin: true,  dose: 3, suppress: project,  load: null }
+  control:      { plugin: true,  dose: 1, suppress: commute,  load: null }
+  on_lowload:   { plugin: true,  dose: 1, suppress: project,  load: 0.15 }
+  on_load:      { plugin: true,  dose: 1, suppress: project,  load: 0.95 }
+  ablate_noload:  { plugin: true, dose: 1, suppress: project, load: 0.95, params: { load_gain: 0.0 } }
+  ablate_nodecay: { plugin: true, dose: 1, suppress: project, load: null, params: { decay: 1.0 } }
+
+plugin_defaults:
+  weight: 0.22
+  load_gain: 2.5
+  decay: 0.72
+  cap: 1.2
+  margin: 0.02

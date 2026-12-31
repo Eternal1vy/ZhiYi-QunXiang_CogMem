@@ -1,0 +1,22 @@
+cff-version: 1.2.0
+message: "If you use this project, please cite it as below."
+type: software
+title: "知忆与群像：CogMem 认知内核与 50 智能体社会模拟"
+version: "0.1.0"
+date-released: 2026-12-31
+license: MIT
+authors:
+  - name: "24组 · 知忆（王墨延、陈阳、张誉馨、蔡沛垚）"
+keywords:
+  - cognitive memory
+  - belief updating
+  - affect
+  - plugin architecture
+  - multi-agent social simulation
+  - rumour propagation
+abstract: >-
+  知忆与群像（CogMem + Smartwatch Society）：个体侧为三轨认知记忆内核
+  （记忆痕迹、精度门控信念、V-A-U 情绪）与 Kernel 式插件框架（MR / SR / SI），
+  含 LongMemEval / CloneMem 外部评测；群像侧为 50 智能体 / 5 类群体的社会传播模拟、
+  剧本包解耦、Unity 六模式观测台与 PHEME/RumourEval SDQC 分布对齐。
+  定位为机制平台 + 可复现实验 + 可解释可视化，不是已验证的预测模型。

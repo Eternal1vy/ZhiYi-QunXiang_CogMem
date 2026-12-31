@@ -1,0 +1,60 @@
+{"qid": "26bdc477", "qtype": "knowledge-update", "k": 10, "judge": "CORRECT", "gold_hit": "yes", "input_tokens": 11097, "answer": "Five trips."}
+{"qid": "5831f84d", "qtype": "knowledge-update", "k": 10, "judge": "CORRECT", "gold_hit": "yes", "input_tokens": 10117, "answer": "15"}
+{"qid": "5a4f22c0", "qtype": "knowledge-update", "k": 10, "judge": "CORRECT", "gold_hit": "yes", "input_tokens": 7500, "answer": "TechCorp"}
+{"qid": "5c40ec5b", "qtype": "knowledge-update", "k": 10, "judge": "CORRECT", "gold_hit": "yes", "input_tokens": 7882, "answer": "Twice."}
+{"qid": "618f13b2", "qtype": "knowledge-update", "k": 10, "judge": "CORRECT", "gold_hit": "yes", "input_tokens": 9072, "answer": "Six times."}
+{"qid": "8fb83627", "qtype": "knowledge-update", "k": 10, "judge": "CORRECT", "gold_hit": "yes", "input_tokens": 8056, "answer": "Five"}
+{"qid": "affe2881", "qtype": "knowledge-update", "k": 10, "judge": "CORRECT", "gold_hit": "yes", "input_tokens": 9723, "answer": "32"}
+{"qid": "cf22b7bf", "qtype": "knowledge-update", "k": 10, "judge": "CORRECT", "gold_hit": "yes", "input_tokens": 10194, "answer": "10 pounds"}
+{"qid": "db467c8c", "qtype": "knowledge-update", "k": 10, "judge": "CORRECT", "gold_hit": "yes", "input_tokens": 10384, "answer": "Nine months."}
+{"qid": "f685340e_abs", "qtype": "knowledge-update", "k": 10, "judge": "CORRECT", "gold_hit": "yes", "input_tokens": 8536, "answer": "Not answerable."}
+{"qid": "09ba9854", "qtype": "multi-session", "k": 10, "judge": "WRONG", "gold_hit": "yes", "input_tokens": 8952, "answer": "Based on the chat history, a taxi from Narita Airport to Tokyo costs around ¥15,000–¥20,000 (about $140–$180), while the train (N'EX or Keisei Skyliner) costs around ¥2,520–¥3,020 (about $23–$28). So you'd save roughly $110–$150, though the exact amount depends on your hotel's location and the options you choose."}
+{"qid": "129d1232", "qtype": "multi-session", "k": 10, "judge": "CORRECT", "gold_hit": "yes", "input_tokens": 10573, "answer": "$5,850"}
+{"qid": "6456829e", "qtype": "multi-session", "k": 10, "judge": "CORRECT", "gold_hit": "yes", "input_tokens": 10915, "answer": "You initially planted 5 tomato plants and 3 cucumber plants."}
+{"qid": "85fa3a3f", "qtype": "multi-session", "k": 10, "judge": "CORRECT", "gold_hit": "yes", "input_tokens": 7722, "answer": "$15 + $5 + $10 + $20 = $50"}
+{"qid": "aae3761f", "qtype": "multi-session", "k": 10, "judge": "WRONG", "gold_hit": "yes", "input_tokens": 8860, "answer": "Not answerable."}
+{"qid": "b5ef892d", "qtype": "multi-session", "k": 10, "judge": "WRONG", "gold_hit": "yes", "input_tokens": 9418, "answer": "Not answerable."}
+{"qid": "d23cf73b", "qtype": "multi-session", "k": 10, "judge": "WRONG", "gold_hit": "yes", "input_tokens": 11158, "answer": "Ethiopian, vegan (plant-based), and Korean-inspired."}
+{"qid": "e6041065", "qtype": "multi-session", "k": 10, "judge": "CORRECT", "gold_hit": "yes", "input_tokens": 8845, "answer": "40%"}
+{"qid": "gpt4_2f91af09", "qtype": "multi-session", "k": 10, "judge": "CORRECT", "gold_hit": "yes", "input_tokens": 11440, "answer": "17 poems and five short stories, plus \"The Smell of Old Books\" for the writing challenge — 23 total."}
+{"qid": "gpt4_31ff4165", "qtype": "multi-session", "k": 10, "judge": "WRONG", "gold_hit": "yes", "input_tokens": 13774, "answer": "Fitbit Versa 3 and Accu-Chek Aviva Nano (2 devices)."}
+{"qid": "3249768e", "qtype": "single-session-assistant", "k": 10, "judge": "CORRECT", "gold_hit": "yes", "input_tokens": 10229, "answer": "Absinthe."}
+{"qid": "352ab8bd", "qtype": "single-session-assistant", "k": 10, "judge": "CORRECT", "gold_hit": "yes", "input_tokens": 7954, "answer": "Approximately 20%."}
+{"qid": "488d3006", "qtype": "single-session-assistant", "k": 10, "judge": "CORRECT", "gold_hit": "yes", "input_tokens": 6717, "answer": "GR-90"}
+{"qid": "58470ed2", "qtype": "single-session-assistant", "k": 10, "judge": "CORRECT", "gold_hit": "yes", "input_tokens": 8797, "answer": "Borges said, \"The Library is a sphere whose exact center is any one of its hexagons and whose circumference is inaccessible.\""}
+{"qid": "8cf51dda", "qtype": "single-session-assistant", "k": 10, "judge": "CORRECT", "gold_hit": "yes", "input_tokens": 8329, "answer": "1. To identify molecular subtypes of endometrial cancer using a combination of genomic and transcriptomic approaches.\n2. To investigate the clinical and biological significance of the identified molecular subtypes, including their association with patient outcomes and response to therapy.\n3. To develop biomarkers for the early detection and prognosis of endometrial cancer based on the identified molecular subtypes."}
+{"qid": "a40e080f", "qtype": "single-session-assistant", "k": 10, "judge": "CORRECT", "gold_hit": "yes", "input_tokens": 7251, "answer": "Patagonia and Southwest Airlines."}
+{"qid": "ceb54acb", "qtype": "single-session-assistant", "k": 10, "judge": "CORRECT", "gold_hit": "yes", "input_tokens": 7516, "answer": "The other four options were: sexual fixations, problematic sexual behaviors, sexual impulsivity, and compulsive sexuality."}
+{"qid": "e3fc4d6e", "qtype": "single-session-assistant", "k": 10, "judge": "CORRECT", "gold_hit": "yes", "input_tokens": 6957, "answer": "Dr. Arati Prabhakar"}
+{"qid": "e8a79c70", "qtype": "single-session-assistant", "k": 10, "judge": "CORRECT", "gold_hit": "yes", "input_tokens": 8772, "answer": "2-3 eggs."}
+{"qid": "fca762bc", "qtype": "single-session-assistant", "k": 10, "judge": "CORRECT", "gold_hit": "yes", "input_tokens": 5382, "answer": "Memrise"}
+{"qid": "09d032c9", "qtype": "single-session-preference", "k": 10, "judge": "WRONG", "gold_hit": "yes", "input_tokens": 6654, "answer": "Not answerable."}
+{"qid": "1d4e3b97", "qtype": "single-session-preference", "k": 10, "judge": "CORRECT", "gold_hit": "yes", "input_tokens": 10822, "answer": "You replaced the old bike's chain and cassette on February 1st, which contributed to an improvement in the bike's performance."}
+{"qid": "35a27287", "qtype": "single-session-preference", "k": 10, "judge": "WRONG", "gold_hit": "yes", "input_tokens": 7995, "answer": "Not answerable."}
+{"qid": "38146c39", "qtype": "single-session-preference", "k": 10, "judge": "WRONG", "gold_hit": "yes", "input_tokens": 9193, "answer": "Not answerable."}
+{"qid": "6b7dfb22", "qtype": "single-session-preference", "k": 10, "judge": "WRONG", "gold_hit": "yes", "input_tokens": 9894, "answer": "Seek inspiration from social media, art communities, or other sources—engage with content that excites you and keeps you motivated."}
+{"qid": "95228167", "qtype": "single-session-preference", "k": 10, "judge": "CORRECT", "gold_hit": "yes", "input_tokens": 9090, "answer": "Tips from the chat history: consider the differences between a Stratocaster and Les Paul (body/neck construction, pickups, tone, playability, weight, price), try out both guitars before buying to see which feels and sounds like \"home,\" and consider a Les Paul with coil-tap or coil-splitting for more tonal options."}
+{"qid": "afdc33df", "qtype": "single-session-preference", "k": 10, "judge": "WRONG", "gold_hit": "yes", "input_tokens": 9143, "answer": "Not answerable."}
+{"qid": "b6025781", "qtype": "single-session-preference", "k": 10, "judge": "CORRECT", "gold_hit": "yes", "input_tokens": 7699, "answer": "You could try lentil bolognese with quinoa and roasted vegetables, chicken fajitas, or Mexican-inspired dishes like chicken fajitas, roasted vegetable quesadillas, grilled chicken tacos with mango salsa, or vegan black bean and sweet potato enchiladas."}
+{"qid": "caf03d32", "qtype": "single-session-preference", "k": 10, "judge": "WRONG", "gold_hit": "yes", "input_tokens": 7613, "answer": "Use a thermometer to monitor temperatures (e.g., heat milk to 180–185°F, cool to 110–120°F), use the low heat setting to prevent scorching, incubate 8–12 hours, and adjust ingredient ratios and seasonings to taste."}
+{"qid": "d24813b1", "qtype": "single-session-preference", "k": 10, "judge": "CORRECT", "gold_hit": "yes", "input_tokens": 7161, "answer": "Bake chocolate chip cookies (chewy tips and recipe provided), a chocolate cake with caramel ganache frosting, or a lemon-flavored cake such as lemon poppyseed, lemon blueberry, or lemon lavender pound cake."}
+{"qid": "19b5f2b3_abs", "qtype": "single-session-user", "k": 10, "judge": "CORRECT", "gold_hit": "yes", "input_tokens": 8084, "answer": "Not answerable."}
+{"qid": "1e043500", "qtype": "single-session-user", "k": 10, "judge": "CORRECT", "gold_hit": "yes", "input_tokens": 8252, "answer": "Summer Vibes"}
+{"qid": "37d43f65", "qtype": "single-session-user", "k": 10, "judge": "CORRECT", "gold_hit": "yes", "input_tokens": 9872, "answer": "16GB"}
+{"qid": "58ef2f1c", "qtype": "single-session-user", "k": 10, "judge": "CORRECT", "gold_hit": "yes", "input_tokens": 10038, "answer": "Valentine's Day (February)"}
+{"qid": "75499fd8", "qtype": "single-session-user", "k": 10, "judge": "CORRECT", "gold_hit": "yes", "input_tokens": 7147, "answer": "Golden Retriever"}
+{"qid": "8550ddae", "qtype": "single-session-user", "k": 10, "judge": "CORRECT", "gold_hit": "yes", "input_tokens": 10868, "answer": "Lavender gin fizz"}
+{"qid": "86b68151", "qtype": "single-session-user", "k": 10, "judge": "CORRECT", "gold_hit": "yes", "input_tokens": 9951, "answer": "IKEA"}
+{"qid": "a06e4cfe", "qtype": "single-session-user", "k": 10, "judge": "CORRECT", "gold_hit": "yes", "input_tokens": 11168, "answer": "3:1 ratio with a dash of citrus bitters."}
+{"qid": "af8d2e46", "qtype": "single-session-user", "k": 10, "judge": "CORRECT", "gold_hit": "yes", "input_tokens": 8778, "answer": "7 shirts"}
+{"qid": "caf9ead2", "qtype": "single-session-user", "k": 10, "judge": "CORRECT", "gold_hit": "yes", "input_tokens": 8244, "answer": "5 hours"}
+{"qid": "370a8ff4", "qtype": "temporal-reasoning", "k": 10, "judge": "WRONG", "gold_hit": "yes", "input_tokens": 6175, "answer": "12 weeks"}
+{"qid": "4dfccbf8", "qtype": "temporal-reasoning", "k": 10, "judge": "CORRECT", "gold_hit": "yes", "input_tokens": 6567, "answer": "I just started taking ukulele lessons with my friend Rachel that day."}
+{"qid": "6e984301", "qtype": "temporal-reasoning", "k": 10, "judge": "WRONG", "gold_hit": "yes", "input_tokens": 12206, "answer": "6 weeks"}
+{"qid": "a3045048", "qtype": "temporal-reasoning", "k": 10, "judge": "CORRECT", "gold_hit": "yes", "input_tokens": 7781, "answer": "7 days"}
+{"qid": "a3838d2b", "qtype": "temporal-reasoning", "k": 10, "judge": "WRONG", "gold_hit": "yes", "input_tokens": 10452, "answer": "Not answerable."}
+{"qid": "b9cfe692", "qtype": "temporal-reasoning", "k": 10, "judge": "WRONG", "gold_hit": "yes", "input_tokens": 8631, "answer": "Not answerable."}
+{"qid": "gpt4_385a5000", "qtype": "temporal-reasoning", "k": 10, "judge": "CORRECT", "gold_hit": "yes", "input_tokens": 8292, "answer": "The tomatoes were started first (indoors since February 20th), while the marigold seeds arrived on March 3rd."}
+{"qid": "gpt4_88806d6e", "qtype": "temporal-reasoning", "k": 10, "judge": "CORRECT", "gold_hit": "yes", "input_tokens": 8695, "answer": "Tom"}
+{"qid": "gpt4_93f6379c", "qtype": "temporal-reasoning", "k": 10, "judge": "CORRECT", "gold_hit": "yes", "input_tokens": 10347, "answer": "'Page Turners'"}
+{"qid": "gpt4_d31cdae3", "qtype": "temporal-reasoning", "k": 10, "judge": "WRONG", "gold_hit": "yes", "input_tokens": 7005, "answer": "Not answerable."}

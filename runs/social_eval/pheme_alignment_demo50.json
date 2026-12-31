@@ -1,0 +1,293 @@
+{
+  "config": {
+    "agents": 50,
+    "rounds": 30,
+    "seed": 0,
+    "arms": [
+      "baseline",
+      "treatment",
+      "debunk",
+      "prebunk"
+    ],
+    "note": "Unity demo arms; baseline has no B seed and selective_exposure=0; treatment/debunk/prebunk use B-group synthetic ignition and selective_exposure=1."
+  },
+  "pheme_reference": {
+    "source": "RumourEval 2019 train-key subtaskaenglish; twitter-english only",
+    "n": 4519,
+    "distribution": {
+      "Support": 0.201372,
+      "Deny": 0.076123,
+      "Query": 0.079221,
+      "Comment": 0.643284
+    }
+  },
+  "arms": {
+    "baseline": {
+      "n": 169,
+      "label_counts": {
+        "Support": 1,
+        "Comment": 117,
+        "Deny": 50,
+        "Query": 1
+      },
+      "distribution": {
+        "Support": 0.005917,
+        "Deny": 0.295858,
+        "Query": 0.005917,
+        "Comment": 0.692308
+      },
+      "by_phase": {
+        "early": {
+          "n": 8,
+          "label_counts": {
+            "Support": 1,
+            "Comment": 7
+          },
+          "distribution": {
+            "Support": 0.125,
+            "Deny": 0.0,
+            "Query": 0.0,
+            "Comment": 0.875
+          }
+        },
+        "mid": {
+          "n": 21,
+          "label_counts": {
+            "Deny": 3,
+            "Comment": 17,
+            "Query": 1
+          },
+          "distribution": {
+            "Support": 0.0,
+            "Deny": 0.142857,
+            "Query": 0.047619,
+            "Comment": 0.809524
+          }
+        },
+        "late": {
+          "n": 140,
+          "label_counts": {
+            "Deny": 47,
+            "Comment": 93
+          },
+          "distribution": {
+            "Support": 0.0,
+            "Deny": 0.335714,
+            "Query": 0.0,
+            "Comment": 0.664286
+          }
+        }
+      },
+      "js_divergence": {
+        "overall": 0.16199,
+        "phases": {
+          "early": 0.089941,
+          "mid": 0.108013,
+          "late": 0.212833
+        }
+      }
+    },
+    "treatment": {
+      "n": 131,
+      "label_counts": {
+        "Support": 21,
+        "Comment": 106,
+        "Query": 1,
+        "Deny": 3
+      },
+      "distribution": {
+        "Support": 0.160305,
+        "Deny": 0.022901,
+        "Query": 0.007634,
+        "Comment": 0.80916
+      },
+      "by_phase": {
+        "early": {
+          "n": 7,
+          "label_counts": {
+            "Support": 2,
+            "Comment": 5
+          },
+          "distribution": {
+            "Support": 0.285714,
+            "Deny": 0.0,
+            "Query": 0.0,
+            "Comment": 0.714286
+          }
+        },
+        "mid": {
+          "n": 15,
+          "label_counts": {
+            "Comment": 10,
+            "Support": 4,
+            "Query": 1
+          },
+          "distribution": {
+            "Support": 0.266667,
+            "Deny": 0.0,
+            "Query": 0.066667,
+            "Comment": 0.666667
+          }
+        },
+        "late": {
+          "n": 109,
+          "label_counts": {
+            "Comment": 91,
+            "Support": 15,
+            "Deny": 3
+          },
+          "distribution": {
+            "Support": 0.137615,
+            "Deny": 0.027523,
+            "Query": 0.0,
+            "Comment": 0.834862
+          }
+        }
+      },
+      "js_divergence": {
+        "overall": 0.044195,
+        "phases": {
+          "early": 0.073088,
+          "mid": 0.046716,
+          "late": 0.068866
+        }
+      }
+    },
+    "debunk": {
+      "n": 129,
+      "label_counts": {
+        "Support": 40,
+        "Comment": 66,
+        "Deny": 22,
+        "Query": 1
+      },
+      "distribution": {
+        "Support": 0.310078,
+        "Deny": 0.170543,
+        "Query": 0.007752,
+        "Comment": 0.511628
+      },
+      "by_phase": {
+        "early": {
+          "n": 8,
+          "label_counts": {
+            "Support": 2,
+            "Comment": 5,
+            "Deny": 1
+          },
+          "distribution": {
+            "Support": 0.25,
+            "Deny": 0.125,
+            "Query": 0.0,
+            "Comment": 0.625
+          }
+        },
+        "mid": {
+          "n": 10,
+          "label_counts": {
+            "Support": 4,
+            "Comment": 4,
+            "Query": 1,
+            "Deny": 1
+          },
+          "distribution": {
+            "Support": 0.4,
+            "Deny": 0.1,
+            "Query": 0.1,
+            "Comment": 0.4
+          }
+        },
+        "late": {
+          "n": 111,
+          "label_counts": {
+            "Deny": 20,
+            "Support": 34,
+            "Comment": 57
+          },
+          "distribution": {
+            "Support": 0.306306,
+            "Deny": 0.18018,
+            "Query": 0.0,
+            "Comment": 0.513514
+          }
+        }
+      },
+      "js_divergence": {
+        "overall": 0.051829,
+        "phases": {
+          "early": 0.038088,
+          "mid": 0.052475,
+          "late": 0.075016
+        }
+      }
+    },
+    "prebunk": {
+      "n": 165,
+      "label_counts": {
+        "Deny": 66,
+        "Support": 37,
+        "Comment": 61,
+        "Query": 1
+      },
+      "distribution": {
+        "Support": 0.224242,
+        "Deny": 0.4,
+        "Query": 0.006061,
+        "Comment": 0.369697
+      },
+      "by_phase": {
+        "early": {
+          "n": 9,
+          "label_counts": {
+            "Deny": 2,
+            "Support": 2,
+            "Comment": 5
+          },
+          "distribution": {
+            "Support": 0.222222,
+            "Deny": 0.222222,
+            "Query": 0.0,
+            "Comment": 0.555556
+          }
+        },
+        "mid": {
+          "n": 13,
+          "label_counts": {
+            "Deny": 3,
+            "Support": 5,
+            "Comment": 4,
+            "Query": 1
+          },
+          "distribution": {
+            "Support": 0.384615,
+            "Deny": 0.230769,
+            "Query": 0.076923,
+            "Comment": 0.307692
+          }
+        },
+        "late": {
+          "n": 143,
+          "label_counts": {
+            "Deny": 61,
+            "Support": 30,
+            "Comment": 52
+          },
+          "distribution": {
+            "Support": 0.20979,
+            "Deny": 0.426573,
+            "Query": 0.0,
+            "Comment": 0.363636
+          }
+        }
+      },
+      "js_divergence": {
+        "overall": 0.14142,
+        "phases": {
+          "early": 0.063193,
+          "mid": 0.098042,
+          "late": 0.17176
+        }
+      }
+    }
+  }
+}

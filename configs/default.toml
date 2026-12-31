@@ -1,0 +1,117 @@
+# CogMem default configuration.
+# Every value can be overridden here; code defaults live in src/cogmem/config.py.
+
+seed = 7
+db_path = "runs/cogmem.db"
+embed_dim = 384
+
+[trace]
+# Track A: heavy-tailed power-law forgetting plus re-activation pulses.
+mode = "power_law"
+t0_days = 1.0
+gamma_base = 0.42
+gamma_negativity = 0.18
+gamma_arousal = 0.08
+min_gamma = 0.10
+max_gamma = 1.20
+exponential_tau_days = 6.0
+
+# I_j = I0 + g_pe |PE| (1 + beta_A A) + ...
+importance_base = 0.18
+pe_gain = 0.55
+arousal_beta = 0.65
+negativity_bonus = 0.15
+peak_end_gain = 0.12
+
+pulse_tau_days = 2.5
+pulse_gain = 0.18
+pulse_difficulty_gain = 0.42
+max_strength = 1.80
+
+low_weight = 0.12
+high_weight = 0.22
+sleep_patience = 2
+compress_after_days = 180.0
+
+[retrieval]
+# score = w_relevance*cos + lambda_trace*s + lambda_context*sim
+#         + lambda_confirmation*<e,b> + lambda_unfinished*1[unfinished]
+w_relevance = 2.20
+lambda_trace = 0.30
+lambda_context = 0.30
+lambda_confirmation = 0.25
+lambda_unfinished = 0.15
+mmr_lambda = 0.86
+candidate_k = 40
+top_k = 6
+dormant_penalty = 0.20
+compressed_penalty = 0.08
+
+[affect]
+# Track C: V-A-U SDE, Euler-Maruyama. Rates are per simulated day.
+v_baseline = 0.05
+a_baseline = 0.30
+u_baseline = 0.35
+lambda_v = 1.20
+lambda_a = 1.60
+lambda_u = 1.45
+beta_va = 0.28
+beta_vu = 0.22
+beta_av = 0.42
+beta_au = 0.34
+beta_uv = 0.36
+beta_ua = 0.28
+sigma_v = 0.055
+sigma_a = 0.050
+sigma_u = 0.065
+noise_v_u = 0.90
+noise_a_u = 0.55
+noise_u_a = 0.55
+appraisal_gain = 1.05
+recall_gain = 0.55
+event_dt_days = 0.55
+recall_dt_days = 0.20
+tick_dt_days = 1.0
+temperature_base = 0.62
+temperature_arousal = 0.22
+temperature_uncertainty = 0.20
+temperature_noise = 0.12
+temperature_min = 0.10
+temperature_max = 1.30
+
+[schema]
+# Track B: precision-gated update alpha = U / (U + p).
+enabled = true
+eta = 0.55
+theta0 = 0.32
+theta_min = 0.10
+sensitization = 0.18
+conflict_patience = 2
+accommodation_boost = 0.55
+confidence_gain = 0.30
+confidence_loss = 0.55
+plasticity_gain = 0.25
+min_evidence = 0.12
+reflection_importance_base = 0.55
+graph_lr = 0.20
+graph_edge_decay = 0.92
+graph_prune = 0.10
+
+[peak_end]
+lambda_peak = 0.55
+end_window = 3
+end_decay = 0.80
+w_peak = 2.2
+w_end = 1.8
+w_self_relevance = 1.0
+w_surprise = 0.8
+w_valence = 0.3
+bias = -2.8
+
+[agent]
+system2_u = 0.70
+system2_a = 0.78
+system2_pe = 0.55
+system2_cooldown_turns = 2
+system2_revaluation_days = 1.0
+revaluation_gain = 0.45

@@ -1,0 +1,24 @@
+{"qid": "07741c45", "qtype": "knowledge-update", "tau": 0.6, "k": 8, "answer": "In a shoe rack in my closet.", "judge": "CORRECT", "gold_hit": "yes", "input_tokens": 6342}
+{"qid": "1cea1afa", "qtype": "knowledge-update", "tau": 0.6, "k": 6, "answer": "600", "judge": "CORRECT", "gold_hit": "yes", "input_tokens": 6821}
+{"qid": "41698283", "qtype": "knowledge-update", "tau": 0.6, "k": 6, "answer": "70-200mm zoom lens", "judge": "CORRECT", "gold_hit": "yes", "input_tokens": 6865}
+{"qid": "6aeb4375", "qtype": "knowledge-update", "tau": 0.6, "k": 6, "answer": "Based on the chat history, you mentioned trying **four** different Korean restaurants in your city (in the message: \"I've tried four different ones so far\").", "judge": "CORRECT", "gold_hit": "yes", "input_tokens": 5451}
+{"qid": "10d9b85a", "qtype": "multi-session", "tau": 0.6, "k": 0, "answer": "Not answerable.", "judge": "WRONG", "gold_hit": "no", "input_tokens": 82}
+{"qid": "129d1232", "qtype": "multi-session", "tau": 0.6, "k": 2, "answer": "Not answerable.", "judge": "WRONG", "gold_hit": "yes", "input_tokens": 2385}
+{"qid": "80ec1f4f_abs", "qtype": "multi-session", "tau": 0.6, "k": 0, "answer": "Not answerable.", "judge": "WRONG", "gold_hit": "no", "input_tokens": 78}
+{"qid": "eeda8a6d", "qtype": "multi-session", "tau": 0.6, "k": 6, "answer": "Not answerable.", "judge": "WRONG", "gold_hit": "yes", "input_tokens": 6552}
+{"qid": "6ae235be", "qtype": "single-session-assistant", "tau": 0.6, "k": 2, "answer": "Atmospheric distillation, fluid catalytic cracking (FCC), alkylation, and hydrotreating.", "judge": "CORRECT", "gold_hit": "yes", "input_tokens": 1677}
+{"qid": "778164c6", "qtype": "single-session-assistant", "tau": 0.6, "k": 3, "answer": "Grilled Snapper with Mango Salsa", "judge": "CORRECT", "gold_hit": "yes", "input_tokens": 1186}
+{"qid": "c7cf7dfd", "qtype": "single-session-assistant", "tau": 0.6, "k": 6, "answer": "Nostalgia", "judge": "CORRECT", "gold_hit": "yes", "input_tokens": 2788}
+{"qid": "eaca4986", "qtype": "single-session-assistant", "tau": 0.6, "k": 7, "answer": "C D E F G A B A G F E D C", "judge": "CORRECT", "gold_hit": "yes", "input_tokens": 5618}
+{"qid": "07b6f563", "qtype": "single-session-preference", "tau": 0.6, "k": 6, "answer": "Wireless charging power bank, OtterBox wallet case, and portable power bank (brands like Anker, Mophie, Jackery, EcoFlow, Aukey, Romoss, Xiaomi, EC Technology, RavPower, Auromars).", "judge": "WRONG", "gold_hit": "yes", "input_tokens": 4151}
+{"qid": "195a1a1b", "qtype": "single-session-preference", "tau": 0.6, "k": 3, "answer": "Reading, meditation, deep breathing exercises, yoga or stretching, and listening to soothing music.", "judge": "WRONG", "gold_hit": "yes", "input_tokens": 3582}
+{"qid": "75832dbd", "qtype": "single-session-preference", "tau": 0.6, "k": 0, "answer": "Not answerable.", "judge": "WRONG", "gold_hit": "no", "input_tokens": 80}
+{"qid": "95228167", "qtype": "single-session-preference", "tau": 0.6, "k": 3, "answer": "Try out both guitars before making a purchase to see which one feels and sounds more like \"home\" to you; consider your playing style and musical preferences (e.g., Stratocaster for versatile, clean tones; Les Paul for warmer, fuller tone with sustain); and you could try a Les Paul with a coil-tap or coil-splitting feature for more tonal options and flexibility.", "judge": "CORRECT", "gold_hit": "yes", "input_tokens": 3510}
+{"qid": "37d43f65", "qtype": "single-session-user", "tau": 0.6, "k": 2, "answer": "16GB", "judge": "CORRECT", "gold_hit": "yes", "input_tokens": 2422}
+{"qid": "75499fd8", "qtype": "single-session-user", "tau": 0.6, "k": 2, "answer": "Golden Retriever", "judge": "CORRECT", "gold_hit": "yes", "input_tokens": 2150}
+{"qid": "86b68151", "qtype": "single-session-user", "tau": 0.6, "k": 1, "answer": "IKEA", "judge": "CORRECT", "gold_hit": "yes", "input_tokens": 596}
+{"qid": "caf9ead2", "qtype": "single-session-user", "tau": 0.6, "k": 3, "answer": "5 hours", "judge": "CORRECT", "gold_hit": "yes", "input_tokens": 1775}
+{"qid": "gpt4_4929293a", "qtype": "temporal-reasoning", "tau": 0.6, "k": 0, "answer": "Not answerable.", "judge": "WRONG", "gold_hit": "no", "input_tokens": 81}
+{"qid": "gpt4_4ef30696", "qtype": "temporal-reasoning", "tau": 0.6, "k": 0, "answer": "Not answerable.", "judge": "WRONG", "gold_hit": "no", "input_tokens": 99}
+{"qid": "gpt4_76048e76", "qtype": "temporal-reasoning", "tau": 0.6, "k": 1, "answer": "The bike.", "judge": "CORRECT", "gold_hit": "yes", "input_tokens": 1026}
+{"qid": "gpt4_d31cdae3", "qtype": "temporal-reasoning", "tau": 0.6, "k": 0, "answer": "Not answerable.", "judge": "WRONG", "gold_hit": "no", "input_tokens": 89}

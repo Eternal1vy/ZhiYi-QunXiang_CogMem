@@ -327,7 +327,7 @@ COGMEM_LLM_API_KEY=... python scripts/realize_scenario_voice.py unity_viewer/Ass
 
 ### 素材（`Resources/Demo/`，许可见 [THIRD_PARTY_NOTICES.md](../THIRD_PARTY_NOTICES.md) §4）
 
-运行时按名加载 18 张：4 背景 `stage2_meeting_bg / stage2_workplace_bg / stage2_street_bg / stage2_home_bg`；站位 5 `agent_A_front … agent_E_front`（LPC，OGA-BY / CC-BY-SA）；坐姿 6 `sit_0 … sit_5`（LPC Be Seated!，64×256 四行四向，第 `3 − dir` 行取 64×64，CC-BY-SA 3.0）；道具 `prop_ring_table`（自制圆形会议桌 6 色）、`prop_chair`（自制椅子 8 色）、`prop_thin_monitor`（沿用原 Storyboard 工程的瘦边框显示器，住宅电视）。街道背景 = Kenney Tiny City（CC0），办公室背景 = LPC Revised: The Office + Kenney 盆栽树（OGA-BY 3.0），会议室 / 住宅背景 = 本项目 PIL 重绘。**未用 CraftPix**。开发中生成但未被引用的候选素材（walk 帧、咖啡机、键盘、电视柜等 24 张 png + .meta）已删除，只保留上述 18 张。
+运行时按名加载 18 张：4 背景 `stage2_meeting_bg / stage2_workplace_bg / stage2_street_bg / stage2_home_bg`；站位 5 `agent_A_front … agent_E_front`（LPC，OGA-BY / CC-BY-SA）；坐姿 6 `sit_0 … sit_5`（LPC Be Seated!，64×256 四行四向，第 `3 − dir` 行取 64×64，CC-BY-SA 3.0）；道具 `prop_ring_table`（自制圆形会议桌 6 色）、`prop_chair`（自制椅子 8 色）、`prop_thin_monitor`（本项目 PIL 脚本自绘的住宅电视：深色边框 + 浅蓝屏 + 木柜，与运行时面板对齐，2026-12-31 替换）。街道背景 = Kenney Tiny City（CC0），办公室背景 = LPC Revised: The Office + Kenney 盆栽树（OGA-BY 3.0），会议室 / 住宅背景 = 本项目 PIL 重绘。**未用 CraftPix**。开发中生成但未被引用的候选素材（walk 帧、咖啡机、键盘、电视柜等 24 张 png + .meta）已删除，只保留上述 18 张。
 
 ### 验证（2026-12-30，`--stage-smoke` 夹具 + 回归）
 

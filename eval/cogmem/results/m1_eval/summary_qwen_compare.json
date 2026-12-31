@@ -1,0 +1,117 @@
+{
+  "qwen_m1_bare": {
+    "n": 60,
+    "correct": 39,
+    "acc": 0.65,
+    "ci": [
+      0.5236,
+      0.7583
+    ],
+    "tokens": 9512,
+    "gold_hit": 59,
+    "per_type": {
+      "knowledge-update": "9/10",
+      "multi-session": "5/10",
+      "single-session-assistant": "10/10",
+      "single-session-preference": "1/10",
+      "single-session-user": "9/10",
+      "temporal-reasoning": "5/10"
+    }
+  },
+  "qwen_m1_mr": {
+    "n": 60,
+    "correct": 38,
+    "acc": 0.6333,
+    "ci": [
+      0.5068,
+      0.7438
+    ],
+    "tokens": 9509,
+    "gold_hit": 59,
+    "per_type": {
+      "knowledge-update": "9/10",
+      "multi-session": "5/10",
+      "single-session-assistant": "10/10",
+      "single-session-preference": "1/10",
+      "single-session-user": "9/10",
+      "temporal-reasoning": "4/10"
+    }
+  },
+  "bge_m1_bare": {
+    "n": 60,
+    "correct": 36,
+    "acc": 0.6,
+    "ci": [
+      0.4737,
+      0.7143
+    ],
+    "tokens": 9677,
+    "gold_hit": 57,
+    "per_type": {
+      "knowledge-update": "9/10",
+      "multi-session": "4/10",
+      "single-session-assistant": "9/10",
+      "single-session-preference": "3/10",
+      "single-session-user": "9/10",
+      "temporal-reasoning": "2/10"
+    }
+  },
+  "qwen_b2_k10": {
+    "n": 60,
+    "correct": 44,
+    "acc": 0.7333,
+    "ci": [
+      0.6099,
+      0.8287
+    ],
+    "tokens": 8932,
+    "gold_hit": 60
+  },
+  "bge_b2_k10": {
+    "n": 60,
+    "correct": 37,
+    "acc": 0.6167,
+    "tokens": 9247,
+    "gold_hit": 59
+  },
+  "paired": {
+    "qwen_m1_bare_vs_mr": {
+      "both": 38,
+      "only_a": 1,
+      "only_b": 0,
+      "neither": 21,
+      "p": 1.0
+    },
+    "qwen_bare_vs_bge_bare": {
+      "both": 32,
+      "only_a": 7,
+      "only_b": 4,
+      "neither": 17,
+      "p": 0.5488
+    },
+    "qwen_bare_vs_qwen_b2": {
+      "both": 36,
+      "only_a": 3,
+      "only_b": 8,
+      "neither": 13,
+      "p": 0.2266
+    },
+    "qwen_bare_vs_bge_b2": {
+      "both": 30,
+      "only_a": 9,
+      "only_b": 7,
+      "neither": 14,
+      "p": 0.8036
+    },
+    "qwen_b2_vs_bge_b2": {
+      "both": 35,
+      "only_a": 9,
+      "only_b": 2,
+      "neither": 14,
+      "p": 0.0654
+    }
+  },
+  "retrieval_diff_qwen_vs_bge": 60,
+  "retrieval_diff_qwen_bare_vs_mr": 4,
+  "judge_diff_qwen_bare_vs_mr": 1
+}

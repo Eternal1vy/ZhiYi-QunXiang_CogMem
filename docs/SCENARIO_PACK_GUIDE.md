@@ -1,6 +1,6 @@
 # 剧本包与剧本模式指南
 
-> 从根 [README.md](../README.md) 迁出的完整参考：怎样为 Smartwatch Society 写一个新故事（剧本包 `scenarios/packs/<id>.json` + 事实脚本 `scenarios/<script>.json`），以及第 4 模式「剧本」GUI 的说明。
+> 从群像主线 [README.md](social/README.md) 迁出的完整参考（总入口：[仓库根 README](../README.md)）：怎样为 Smartwatch Society 写一个新故事（剧本包 `scenarios/packs/<id>.json` + 事实脚本 `scenarios/<script>.json`），以及第 4 模式「剧本」GUI 的说明。
 > 相关实现与验证见 [SCENARIO_CONSOLE.md](SCENARIO_CONSOLE.md) §7（解耦）、§8（剧本模式 GUI）。
 
 ---

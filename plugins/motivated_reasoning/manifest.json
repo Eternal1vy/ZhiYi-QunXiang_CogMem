@@ -1,0 +1,13 @@
+{
+  "name": "motivated_reasoning",
+  "version": "0.2.0",
+  "kernel_version": "0.1.0-alpha",
+  "plugin_schema_version": "1.0",
+  "hooks": ["post_turn"],
+  "priority": 100,
+  "state_namespace": "motivated_reasoning",
+  "optional_components": {"state_namespace":"mr_dissonance","hooks":["pre_belief","post_turn"],"engines":["affect","belief"]},
+  "metrics": ["first_weight", "first_movement", "reversal_round", "final_belief"],
+  "falsifier": "Under matched negative high-arousal exposure, full MR should delay reversal vs MR alone. Aligned evidence should show no difference."
+}
+

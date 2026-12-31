@@ -1,0 +1,11 @@
+{
+  "name": "suppression_rebound",
+  "version": "0.1.0",
+  "kernel_version": "0.1.0-alpha",
+  "plugin_schema_version": "1.0",
+  "hooks": ["post_retrieval", "post_turn"],
+  "priority": 80,
+  "state_namespace": "suppression_rebound",
+  "metrics": ["intrusion_rate", "target_rank", "ghost", "dose", "load"],
+  "falsifier": "开启插件后，目标记忆在无关探针中的进入率不高于关闭时；或抑制无关话题也产生同等提升；或去掉衰减后不出现持续升高"
+}

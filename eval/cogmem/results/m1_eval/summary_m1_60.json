@@ -1,0 +1,143 @@
+{
+  "conditions": {
+    "M1_k6": {
+      "n": 60,
+      "correct": 34,
+      "acc": 0.5667,
+      "ci": [
+        0.441,
+        0.6843
+      ],
+      "tokens": 5615,
+      "gold_hit": 57
+    },
+    "M1_k10": {
+      "n": 60,
+      "correct": 39,
+      "acc": 0.65,
+      "ci": [
+        0.5236,
+        0.7583
+      ],
+      "tokens": 9424,
+      "gold_hit": 58
+    },
+    "M1_k15": {
+      "n": 60,
+      "correct": 37,
+      "acc": 0.6167,
+      "ci": [
+        0.4902,
+        0.7291
+      ],
+      "tokens": 14130,
+      "gold_hit": 59
+    },
+    "B2_k10": {
+      "n": 60,
+      "correct": 37,
+      "acc": 0.6167,
+      "ci": [
+        0.4902,
+        0.7291
+      ],
+      "tokens": 9247,
+      "gold_hit": 59
+    },
+    "B2_k15": {
+      "n": 60,
+      "correct": 41,
+      "acc": 0.6833,
+      "ci": [
+        0.5577,
+        0.7869
+      ],
+      "tokens": 13804,
+      "gold_hit": 59
+    },
+    "B1_full": {
+      "n": 60,
+      "correct": 32,
+      "acc": 0.5333,
+      "ci": [
+        0.4089,
+        0.6537
+      ],
+      "tokens": 105403,
+      "gold_hit": 60
+    }
+  },
+  "paired": {
+    "M1_k10_vs_B2_k10": {
+      "both": 34,
+      "only_a": 5,
+      "only_b": 3,
+      "neither": 18,
+      "p": 0.7266
+    },
+    "M1_k15_vs_B2_k15": {
+      "both": 34,
+      "only_a": 3,
+      "only_b": 7,
+      "neither": 16,
+      "p": 0.3438
+    },
+    "M1_k10_vs_B1_full": {
+      "both": 28,
+      "only_a": 11,
+      "only_b": 4,
+      "neither": 17,
+      "p": 0.1185
+    }
+  },
+  "per_type": {
+    "M1_k6": {
+      "knowledge-update": "8/10",
+      "multi-session": "4/10",
+      "single-session-assistant": "10/10",
+      "single-session-preference": "3/10",
+      "single-session-user": "7/10",
+      "temporal-reasoning": "2/10"
+    },
+    "M1_k10": {
+      "knowledge-update": "8/10",
+      "multi-session": "6/10",
+      "single-session-assistant": "10/10",
+      "single-session-preference": "4/10",
+      "single-session-user": "9/10",
+      "temporal-reasoning": "2/10"
+    },
+    "M1_k15": {
+      "knowledge-update": "10/10",
+      "multi-session": "4/10",
+      "single-session-assistant": "10/10",
+      "single-session-preference": "4/10",
+      "single-session-user": "7/10",
+      "temporal-reasoning": "2/10"
+    },
+    "B2_k10": {
+      "knowledge-update": "9/10",
+      "multi-session": "4/10",
+      "single-session-assistant": "10/10",
+      "single-session-preference": "3/10",
+      "single-session-user": "9/10",
+      "temporal-reasoning": "2/10"
+    },
+    "B2_k15": {
+      "knowledge-update": "9/10",
+      "multi-session": "6/10",
+      "single-session-assistant": "10/10",
+      "single-session-preference": "3/10",
+      "single-session-user": "9/10",
+      "temporal-reasoning": "4/10"
+    },
+    "B1_full": {
+      "knowledge-update": "8/10",
+      "multi-session": "3/10",
+      "single-session-assistant": "10/10",
+      "single-session-preference": "0/10",
+      "single-session-user": "7/10",
+      "temporal-reasoning": "4/10"
+    }
+  }
+}

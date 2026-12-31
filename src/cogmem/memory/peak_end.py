@@ -10,6 +10,7 @@ from __future__ import annotations
 
 import math
 import re
+from functools import lru_cache
 from typing import TYPE_CHECKING, Iterable
 
 from ..config import PeakEndConfig
@@ -73,6 +74,252 @@ _STANCE_WORDS: dict[str, tuple[set[str], set[str]]] = {
     ),
 }
 
+# ---------------------------------------------------------------------------
+# English lexicons.  The parsing layer is bilingual: Chinese terms keep the
+# original substring semantics, while English terms use word boundaries and a
+# small negation window so that "not trustworthy" is not read as positive.
+# ---------------------------------------------------------------------------
+_POSITIVE_EN = {
+    "happy", "glad", "joyful", "delighted", "excited", "thrilled", "grateful",
+    "thankful", "appreciate", "appreciated", "safe", "secure", "proud", "hopeful",
+    "optimistic", "love", "loved", "enjoy", "enjoyed", "enjoying", "help",
+    "helped", "helpful", "support", "supported", "supportive", "fair", "kind",
+    "caring", "friendly", "honest", "reliable", "trustworthy", "trust", "trusted",
+    "comfortable", "relieved", "pleased", "satisfied", "content", "confident",
+    "successful", "success", "succeeded", "accomplished", "improved", "improve",
+    "progress", "calm", "peaceful", "warm", "welcome", "welcomed", "encouraged",
+    "encouraging", "validated", "understood", "respected", "lucky", "good",
+    "great", "wonderful", "amazing", "nice", "pleasure", "strong", "capable",
+    "managed", "achieved", "achievement", "smooth", "smoothly",
+}
+_NEGATIVE_EN = {
+    "sad", "unhappy", "angry", "mad", "furious", "upset", "afraid", "scared",
+    "fearful", "fear", "anxious", "nervous", "worried", "worry", "stressed",
+    "stressful", "frustrated", "frustrating", "frustration", "disappointed",
+    "disappointing", "disappointment", "hurt", "painful", "pain", "hate",
+    "hated", "dislike", "disliked", "betray", "betrayed", "betrayal", "deceive",
+    "deceived", "deception", "lie", "lied", "lying", "fail", "failed", "failure",
+    "unable", "helpless", "powerless", "hopeless", "lonely", "alone", "ignored",
+    "rejected", "unfair", "unjust", "biased", "cruel", "dangerous", "unsafe",
+    "threat", "threatened", "threatening", "conflict", "argument", "fight",
+    "shouting", "yelled", "cried", "crying", "grief", "grieving", "loss", "lost",
+    "regret", "guilt", "guilty", "ashamed", "embarrassed", "humiliated",
+    "humiliation", "broken", "abandoned", "neglected", "disrespected", "insulted",
+    "insulting", "disgusting", "terrible", "awful", "horrible", "bad", "worse",
+    "worst", "crisis", "emergency", "uncomfortable", "suspicious", "doubt",
+    "doubtful", "annoyed", "annoying", "tired", "exhausted", "overwhelmed",
+    "terrified", "panicked", "panic", "devastated", "miserable", "upsetting",
+    "wronged", "unfairly",
+}
+_HIGH_AROUSAL_EN = {
+    "angry", "furious", "rage", "enraged", "afraid", "scared", "terrified",
+    "fearful", "anxious", "nervous", "panicked", "panic", "shocked", "shocking",
+    "surprised", "excited", "thrilled", "hysterical", "urgent", "emergency",
+    "stressed", "devastated", "outraged", "upset", "crisis", "humiliated",
+    "embarrassed",
+}
+_UNCERTAIN_EN = {
+    "maybe", "perhaps", "probably", "possibly", "unsure", "uncertain", "unclear",
+    "confused", "confusing", "wondering", "wonder", "guess", "guessing",
+    "not sure", "don't know", "do not know", "no idea", "hard to say",
+    "can't tell", "cannot tell", "it seems", "seems like",
+}
+_PHRASES_EN = {
+    "have my back": ("people_trustworthy", 1.5),
+    "had my back": ("people_trustworthy", 1.5),
+    "has my back": ("people_trustworthy", 1.5),
+    "let me down": ("people_trustworthy", -1.6),
+    "lets me down": ("people_trustworthy", -1.6),
+    "sold me out": ("people_trustworthy", -1.7),
+    "stabbed me in the back": ("people_trustworthy", -1.8),
+    "broke my trust": ("people_trustworthy", -1.8),
+    "broke their promise": ("people_trustworthy", -1.6),
+    "kept their word": ("people_trustworthy", 1.4),
+    "keeps their word": ("people_trustworthy", 1.4),
+    "can always count on": ("people_trustworthy", 1.5),
+    "can count on": ("people_trustworthy", 1.3),
+    "can't count on": ("people_trustworthy", -1.5),
+    "can rely on": ("people_trustworthy", 1.2),
+    "can't rely on": ("people_trustworthy", -1.4),
+    "the world is against me": ("world_benevolent", -1.6),
+    "bad things happen": ("world_benevolent", -1.2),
+    "good things happen": ("world_benevolent", 1.2),
+    "figured it out": ("self_efficacy", 1.5),
+    "messed it up": ("self_efficacy", -1.5),
+    "messed up": ("self_efficacy", -1.3),
+    "can do it": ("self_efficacy", 1.2),
+    "can't do it": ("self_efficacy", -1.4),
+    "out of control": ("self_efficacy", -1.5),
+    "in control": ("self_efficacy", 1.2),
+    "double standard": ("fairness", -1.5),
+    "double standards": ("fairness", -1.5),
+    "fair share": ("fairness", 1.2),
+    "treated unfairly": ("fairness", -1.5),
+    "treated fairly": ("fairness", 1.2),
+    "try new things": ("openness", 1.3),
+    "new experience": ("openness", 1.0),
+    "new experiences": ("openness", 1.0),
+    "stuck in my ways": ("openness", -1.4),
+    "afraid to try": ("openness", -1.3),
+    "willing to try": ("openness", 1.3),
+    "open to": ("openness", 1.0),
+    "outside my comfort zone": ("openness", 1.4),
+}
+_STANCE_WORDS_EN: dict[str, tuple[set[str], set[str]]] = {
+    "world_benevolent": (
+        {"warm", "kind", "kindness", "helpful", "help", "support", "supportive",
+         "fair", "safe", "good", "lucky", "friendly", "caring", "generous",
+         "protected", "trustworthy", "trust", "welcome", "welcoming", "comforting",
+         "hope", "hopeful", "benevolent", "gentle", "understanding"},
+        {"betrayal", "betrayed", "betray", "deception", "deceived", "deceit",
+         "cruel", "cruelty", "dangerous", "danger", "hostile", "hostility",
+         "unfair", "unjust", "bad", "evil", "malicious", "harm", "hurt",
+         "hurtful", "cold", "indifferent", "hopeless", "despair", "abandoned",
+         "neglected", "rejected", "threat", "threatening", "suspicious"},
+    ),
+    "people_trustworthy": (
+        {"trust", "trusted", "trustworthy", "reliable", "honest", "truthful",
+         "dependable", "loyal", "faithful", "supportive", "support", "understanding",
+         "sincere", "transparent"},
+        {"betray", "betrayed", "betrayal", "deceive", "deceived", "deception",
+         "lie", "lied", "lying", "dishonest", "disappoint", "disappointed",
+         "suspect", "suspicious", "doubt", "doubtful", "untrustworthy",
+         "unreliable", "unfaithful", "cheat", "cheated", "cheating", "hide",
+         "hidden", "secret", "secretive", "manipulate", "manipulative"},
+    ),
+    "self_efficacy": (
+        {"success", "successful", "succeed", "succeeded", "achieve", "achieved",
+         "achievement", "accomplish", "accomplished", "capable", "competent",
+         "confident", "confidence", "manage", "managed", "handle", "handled",
+         "solve", "solved", "solution", "control", "progress", "improve",
+         "improved", "complete", "completed", "finish", "finished", "able",
+         "strong", "determined", "resourceful"},
+        {"fail", "failed", "failure", "unable", "helpless", "powerless",
+         "incompetent", "incapable", "lose", "lost", "mess", "messed", "mistake",
+         "mistakes", "frustrated", "frustration", "overwhelmed", "collapse",
+         "collapsed", "broken", "weak", "defeat", "defeated", "stuck",
+         "give up", "gave up", "can't", "cannot"},
+    ),
+    "fairness": (
+        {"fair", "fairness", "just", "justice", "deserved", "deserve",
+         "reasonable", "transparent", "transparency", "equal", "equality",
+         "rule", "rules", "honest", "ethical"},
+        {"unfair", "unfairness", "unjust", "biased", "bias", "discriminate",
+         "discrimination", "deprived", "favoritism", "secretive", "rigged",
+         "cheat", "cheated", "cheating", "unreasonable"},
+    ),
+    "openness": (
+        {"curious", "curiosity", "try", "tried", "trying", "explore", "explored",
+         "exploration", "new", "fresh", "learn", "learned", "learning", "open",
+         "openness", "willing", "interested", "adventure", "experience"},
+        {"refuse", "refused", "refusing", "closed", "conservative", "reject",
+         "rejected", "avoid", "avoided", "resist", "resisted", "withdraw",
+         "withdrew", "narrow", "reluctant", "afraid", "fear", "unwilling"},
+    ),
+}
+
+_EN_NEGATIONS = frozenset({
+    "not", "no", "never", "none", "nobody", "nothing", "neither", "nor",
+    "cannot", "cant", "can't", "won't", "wont", "don't", "dont", "doesn't",
+    "doesnt", "didn't", "didnt", "isn't", "isnt", "wasn't", "wasnt", "aren't",
+    "arent", "weren't", "werent", "haven't", "havent", "hasn't", "hasnt",
+    "hadn't", "hadnt", "wouldn't", "wouldnt", "shouldn't", "shouldnt",
+    "couldn't", "couldnt", "without", "hardly", "barely", "scarcely", "seldom",
+})
+_EN_TOKEN_RE = re.compile(r"[a-z]+(?:'[a-z]+)?")
+
+
+def _normalize_en(text: str) -> str:
+    return re.sub(r"\s+", " ", text.lower().replace("’", "'")).strip()
+
+
+@lru_cache(maxsize=None)
+def _en_pattern(term: str) -> re.Pattern[str]:
+    return re.compile(r"(?<![a-z])" + re.escape(term) + r"(?![a-z])")
+
+
+@lru_cache(maxsize=8)
+def _en_token_sets(norm: str) -> tuple[frozenset[str], frozenset[str]]:
+    """One-pass tokenization for single-word English terms."""
+    tokens = _EN_TOKEN_RE.findall(norm)
+    unnegated: set[str] = set()
+    negated: set[str] = set()
+    for idx, token in enumerate(tokens):
+        window = tokens[max(0, idx - 3) : idx]
+        if any(word in _EN_NEGATIONS for word in window):
+            negated.add(token)
+        else:
+            unnegated.add(token)
+    return frozenset(unnegated), frozenset(negated)
+
+
+def _en_term_hits(norm: str, term: str) -> tuple[bool, bool]:
+    """Return (unnegated, negated) presence for an English word/phrase."""
+    if " " not in term:
+        unnegated, negated = _en_token_sets(norm)
+        return term in unnegated, term in negated
+    unnegated = negated = False
+    for match in _en_pattern(term).finditer(norm):
+        prefix = _EN_TOKEN_RE.findall(norm[: match.start()])
+        if any(tok in _EN_NEGATIONS for tok in prefix[-3:]):
+            negated = True
+        else:
+            unnegated = True
+        if unnegated and negated:
+            break
+    return unnegated, negated
+
+
+def _en_terms_present(norm: str, terms: Iterable[str]) -> int:
+    return sum(1 for term in terms if any(_en_term_hits(norm, term)))
+
+
+def _en_affect_counts(norm: str) -> tuple[int, int]:
+    positive: set[str] = set()
+    negative: set[str] = set()
+    for term in _POSITIVE_EN:
+        unneg, neg = _en_term_hits(norm, term)
+        if unneg:
+            positive.add(term)
+        if neg:
+            negative.add(term)
+    for term in _NEGATIVE_EN:
+        unneg, neg = _en_term_hits(norm, term)
+        if unneg:
+            negative.add(term)
+        if neg:
+            positive.add(term)
+    return len(positive), len(negative)
+
+
+def _en_stance_counts(norm: str, pos_terms: set[str], neg_terms: set[str]) -> tuple[int, int]:
+    positive: set[str] = set()
+    negative: set[str] = set()
+    for term in pos_terms:
+        unneg, neg = _en_term_hits(norm, term)
+        if unneg:
+            positive.add(term)
+        if neg:
+            negative.add(term)
+    for term in neg_terms:
+        unneg, neg = _en_term_hits(norm, term)
+        if unneg:
+            negative.add(term)
+        if neg:
+            positive.add(term)
+    return len(positive), len(negative)
+
+
+def _en_phrase_weight(norm: str, phrases: dict[str, tuple[str, float]]) -> float:
+    total = 0.0
+    for phrase, (_, weight) in phrases.items():
+        unneg, neg = _en_term_hits(norm, phrase)
+        if unneg:
+            total += weight
+        if neg:
+            total -= weight
+    return total
+
 
 def _clip(x: float, lo: float, hi: float) -> float:
     return max(lo, min(hi, float(x)))
@@ -80,6 +327,27 @@ def _clip(x: float, lo: float, hi: float) -> float:
 
 def _count(text: str, words: Iterable[str]) -> int:
     return sum(1 for w in words if w in text)
+
+
+_ROLE_MARKER = re.compile(r"(?m)^(user|assistant):\s*")
+
+
+def _analysis_text(text: str) -> str:
+    """For transcribed chunks, appraise the user's turns only.
+
+    LongMemEval chunks contain both `user:` and `assistant:` lines.  Assistant
+    boilerplate ("I'm happy to help", "great question") should not become the
+    user's affect or evidence.  Plain single-event text is returned unchanged.
+    """
+    parts = _ROLE_MARKER.split(text)
+    if len(parts) < 3:
+        return text
+    user_parts = [
+        parts[idx + 1]
+        for idx in range(1, len(parts) - 1, 2)
+        if parts[idx] == "user"
+    ]
+    return "\n".join(user_parts) if user_parts else text
 
 
 def infer_affect(text: str) -> Affect:
@@ -91,14 +359,26 @@ def infer_affect(text: str) -> Affect:
     number that directly writes the SDE's parameters.
     """
 
-    pos = _count(text, _POSITIVE)
-    neg = _count(text, _NEGATIVE)
-    high = _count(text, _HIGH_AROUSAL)
-    phrases = sum(w for _, (_, w) in _PHRASES.items() if _ in text)
+    text = _analysis_text(text)
+
+    norm = _normalize_en(text)
+    pos_zh = _count(text, _POSITIVE)
+    neg_zh = _count(text, _NEGATIVE)
+    high_zh = _count(text, _HIGH_AROUSAL)
+    phrases_zh = sum(w for _, (_, w) in _PHRASES.items() if _ in text)
+    pos_en, neg_en = _en_affect_counts(norm)
+    high_en = _en_terms_present(norm, _HIGH_AROUSAL_EN)
+    phrases_en = _en_phrase_weight(norm, _PHRASES_EN)
+    pos = pos_zh + pos_en
+    neg = neg_zh + neg_en
+    high = high_zh + high_en
+    phrases = phrases_zh + phrases_en
     net = pos - _NEG_WEIGHT * neg + phrases
     valence = math.tanh(net / 2.2) if net else 0.0
     exclam = len(re.findall(r"[!！]", text))
-    question = _count(text, _UNCERTAIN)
+    question_zh = _count(text, _UNCERTAIN)
+    question_en = _en_terms_present(norm, _UNCERTAIN_EN)
+    question = question_zh + question_en
     arousal = _clip(0.15 + 0.12 * high + 0.05 * exclam + 0.22 * abs(valence), 0.0, 1.0)
     uncertainty = _clip(0.22 + 0.08 * question + 0.18 * high + 0.10 * abs(valence), 0.0, 1.0)
     return Affect(valence=round(valence, 4), arousal=round(arousal, 4),
@@ -108,25 +388,41 @@ def infer_affect(text: str) -> Affect:
 def stance_from_text(text: str) -> dict[str, float]:
     """Approximate evidence polarity on the belief axes, in [-1, 1]."""
 
+    text = _analysis_text(text)
+    norm = _normalize_en(text)
     out: dict[str, float] = {}
     for axis, (pos_words, neg_words) in _STANCE_WORDS.items():
-        pos = _count(text, pos_words)
-        neg = _count(text, neg_words) * 1.35
+        pos_en, neg_en = _en_stance_counts(norm, *_STANCE_WORDS_EN[axis])
+        pos = _count(text, pos_words) + pos_en
+        neg = (_count(text, neg_words) + neg_en) * 1.35
         score = math.tanh((pos - neg) / 1.6)
         for phrase, (phrase_axis, weight) in _PHRASES.items():
             if phrase_axis == axis and phrase in text:
                 score = math.tanh(math.atanh(_clip(score, -0.999, 0.999)) + weight)
+        for phrase, (phrase_axis, weight) in _PHRASES_EN.items():
+            if phrase_axis != axis:
+                continue
+            unneg, neg = _en_term_hits(norm, phrase)
+            if unneg:
+                score = math.tanh(math.atanh(_clip(score, -0.999, 0.999)) + weight)
+            if neg:
+                score = math.tanh(math.atanh(_clip(score, -0.999, 0.999)) - weight)
         if abs(score) >= 0.08:
             out[axis] = round(_clip(score, -1.0, 1.0), 4)
     return out
 
 
 def tags_from_text(text: str, limit: int = 6) -> list[str]:
+    text = _analysis_text(text)
+    norm = _normalize_en(text)
     hits: list[str] = []
     for word in _POSITIVE | _NEGATIVE | _HIGH_AROUSAL:
         if word in text and word not in hits:
             hits.append(word)
-    hits.sort(key=lambda w: (w in _HIGH_AROUSAL, len(w)), reverse=True)
+    for word in _POSITIVE_EN | _NEGATIVE_EN | _HIGH_AROUSAL_EN:
+        if any(_en_term_hits(norm, word)) and word not in hits:
+            hits.append(word)
+    hits.sort(key=lambda w: (w in _HIGH_AROUSAL or w in _HIGH_AROUSAL_EN, len(w)), reverse=True)
     return hits[:limit]
 
 

@@ -1,0 +1,11 @@
+{
+  "name":"social_influence",
+  "version":"0.1.0",
+  "kernel_version":"0.1.0-alpha",
+  "plugin_schema_version":"1.0",
+  "hooks":["post_turn"],
+  "priority":100,
+  "state_namespace":"social_influence",
+  "metrics":["belief","step","strength","majority_share"],
+  "falsifier":"Tied votes move the stance or disabling sensitivity still changes the stance."
+}

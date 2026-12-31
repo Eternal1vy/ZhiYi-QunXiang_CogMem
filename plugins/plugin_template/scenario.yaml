@@ -1,0 +1,15 @@
+scenario: my_plugin
+seed: 0
+episode:
+  - event: "今天例会上我的方案被否决了。"
+    scene: "例会"
+    observed_affect: {valence: -0.7, arousal: 0.6, uncertainty: 0.5}
+  - event: "回家后我慢慢平静下来。"
+    scene: "家"
+    observed_affect: {valence: -0.1, arousal: 0.3, uncertainty: 0.4}
+compare:
+  control: "plugin disabled"
+  treat: "plugin enabled"
+metric: "<primary metric>"
+expected: "<direction and size>"
+falsifier: "<what would falsify it>"

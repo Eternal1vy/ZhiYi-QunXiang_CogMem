@@ -1,0 +1,18 @@
+{
+  "name": "my_plugin",
+  "version": "0.1.0",
+  "kernel_version": "0.1.0-alpha",
+  "plugin_schema_version": "1.0",
+  "hooks": [
+    "pre_appraisal",
+    "pre_encode",
+    "post_retrieval",
+    "pre_belief",
+    "post_turn",
+    "post_episode"
+  ],
+  "priority": 100,
+  "state_namespace": "my_plugin",
+  "metrics": ["<primary metric>"],
+  "falsifier": "<what would prove the phenomenon absent>"
+}

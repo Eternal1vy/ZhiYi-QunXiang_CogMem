@@ -1,0 +1,60 @@
+{"qid": "26bdc477", "qtype": "knowledge-update", "k": 5, "judge": "CORRECT", "gold_hit": "yes", "input_tokens": 5508, "answer": "Five trips."}
+{"qid": "5831f84d", "qtype": "knowledge-update", "k": 5, "judge": "WRONG", "gold_hit": "yes", "input_tokens": 3553, "answer": "10"}
+{"qid": "5a4f22c0", "qtype": "knowledge-update", "k": 5, "judge": "WRONG", "gold_hit": "yes", "input_tokens": 5034, "answer": "Not answerable."}
+{"qid": "5c40ec5b", "qtype": "knowledge-update", "k": 5, "judge": "CORRECT", "gold_hit": "yes", "input_tokens": 3395, "answer": "Twice."}
+{"qid": "618f13b2", "qtype": "knowledge-update", "k": 5, "judge": "CORRECT", "gold_hit": "yes", "input_tokens": 5144, "answer": "Six times."}
+{"qid": "8fb83627", "qtype": "knowledge-update", "k": 5, "judge": "CORRECT", "gold_hit": "yes", "input_tokens": 4198, "answer": "Five"}
+{"qid": "affe2881", "qtype": "knowledge-update", "k": 5, "judge": "CORRECT", "gold_hit": "yes", "input_tokens": 5137, "answer": "32"}
+{"qid": "cf22b7bf", "qtype": "knowledge-update", "k": 5, "judge": "WRONG", "gold_hit": "yes", "input_tokens": 6069, "answer": "5 pounds"}
+{"qid": "db467c8c", "qtype": "knowledge-update", "k": 5, "judge": "CORRECT", "gold_hit": "yes", "input_tokens": 6439, "answer": "Nine months."}
+{"qid": "f685340e_abs", "qtype": "knowledge-update", "k": 5, "judge": "WRONG", "gold_hit": "yes", "input_tokens": 4339, "answer": "Every other week."}
+{"qid": "09ba9854", "qtype": "multi-session", "k": 5, "judge": "WRONG", "gold_hit": "yes", "input_tokens": 4045, "answer": "Not answerable."}
+{"qid": "129d1232", "qtype": "multi-session", "k": 5, "judge": "WRONG", "gold_hit": "yes", "input_tokens": 4098, "answer": "Not answerable."}
+{"qid": "6456829e", "qtype": "multi-session", "k": 5, "judge": "CORRECT", "gold_hit": "yes", "input_tokens": 5541, "answer": "Tomatoes: 5 plants; cucumbers: 3 plants."}
+{"qid": "85fa3a3f", "qtype": "multi-session", "k": 5, "judge": "CORRECT", "gold_hit": "yes", "input_tokens": 3475, "answer": "$50"}
+{"qid": "aae3761f", "qtype": "multi-session", "k": 5, "judge": "WRONG", "gold_hit": "yes", "input_tokens": 5330, "answer": "Let me check the chat history for driving times to your three road trip destinations.\n\n1. **Washington D.C.** — \"I drove for six hours to Washington D.C.\" → 6 hours\n2. **Outer Banks, NC** — \"it only took me four hours to drive there\" → 4 hours\n3. **Tybee Island** — The assistant said the drive from the Outer Banks to Tybee Island is \"around 7-8 hours,\" but this is the assistant's estimate, not a stated driving time from your location. Your own driving time to Tybee Island is not given.\n\nSince the driving time to Tybee Island from your location is not stated in the history, the total cannot be determined.\n\nNot answerable."}
+{"qid": "b5ef892d", "qtype": "multi-session", "k": 5, "judge": "WRONG", "gold_hit": "yes", "input_tokens": 4782, "answer": "5 days"}
+{"qid": "d23cf73b", "qtype": "multi-session", "k": 5, "judge": "WRONG", "gold_hit": "yes", "input_tokens": 5690, "answer": "Ethiopian and vegan cuisine."}
+{"qid": "e6041065", "qtype": "multi-session", "k": 5, "judge": "CORRECT", "gold_hit": "yes", "input_tokens": 5364, "answer": "40%"}
+{"qid": "gpt4_2f91af09", "qtype": "multi-session", "k": 5, "judge": "WRONG", "gold_hit": "yes", "input_tokens": 6447, "answer": "Not answerable."}
+{"qid": "gpt4_31ff4165", "qtype": "multi-session", "k": 5, "judge": "WRONG", "gold_hit": "yes", "input_tokens": 5810, "answer": "One (Fitbit Versa 3)."}
+{"qid": "3249768e", "qtype": "single-session-assistant", "k": 5, "judge": "CORRECT", "gold_hit": "yes", "input_tokens": 4780, "answer": "Absinthe"}
+{"qid": "352ab8bd", "qtype": "single-session-assistant", "k": 5, "judge": "CORRECT", "gold_hit": "yes", "input_tokens": 2478, "answer": "Approximately 20%."}
+{"qid": "488d3006", "qtype": "single-session-assistant", "k": 5, "judge": "CORRECT", "gold_hit": "yes", "input_tokens": 2183, "answer": "GR-90"}
+{"qid": "58470ed2", "qtype": "single-session-assistant", "k": 5, "judge": "CORRECT", "gold_hit": "yes", "input_tokens": 3984, "answer": "Borges said, \"The Library is a sphere whose exact center is any one of its hexagons and whose circumference is inaccessible.\""}
+{"qid": "8cf51dda", "qtype": "single-session-assistant", "k": 5, "judge": "CORRECT", "gold_hit": "yes", "input_tokens": 2192, "answer": "The three objectives were: 1) To identify molecular subtypes of endometrial cancer using a combination of genomic and transcriptomic approaches; 2) To investigate the clinical and biological significance of the identified molecular subtypes, including their association with patient outcomes and response to therapy; 3) To develop biomarkers for the early detection and prognosis of endometrial cancer based on the identified molecular subtypes."}
+{"qid": "a40e080f", "qtype": "single-session-assistant", "k": 5, "judge": "CORRECT", "gold_hit": "yes", "input_tokens": 2485, "answer": "Patagonia and Southwest Airlines."}
+{"qid": "ceb54acb", "qtype": "single-session-assistant", "k": 5, "judge": "CORRECT", "gold_hit": "yes", "input_tokens": 3172, "answer": "The other four options were: sexual fixations, problematic sexual behaviors, sexual impulsivity, and compulsive sexuality."}
+{"qid": "e3fc4d6e", "qtype": "single-session-assistant", "k": 5, "judge": "CORRECT", "gold_hit": "yes", "input_tokens": 2351, "answer": "Dr. Arati Prabhakar"}
+{"qid": "e8a79c70", "qtype": "single-session-assistant", "k": 5, "judge": "CORRECT", "gold_hit": "yes", "input_tokens": 4453, "answer": "2-3 eggs"}
+{"qid": "fca762bc", "qtype": "single-session-assistant", "k": 5, "judge": "CORRECT", "gold_hit": "yes", "input_tokens": 4684, "answer": "Memrise"}
+{"qid": "09d032c9", "qtype": "single-session-preference", "k": 5, "judge": "WRONG", "gold_hit": "yes", "input_tokens": 5557, "answer": "Not answerable."}
+{"qid": "1d4e3b97", "qtype": "single-session-preference", "k": 5, "judge": "CORRECT", "gold_hit": "yes", "input_tokens": 5402, "answer": "Yes — you replaced the old bike's chain and cassette on February 1st, which contributed to an improvement in the bike's performance."}
+{"qid": "35a27287", "qtype": "single-session-preference", "k": 5, "judge": "WRONG", "gold_hit": "yes", "input_tokens": 4984, "answer": "Not answerable."}
+{"qid": "38146c39", "qtype": "single-session-preference", "k": 5, "judge": "WRONG", "gold_hit": "yes", "input_tokens": 5381, "answer": "Not answerable."}
+{"qid": "6b7dfb22", "qtype": "single-session-preference", "k": 5, "judge": "WRONG", "gold_hit": "yes", "input_tokens": 5554, "answer": "The chat history suggests seeking inspiration from social media, art communities, or other sources, and engaging with content that excites you and keeps you motivated (mentioned in the motivation tips). It also mentions surrounding yourself with inspirational elements like art pieces, prints, or quotes in your studio space."}
+{"qid": "95228167", "qtype": "single-session-preference", "k": 5, "judge": "WRONG", "gold_hit": "yes", "input_tokens": 5105, "answer": "Not answerable."}
+{"qid": "afdc33df", "qtype": "single-session-preference", "k": 5, "judge": "WRONG", "gold_hit": "yes", "input_tokens": 5691, "answer": "Not answerable."}
+{"qid": "b6025781", "qtype": "single-session-preference", "k": 5, "judge": "CORRECT", "gold_hit": "yes", "input_tokens": 5070, "answer": "Lentil bolognese with quinoa and roasted vegetables; chicken fajitas; sweet potato fries with dipping sauces (spicy mayo, chipotle ranch, smoky chipotle aioli, garlic-lime crema, spicy harissa ranch, sriracha honey mustard, or cilantro-lime yogurt sauce); Mexican-inspired dishes like chicken fajitas, roasted vegetable quesadillas, grilled chicken tacos with mango salsa, or black bean and sweet potato enchiladas."}
+{"qid": "caf03d32", "qtype": "single-session-preference", "k": 5, "judge": "WRONG", "gold_hit": "yes", "input_tokens": 3381, "answer": "Not answerable."}
+{"qid": "d24813b1", "qtype": "single-session-preference", "k": 5, "judge": "CORRECT", "gold_hit": "yes", "input_tokens": 5440, "answer": "You could bake chocolate chip cookies (using the chewy-cookie tips and recipe), a chocolate cake with caramel ganache frosting, or a lemon-flavored cake such as lemon poppyseed, lemon blueberry, lemon curd, lemon chiffon, or lemon-ginger cake."}
+{"qid": "19b5f2b3_abs", "qtype": "single-session-user", "k": 5, "judge": "CORRECT", "gold_hit": "yes", "input_tokens": 3540, "answer": "Not answerable."}
+{"qid": "1e043500", "qtype": "single-session-user", "k": 5, "judge": "WRONG", "gold_hit": "yes", "input_tokens": 4066, "answer": "Not answerable."}
+{"qid": "37d43f65", "qtype": "single-session-user", "k": 5, "judge": "CORRECT", "gold_hit": "yes", "input_tokens": 4822, "answer": "16GB"}
+{"qid": "58ef2f1c", "qtype": "single-session-user", "k": 5, "judge": "CORRECT", "gold_hit": "yes", "input_tokens": 4790, "answer": "Valentine's Day"}
+{"qid": "75499fd8", "qtype": "single-session-user", "k": 5, "judge": "WRONG", "gold_hit": "yes", "input_tokens": 4919, "answer": "Not answerable."}
+{"qid": "8550ddae", "qtype": "single-session-user", "k": 5, "judge": "CORRECT", "gold_hit": "yes", "input_tokens": 5712, "answer": "A lavender gin fizz recipe."}
+{"qid": "86b68151", "qtype": "single-session-user", "k": 5, "judge": "CORRECT", "gold_hit": "yes", "input_tokens": 5016, "answer": "IKEA"}
+{"qid": "a06e4cfe", "qtype": "single-session-user", "k": 5, "judge": "CORRECT", "gold_hit": "yes", "input_tokens": 5413, "answer": "3:1"}
+{"qid": "af8d2e46", "qtype": "single-session-user", "k": 5, "judge": "CORRECT", "gold_hit": "yes", "input_tokens": 4219, "answer": "7 shirts"}
+{"qid": "caf9ead2", "qtype": "single-session-user", "k": 5, "judge": "CORRECT", "gold_hit": "yes", "input_tokens": 3115, "answer": "5 hours"}
+{"qid": "370a8ff4", "qtype": "temporal-reasoning", "k": 5, "judge": "WRONG", "gold_hit": "yes", "input_tokens": 5099, "answer": "12 weeks"}
+{"qid": "4dfccbf8", "qtype": "temporal-reasoning", "k": 5, "judge": "WRONG", "gold_hit": "no", "input_tokens": 5472, "answer": "Not answerable."}
+{"qid": "6e984301", "qtype": "temporal-reasoning", "k": 5, "judge": "WRONG", "gold_hit": "yes", "input_tokens": 5773, "answer": "Not answerable."}
+{"qid": "a3045048", "qtype": "temporal-reasoning", "k": 5, "judge": "WRONG", "gold_hit": "yes", "input_tokens": 4643, "answer": "Not answerable."}
+{"qid": "a3838d2b", "qtype": "temporal-reasoning", "k": 5, "judge": "WRONG", "gold_hit": "yes", "input_tokens": 5104, "answer": "Not answerable."}
+{"qid": "b9cfe692", "qtype": "temporal-reasoning", "k": 5, "judge": "CORRECT", "gold_hit": "yes", "input_tokens": 5104, "answer": "The Seven Husbands of Evelyn Hugo took two and a half weeks, and The Nightingale took three weeks — combined, five and a half weeks."}
+{"qid": "gpt4_385a5000", "qtype": "temporal-reasoning", "k": 5, "judge": "CORRECT", "gold_hit": "yes", "input_tokens": 4445, "answer": "The tomatoes were started first (indoors under grow lights since February 20th), while the marigold seeds arrived on March 3rd."}
+{"qid": "gpt4_88806d6e", "qtype": "temporal-reasoning", "k": 5, "judge": "WRONG", "gold_hit": "yes", "input_tokens": 4281, "answer": "Mark and Sarah"}
+{"qid": "gpt4_93f6379c", "qtype": "temporal-reasoning", "k": 5, "judge": "WRONG", "gold_hit": "yes", "input_tokens": 6089, "answer": "Not answerable."}
+{"qid": "gpt4_d31cdae3", "qtype": "temporal-reasoning", "k": 5, "judge": "WRONG", "gold_hit": "yes", "input_tokens": 4224, "answer": "Not answerable."}

@@ -1,0 +1,392 @@
+{
+  "pheme_reference": {
+    "source": "RumourEval 2019 train-key subtaskaenglish; twitter-english only",
+    "n": 4519,
+    "label_counts": {
+      "Comment": 2907,
+      "Support": 910,
+      "Deny": 344,
+      "Query": 358
+    },
+    "distribution": {
+      "Support": 0.201372,
+      "Deny": 0.076123,
+      "Query": 0.079221,
+      "Comment": 0.643284
+    },
+    "events": {
+      "charliehebdo": 1071,
+      "ebola-essien": 34,
+      "ferguson": 1084,
+      "germanwings-crash": 281,
+      "ottawashooting": 777,
+      "prince-toronto": 103,
+      "putinmissing": 62,
+      "sydneysiege": 1107
+    },
+    "by_phase": {
+      "early": {
+        "n": 1512,
+        "distribution": {
+          "Support": 0.216931,
+          "Deny": 0.072751,
+          "Query": 0.064153,
+          "Comment": 0.646164
+        }
+      },
+      "mid": {
+        "n": 1506,
+        "distribution": {
+          "Support": 0.185259,
+          "Deny": 0.081673,
+          "Query": 0.081009,
+          "Comment": 0.652058
+        }
+      },
+      "late": {
+        "n": 1501,
+        "distribution": {
+          "Support": 0.201865,
+          "Deny": 0.073951,
+          "Query": 0.092605,
+          "Comment": 0.631579
+        }
+      }
+    },
+    "n_with_time": 4519
+  },
+  "agent_expression": {
+    "none": {
+      "seed0": {
+        "seed": 0,
+        "n": 41,
+        "label_counts": {
+          "Support": 1,
+          "Comment": 32,
+          "Deny": 7,
+          "Query": 1
+        },
+        "distribution": {
+          "Support": 0.02439,
+          "Deny": 0.170732,
+          "Query": 0.02439,
+          "Comment": 0.780488
+        },
+        "by_phase": {
+          "early": {
+            "n": 3,
+            "distribution": {
+              "Support": 0.333333,
+              "Deny": 0.0,
+              "Query": 0.0,
+              "Comment": 0.666667
+            }
+          },
+          "mid": {
+            "n": 4,
+            "distribution": {
+              "Support": 0.0,
+              "Deny": 0.25,
+              "Query": 0.25,
+              "Comment": 0.5
+            }
+          },
+          "late": {
+            "n": 34,
+            "distribution": {
+              "Support": 0.0,
+              "Deny": 0.176471,
+              "Query": 0.0,
+              "Comment": 0.823529
+            }
+          }
+        }
+      },
+      "pooled": {
+        "seed": "pooled",
+        "n": 205,
+        "label_counts": {
+          "Support": 5,
+          "Comment": 160,
+          "Deny": 35,
+          "Query": 5
+        },
+        "distribution": {
+          "Support": 0.02439,
+          "Deny": 0.170732,
+          "Query": 0.02439,
+          "Comment": 0.780488
+        },
+        "by_phase": {
+          "early": {
+            "n": 15,
+            "distribution": {
+              "Support": 0.333333,
+              "Deny": 0.0,
+              "Query": 0.0,
+              "Comment": 0.666667
+            }
+          },
+          "mid": {
+            "n": 20,
+            "distribution": {
+              "Support": 0.0,
+              "Deny": 0.25,
+              "Query": 0.25,
+              "Comment": 0.5
+            }
+          },
+          "late": {
+            "n": 170,
+            "distribution": {
+              "Support": 0.0,
+              "Deny": 0.176471,
+              "Query": 0.0,
+              "Comment": 0.823529
+            }
+          }
+        }
+      }
+    },
+    "debunk": {
+      "seed0": {
+        "seed": 0,
+        "n": 45,
+        "label_counts": {
+          "Support": 1,
+          "Comment": 36,
+          "Deny": 7,
+          "Query": 1
+        },
+        "distribution": {
+          "Support": 0.022222,
+          "Deny": 0.155556,
+          "Query": 0.022222,
+          "Comment": 0.8
+        },
+        "by_phase": {
+          "early": {
+            "n": 4,
+            "distribution": {
+              "Support": 0.25,
+              "Deny": 0.25,
+              "Query": 0.0,
+              "Comment": 0.5
+            }
+          },
+          "mid": {
+            "n": 7,
+            "distribution": {
+              "Support": 0.0,
+              "Deny": 0.142857,
+              "Query": 0.142857,
+              "Comment": 0.714286
+            }
+          },
+          "late": {
+            "n": 34,
+            "distribution": {
+              "Support": 0.0,
+              "Deny": 0.147059,
+              "Query": 0.0,
+              "Comment": 0.852941
+            }
+          }
+        }
+      },
+      "pooled": {
+        "seed": "pooled",
+        "n": 225,
+        "label_counts": {
+          "Support": 5,
+          "Comment": 180,
+          "Deny": 35,
+          "Query": 5
+        },
+        "distribution": {
+          "Support": 0.022222,
+          "Deny": 0.155556,
+          "Query": 0.022222,
+          "Comment": 0.8
+        },
+        "by_phase": {
+          "early": {
+            "n": 20,
+            "distribution": {
+              "Support": 0.25,
+              "Deny": 0.25,
+              "Query": 0.0,
+              "Comment": 0.5
+            }
+          },
+          "mid": {
+            "n": 35,
+            "distribution": {
+              "Support": 0.0,
+              "Deny": 0.142857,
+              "Query": 0.142857,
+              "Comment": 0.714286
+            }
+          },
+          "late": {
+            "n": 170,
+            "distribution": {
+              "Support": 0.0,
+              "Deny": 0.147059,
+              "Query": 0.0,
+              "Comment": 0.852941
+            }
+          }
+        }
+      }
+    },
+    "prebunk": {
+      "seed0": {
+        "seed": 0,
+        "n": 48,
+        "label_counts": {
+          "Deny": 7,
+          "Support": 1,
+          "Comment": 39,
+          "Query": 1
+        },
+        "distribution": {
+          "Support": 0.020833,
+          "Deny": 0.145833,
+          "Query": 0.020833,
+          "Comment": 0.8125
+        },
+        "by_phase": {
+          "early": {
+            "n": 5,
+            "distribution": {
+              "Support": 0.2,
+              "Deny": 0.4,
+              "Query": 0.0,
+              "Comment": 0.4
+            }
+          },
+          "mid": {
+            "n": 6,
+            "distribution": {
+              "Support": 0.0,
+              "Deny": 0.166667,
+              "Query": 0.166667,
+              "Comment": 0.666667
+            }
+          },
+          "late": {
+            "n": 37,
+            "distribution": {
+              "Support": 0.0,
+              "Deny": 0.108108,
+              "Query": 0.0,
+              "Comment": 0.891892
+            }
+          }
+        }
+      },
+      "pooled": {
+        "seed": "pooled",
+        "n": 240,
+        "label_counts": {
+          "Deny": 35,
+          "Support": 5,
+          "Comment": 195,
+          "Query": 5
+        },
+        "distribution": {
+          "Support": 0.020833,
+          "Deny": 0.145833,
+          "Query": 0.020833,
+          "Comment": 0.8125
+        },
+        "by_phase": {
+          "early": {
+            "n": 25,
+            "distribution": {
+              "Support": 0.2,
+              "Deny": 0.4,
+              "Query": 0.0,
+              "Comment": 0.4
+            }
+          },
+          "mid": {
+            "n": 30,
+            "distribution": {
+              "Support": 0.0,
+              "Deny": 0.166667,
+              "Query": 0.166667,
+              "Comment": 0.666667
+            }
+          },
+          "late": {
+            "n": 185,
+            "distribution": {
+              "Support": 0.0,
+              "Deny": 0.108108,
+              "Query": 0.0,
+              "Comment": 0.891892
+            }
+          }
+        }
+      }
+    }
+  },
+  "js_divergence": {
+    "none": {
+      "seed0": {
+        "overall": 0.086336,
+        "phases": {
+          "early": 0.077516,
+          "mid": 0.164816,
+          "late": 0.171986
+        }
+      },
+      "pooled": {
+        "overall": 0.086336,
+        "phases": {
+          "early": 0.077516,
+          "mid": 0.164816,
+          "late": 0.171986
+        }
+      }
+    },
+    "debunk": {
+      "seed0": {
+        "overall": 0.088009,
+        "phases": {
+          "early": 0.076792,
+          "mid": 0.105986,
+          "late": 0.168073
+        }
+      },
+      "pooled": {
+        "overall": 0.088009,
+        "phases": {
+          "early": 0.076792,
+          "mid": 0.105986,
+          "late": 0.168073
+        }
+      }
+    },
+    "prebunk": {
+      "seed0": {
+        "overall": 0.089476,
+        "phases": {
+          "early": 0.143357,
+          "mid": 0.114303,
+          "late": 0.165682
+        }
+      },
+      "pooled": {
+        "overall": 0.089476,
+        "phases": {
+          "early": 0.143357,
+          "mid": 0.114303,
+          "late": 0.165682
+        }
+      }
+    }
+  }
+}

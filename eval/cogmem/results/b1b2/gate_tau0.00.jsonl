@@ -1,0 +1,24 @@
+{"qid": "07741c45", "qtype": "knowledge-update", "tau": 0.0, "k": 10, "answer": "In a shoe rack in my closet.", "judge": "CORRECT", "gold_hit": "yes", "input_tokens": 7999}
+{"qid": "1cea1afa", "qtype": "knowledge-update", "tau": 0.0, "k": 10, "answer": "600", "judge": "CORRECT", "gold_hit": "yes", "input_tokens": 9140}
+{"qid": "41698283", "qtype": "knowledge-update", "tau": 0.0, "k": 10, "answer": "Canon EF 70-200mm f/2.8L IS III USM lens", "judge": "CORRECT", "gold_hit": "yes", "input_tokens": 11285}
+{"qid": "6aeb4375", "qtype": "knowledge-update", "tau": 0.0, "k": 10, "answer": "Based on the chat history, you mentioned trying **four** different Korean restaurants in your city (in the message: \"I've tried four different ones so far\").", "judge": "CORRECT", "gold_hit": "yes", "input_tokens": 7586}
+{"qid": "10d9b85a", "qtype": "multi-session", "tau": 0.0, "k": 10, "answer": "Not answerable.", "judge": "WRONG", "gold_hit": "yes", "input_tokens": 10350}
+{"qid": "129d1232", "qtype": "multi-session", "tau": 0.0, "k": 10, "answer": "Not answerable.", "judge": "WRONG", "gold_hit": "yes", "input_tokens": 8448}
+{"qid": "80ec1f4f_abs", "qtype": "multi-session", "tau": 0.0, "k": 10, "answer": "Not answerable.", "judge": "WRONG", "gold_hit": "yes", "input_tokens": 7583}
+{"qid": "eeda8a6d", "qtype": "multi-session", "tau": 0.0, "k": 10, "answer": "Not answerable.", "judge": "WRONG", "gold_hit": "yes", "input_tokens": 9535}
+{"qid": "6ae235be", "qtype": "single-session-assistant", "tau": 0.0, "k": 10, "answer": "The Lake Charles Refinery uses atmospheric distillation, fluid catalytic cracking (FCC), alkylation, and hydrotreating.", "judge": "CORRECT", "gold_hit": "yes", "input_tokens": 7841}
+{"qid": "778164c6", "qtype": "single-session-assistant", "tau": 0.0, "k": 10, "answer": "Escovitch Fish", "judge": "WRONG", "gold_hit": "yes", "input_tokens": 7195}
+{"qid": "c7cf7dfd", "qtype": "single-session-assistant", "tau": 0.0, "k": 10, "answer": "Nostalgia", "judge": "CORRECT", "gold_hit": "yes", "input_tokens": 5941}
+{"qid": "eaca4986", "qtype": "single-session-assistant", "tau": 0.0, "k": 10, "answer": "C D E F G A B A G F E D C", "judge": "CORRECT", "gold_hit": "yes", "input_tokens": 7928}
+{"qid": "07b6f563", "qtype": "single-session-preference", "tau": 0.0, "k": 10, "answer": "Screen protectors, wallet cases, and wireless charging power banks.", "judge": "WRONG", "gold_hit": "yes", "input_tokens": 8340}
+{"qid": "195a1a1b", "qtype": "single-session-preference", "tau": 0.0, "k": 10, "answer": "Reading, meditation, deep breathing exercises, yoga or stretching, and listening to soothing music.", "judge": "WRONG", "gold_hit": "yes", "input_tokens": 10744}
+{"qid": "75832dbd", "qtype": "single-session-preference", "tau": 0.0, "k": 10, "answer": "Not answerable.", "judge": "WRONG", "gold_hit": "no", "input_tokens": 10583}
+{"qid": "95228167", "qtype": "single-session-preference", "tau": 0.0, "k": 10, "answer": "Based on the chat history, tips for trying out guitars include: try out both guitars before making a purchase to see which one feels and sounds more like \"home\" to you, and consider your playing style and musical preferences (e.g., a Stratocaster for clean, crisp rhythms and versatility, or a Les Paul for heavier music and a warmer, fuller tone with sustain). You could also consider a Les Paul with a coil-tap or coil-splitting feature for more tonal options, and experiment with different tone settings and playing styles.", "judge": "CORRECT", "gold_hit": "yes", "input_tokens": 9751}
+{"qid": "37d43f65", "qtype": "single-session-user", "tau": 0.0, "k": 10, "answer": "16GB", "judge": "CORRECT", "gold_hit": "yes", "input_tokens": 9894}
+{"qid": "75499fd8", "qtype": "single-session-user", "tau": 0.0, "k": 10, "answer": "Golden Retriever", "judge": "CORRECT", "gold_hit": "yes", "input_tokens": 9135}
+{"qid": "86b68151", "qtype": "single-session-user", "tau": 0.0, "k": 10, "answer": "IKEA", "judge": "CORRECT", "gold_hit": "yes", "input_tokens": 9648}
+{"qid": "caf9ead2", "qtype": "single-session-user", "tau": 0.0, "k": 10, "answer": "5 hours", "judge": "CORRECT", "gold_hit": "yes", "input_tokens": 9140}
+{"qid": "gpt4_4929293a", "qtype": "temporal-reasoning", "tau": 0.0, "k": 10, "answer": "Michael's engagement party happened first.", "judge": "CORRECT", "gold_hit": "yes", "input_tokens": 9902}
+{"qid": "gpt4_4ef30696", "qtype": "temporal-reasoning", "tau": 0.0, "k": 10, "answer": "1 day", "judge": "CORRECT", "gold_hit": "yes", "input_tokens": 8545}
+{"qid": "gpt4_76048e76", "qtype": "temporal-reasoning", "tau": 0.0, "k": 10, "answer": "The bike.", "judge": "CORRECT", "gold_hit": "yes", "input_tokens": 9148}
+{"qid": "gpt4_d31cdae3", "qtype": "temporal-reasoning", "tau": 0.0, "k": 10, "answer": "Not answerable.", "judge": "WRONG", "gold_hit": "yes", "input_tokens": 8345}

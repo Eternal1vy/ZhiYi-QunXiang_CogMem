@@ -1,0 +1,96 @@
+{
+  "m1_en_bare": {
+    "n": 60,
+    "correct": 36,
+    "acc": 0.6,
+    "ci": [
+      0.4737,
+      0.7143
+    ],
+    "tokens": 9677,
+    "gold_hit": 57,
+    "per_type": {
+      "knowledge-update": "9/10",
+      "multi-session": "4/10",
+      "single-session-assistant": "9/10",
+      "single-session-preference": "3/10",
+      "single-session-user": "9/10",
+      "temporal-reasoning": "2/10"
+    }
+  },
+  "m1_en_mr": {
+    "n": 60,
+    "correct": 34,
+    "acc": 0.5667,
+    "ci": [
+      0.441,
+      0.6843
+    ],
+    "tokens": 9681,
+    "gold_hit": 57,
+    "per_type": {
+      "knowledge-update": "9/10",
+      "multi-session": "2/10",
+      "single-session-assistant": "9/10",
+      "single-session-preference": "2/10",
+      "single-session-user": "9/10",
+      "temporal-reasoning": "3/10"
+    }
+  },
+  "old_m1_timefix": {
+    "n": 60,
+    "correct": 39,
+    "acc": 0.65,
+    "ci": [
+      0.5236,
+      0.7583
+    ],
+    "tokens": 9424,
+    "gold_hit": 58
+  },
+  "b2_k10": {
+    "n": 60,
+    "correct": 37,
+    "acc": 0.6167,
+    "tokens": 9247,
+    "gold_hit": 59
+  },
+  "paired": {
+    "en_bare_vs_en_mr": {
+      "both": 33,
+      "only_a": 3,
+      "only_b": 1,
+      "neither": 23,
+      "p": 0.625
+    },
+    "en_bare_vs_old": {
+      "both": 34,
+      "only_a": 2,
+      "only_b": 5,
+      "neither": 19,
+      "p": 0.4531
+    },
+    "en_bare_vs_b2": {
+      "both": 32,
+      "only_a": 4,
+      "only_b": 5,
+      "neither": 19,
+      "p": 1.0
+    },
+    "en_mr_vs_b2": {
+      "both": 31,
+      "only_a": 3,
+      "only_b": 6,
+      "neither": 20,
+      "p": 0.5078
+    }
+  },
+  "retrieval_diff_questions": 5,
+  "retrieval_diff_qids": [
+    "370a8ff4",
+    "58ef2f1c",
+    "a06e4cfe",
+    "afdc33df",
+    "d24813b1"
+  ]
+}

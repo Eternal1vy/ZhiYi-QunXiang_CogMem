@@ -19,7 +19,18 @@ __pycache__/
 *.py[cod]
 .venv/
 venv/
+*.egg-info/
 .pytest_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+
+# CogMem runtime outputs (local db / experiment panels)
+runs/cogmem.db
+runs/*.db
+runs/mvp/
+runs/kernel_causal/
+runs/experiments/
 
 # Local runtime artifacts (sandbox re-runs, job progress, LLM text layers)
 runs/sandbox/*

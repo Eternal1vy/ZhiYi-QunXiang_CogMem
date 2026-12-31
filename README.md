@@ -1,256 +1,131 @@
-# 智能手表隐私传闻 · 多智能体社会模拟沙盒（Smartwatch Society）
+# 知忆与群像 · CogMem 认知内核与 50 智能体社会模拟
 
-> 50 个有自己信念、情绪和行为的虚拟用户 · 5 类群体画像 · 3 家媒体 · 30 轮固定主循环
-> 一条「智能手表在监听用户」的传闻如何被**点燃、扩散、改变行为** —— 可回放、可观测到每个人、可改参数重跑，也可以换一个故事从头再来（内核与剧本已解耦）。
+> **个体认知记忆内核 × 50 智能体社会模拟 × Unity 观测台 × 外部基准评测**
+>
+> 知忆 / CogMem：三轨认知记忆内核（记忆痕迹 · 精度门控信念 · V-A-U 情绪）、Kernel 式插件开发、MR / SR / SI 三个插件、LongMemEval / CloneMem 外部评测。
+> 群像 / Smartwatch Society：50 个智能体 · 5 类群体 · 3 家媒体 · 8 个内置场景 · Unity 回放 / 观测 / 编辑 / 剧本 / 场景 / 导演六模式 · PHEME/RumourEval SDQC 对齐。
+
+**当前定位：机制平台 + 可复现实验 + 可解释可视化** —— 个体机制有所得也有边界，群像模型能做传播但外部效度仍有限。M1 与 B2 同档、尚未显著胜出；CloneMem 试点上 M1 暂时落后；三个插件只在合成 / 控制场景验证；PHEME 只做 SDQC 分布对齐，不是分类准确率。详见 [局限与未完成](#局限与未完成)。
 
 ![回放：第 1 镜 · 私下转述（DeepSeek 台词）](docs/screenshots/01_film_llm.png)
 
-**纯 Python 引擎（仅 numpy / pydantic / networkx 三个依赖）+ Unity 观测台（Windows 可执行程序，源码可重建）**。
-引擎负责「社会如何演化」；观测台把每一轮、每个人、每条消息摊开给你看 —— 可以像沙盒游戏一样改参数、加媒体发布或撤回干预、重跑一条新时间线并与基准做 A/B 对比，可以直接编辑剧本包并试跑，还可以把 50 个角色按身份放进会议室 / 办公室 / 街道 / 住宅逐轮演出，或用八幕「导演」模式看这件事具体怎么演变。
-
-- **8 个内置场景全部使用真实 DeepSeek 台词**（2026-12-31）：共 2,861 条模型台词 + 96 条剧本原文，0 条失败（见 [真实 LLM 台词](#真实-llm-台词2026-12-31)）
-- 换一个故事 → [新建一个剧本包](#新建一个剧本包)（完整参考：[docs/SCENARIO_PACK_GUIDE.md](docs/SCENARIO_PACK_GUIDE.md)）
-- 直接上手 → [快速开始](#快速开始)：下载 Release 的 `SmartwatchSociety-win64.zip`，双击 `启动.bat`
+仓库名沿用 `smartwatch-society`（最初为群像草案建仓），内容已扩充为**双主线 monorepo**：只有一份权威 `src/cogmem/`，同时服务知忆内核与群像社会层；群像长 README 迁到 [docs/social/README.md](docs/social/README.md)。
 
 ---
 
-## 这是什么
+## 当前状态（2026-12-31）
 
-一个**双层多智能体社会模拟器**，默认剧本是「智能手表隐私传闻」（claim：「智能手表在监听用户，健康数据可能泄露个人身份。」）。内核与剧情完全解耦，分三层：
-
-| 层 | 位置 | 是什么 |
-|---|---|---|
-| 引擎（内核） | `src/cogmem/social/` + `scripts/scenario_runner.py` | 通用推演：个体信念 / 信任 / 情绪更新、群体规范、媒体议程、选择性接触、行为开关。**不含任何剧情字面量** |
-| 剧本包 | `scenarios/packs/<pack_id>.json` + `scenarios/<script>.json` | 一个故事的「设定 + 事实脚本」：群体画像、媒体出口、行为规则、模板台词、事件流、可调参数、LLM prompt、界面标签。仓库自带两个包：`smartwatch_privacy`（默认，智能手表）和 `example_rumor`（最小示例，充电宝自燃传闻） |
-| 观测台 | `unity_viewer/`（C#） | 回放 / 观测 / 编辑（沙盒）/ 剧本 / 场景 / 导演六种模式 + 后台重跑；界面标签按场景 JSON 的 `meta` 显示（组名、出口、数据流、参数名） |
-
-默认剧本（`smartwatch_privacy` 包）的设定：
-
-| 层 | 内容 |
+| 线 | 状态 |
 |---|---|
-| 微观（每个 agent） | 一个认知内核：对传闻的信念 `belief`、对公司的信任 `trust`、情绪 `valence / arousal`、不确定感 `uncertainty`、行为 `behavior`（重度用户可以「关闭健康数据上传」）、记忆与检索 |
-| 群体（5 类画像） | **A 工程师** ×6（可信 .85 / 触达 .20 / 发言 .40）、**B 科技记者** ×6（.55 / .85 / .90）、**C 公司公关** ×4（.45 / .90 / .80）、**D 重度用户** ×28（.40 / .10 / .30，只有他们会关上传）、**E 行业分析师** ×6（.85 / .40 / .50） |
-| 宏观（社会结构） | 3 家媒体（科技日报 `tech_daily` / 公司公告 `company_blog` / 独立实验室 `independent_lab`）、组内与组间信任网络、群体规范、媒体议程、公开表达类型（SDQC：Support / Deny / Query / Comment）、私下转发、**选择性接触**（高信念者会跳过与自己立场相左的低立场消息）、**微观·宏观耦合**（情绪 / 不确定感 / 检索 priming 调制社会层更新） |
-| 场景脚本 | `scenarios/smartwatch_privacy.json` 的 13 个脚本化事件 e01–e13（工程师私下透露、科技日报爆料、用户晒关闭上传、分析师呼吁审计、公司澄清、平台下架……），按轮次与条件触发；「事实」固定，「反应」全部由模型算 |
-| 判定 | **T50 .6**：全体中 `belief ≥ 0.6` 的占比首次过半的轮次；有 T50 即「扩散级联（cascade）」。另记 T50 .4 / .5、终局均值、峰值、终局关闭上传人数、公开发言总数 |
-
-每轮固定主循环（顺序不变，随机只来自种子）：消息投递 → 场景事件 → 媒体重复 / 多来源报道 → 沙盒干预 → 群体规范 → 行为策略（是否关闭上传）→ 私下转发排队 → 公开表达 → 快照。
-台词文本（模板 / LLM）**不影响任何数值**，只决定「这个人此刻会怎么说话」。
-
----
-
-## 界面一览
-
-观测台是 Unity 2022.3 的 Windows 独立程序（源码可重建），**六种模式**：
-
-| | |
-|---|---|
-| ![回放](docs/screenshots/01_film_llm.png) **回放**：导演规则挑 13–20 个镜头，带台词气泡、证据行（`台词 模型 / 剧本原文`）、轮次时间轴 | ![观测台](docs/screenshots/02_observer.png) **观测**：任选一轮 × 任选一人 —— 50 人名册、Detail、本轮收到的消息与发出的消息 |
-| ![编辑](docs/screenshots/03_editor_compare.png) **编辑（沙盒）**：参数 + 消息时间表（发布 / 撤回干预）+ A/B 结果对比，「运行此配置」真实重跑 | ![编辑器时间表](docs/screenshots/04_editor_timetable.png) 编辑模式：相对基准的改动预览与 3 条干预（发布 2 / 撤回 1） |
-| ![场景回放 · 双源](docs/screenshots/05_scn_seq_k8.png) **回放 · `seq_k8`**（DeepSeek 台词）：首条私下转述，证据行 `台词 模型` | ![观测 · alt_k8](docs/screenshots/06_observer_alt_k8.png) **观测 · `alt_k8` R6**：右栏「本轮动态」逐条是模型台词 |
-| ![场景模式 · 住宅](docs/screenshots/07_stage_home.png) **场景**：四个有背景与道具的场馆，住宅电视屏显示「已关闭上传 / 仍开启上传」与行为 chip | ![场景模式 · 会议室](docs/screenshots/08_stage_meeting.png) **场景 · 会议室**：圆桌 + 公告板（公司公告），按身份落位 |
-| ![导演模式 · 第 2 幕](docs/screenshots/09_director_beat.png) **导演**：八幕固定桥段，金色阶段牌、打字机气泡、出口卡、五群体报告卡、导演台 | ![导演模式 · 第 3 幕](docs/screenshots/10_director_choice.png) **导演 · 第 3 幕「用户选择」**：关掉 / 继续用 / 转告他人 三选项，数据来自当轮 |
-
-**界面文案去代码化**：所有模式不显示内部 id —— 人物显示为「科技记者1号 / 重度用户21号」；类型 / 可见性 / 渠道 / 立场 / 行为 / 出口 / 事件 / 数据流显示中文名；台词来源标注为 `台词 模型 / 剧本原文 / 模板`；轮数写「第 r / N 轮」。**标签跟着场景走**：页签、顶部五格群体条、名册、行为 chip、出口名、数据流名、参数标签、导演台全部从场景 JSON 的 `meta`（`labels / outlets / streams / knobs / eventIds`）读取，新剧本包导出的场景显示它自己的名字。
-
-### 六种模式
-
-- **回放**：按导演规则从日志挑 13–20 个镜头（首条私下转述、首条媒体报道、首条转发、峰值轮、终局汇总……），带镜头内台词气泡、证据行（`依据 公开报道 · 台词 模型`）、轮次时间轴。
-- **观测**：任选一轮 × 任选一人。左栏 50 人群名册（组色、信念条、本轮发言人金边）；中栏 Detail（信念 %、态度、行为 chip、trust / valence / arousal / uncertainty / retrieval / memory、R1–R30 信念柱 + 0.6 参考线、最近公开发言）；右栏「本轮动态」（该 agent 本轮收到的前 5 条投递：谁 → 他、前后信念 Δ、原话；以及他本轮发出的消息）。
-- **编辑（沙盒）**：三栏工作台 —— **参数**（seed、轮数、公开发声率 / 同伴压力 / 微宏观耦合 / 选择性接触、种子组 / 人数 / 信念、科技日报重复轮数与可信度、多来源轮数与第二来源可信度、五组人数与初值、改动预览）、**消息时间表**（+ 发布·媒体 / + 发布·个体（公开或私密收件人）/ + 撤回）、**结果对比**（A 基准 / B 对照 双线图、终局 / 峰值 / T50 / 关闭上传 Δ、五组终局表）。「运行此配置」真实调用引擎重跑（约 1–3 分钟，横幅显示进度），完成后自动入页签并填入对比 B。
-- **剧本**（第 4 模式）：直接编辑剧本包本体 `scenarios/packs/<id>.json` + 事实脚本 —— 左栏选包 / 改标题 / 五组画像表（组名 · 人数 · 初值 · 触达 · 可信 · 发声）/ 出口表 / 模板台词；中栏事件卡（轮次 / 顺序 / ID、出口发布或个体消息、类型、SDQC、立场、可信度、正文，可增删事件）；右栏「另存为新包 / 保存」（写盘后自动 `--print-config` 体检）+ seed / rounds / 该包 knobs +「试跑」→ 后台 `sandbox_runner.py --base <packId>`。内置包只读。详见 [docs/SCENARIO_PACK_GUIDE.md](docs/SCENARIO_PACK_GUIDE.md) §5。
-- **场景**（第 5 模式）：按身份把人物放进四个有背景 + 道具的场馆逐轮演出 —— 公关 → 公司会议室，工程师 / 分析师 → 办公室，记者 → 街道，重度用户 → 住宅（角色缺省按组）。每轮消息按重要度排，排第一的场馆是焦点（可跟随或手动固定）；会议室公告板 / 办公室白板 / 街道大屏 / 住宅电视屏显示当轮对应内容；行为变为「已关闭上传」的人头顶弹绿 chip；每场馆第一条个人消息由发言人头顶点亮打字机气泡。
-- **导演**（第 6 模式）：和监修的 Storyboard 展示 demo 同一套视觉语言。八幕固定桥段全部从当前场景的 `events / messages / rounds` 里挑（不是写死的台词）：`01 引子` 第一条出口消息 → `02 发酵` 传播最广的私下转述 → `03 用户选择`「关掉，还是继续用？」→ `04 应对 · 追问` → `05 应对 · 回应` → `06 应对 · 核查` → `07 扩散` 全体信念首次跨过 0.6 的那一轮 → `08 余波` 终局。第 3 幕三选项（`已关闭上传` / `仍开启上传` / `转告他人`）数字来自数据，`W/S` 切换。
-- **重跑（F5） / 刷新（F2）**：把当前场景在 seed+1 上后台重跑（剧本模式下 F5 = 试跑此剧本包），进度横幅推进，完成后自动切到新页签；F2 刷新沙盒页签（重新读取 `runs/sandbox/scenario_*.json`）。
-
-### 内置 8 个场景（键 1–8）
-
-| # | id | 页签 | 配置（seed 0，30 轮，50 人） | 20-seed 结果 |
-|---:|---|---|---|---|
-| 1 | `seed_b6` | 6名记者·全扩散 | B 组 6 人 @ 0.85（demo treatment），409 条 DeepSeek 台词 + 5 条剧本原文 | 5/5 · .771 · T50 均值 ~10 · 20-seed 20/20 .749 |
-| 2 | `seq_k1` | 单次·不扩散 | e03 只在 R1 发布 | 0/5 · .008 |
-| 3 | `seq_k8` | 8轮·约半数扩散 | e03 重复 R1–R8 | 9/20 · .499 · T50 8.33 |
-| 4 | `seq_k10` | 10轮·近乎全扩散 | e03 重复 R1–R10 | 19/20 · .645 · T50 8.89 |
-| 5 | `seq_k20` | 20轮·全部扩散 | e03 重复 R1–R20 | 20/20 · .776 · T50 8.95 |
-| 6 | `seq_cred90_k8` | 8轮·高可信全扩散 | e03（cred .90）重复 R1–R8 | 20/20 · .719 · T50 5.25 |
-| 7 | `alt_k8` | 双源·复核全扩散 | 奇轮 e03 + 偶轮 independent_lab（.90） | 20/20 · .678 · T50 6.30 |
-| 8 | `samecred_k8` | 双源·同可信半数扩散 | 同上，第二来源 cred .55 | 11/20 · .553 · T50 9.27 |
-
-### 按键
-
-```text
-1–9 / 点击页签      切换场景（回放从头开始；观测 / 场景回到 R1；导演回第 1 幕；每个场景各自保留编辑草稿）
-Tab                 切换 回放 → 观测 → 编辑 → 剧本 → 场景 → 导演（或点顶部按钮；Shift+Tab 反向）
-F5 / 重跑           回放 / 观测 / 编辑 / 场景 / 导演：后台重跑当前场景 seed+1；剧本：试跑当前剧本包（约 1–3 分钟，可继续看别的页签）
-F2                  刷新沙盒页签（读取 runs/sandbox/scenario_*.json，如刚跑过 LLM 台词脚本 / 剧本试跑）
-回放:  空格 暂停 · R 重播 · ←/→ 上一镜 / 下一镜 · 点击时间轴刻度跳到该轮镜头
-观测:  ←/→ 翻轮 · 点击刻度 · 空格 自动步进 1.6 s/轮 · W/S 或 ↑/↓ 换人 · 点击名册格 · 点击收到消息行选发送者
-编辑:  「运行此配置」用当前草稿重跑；「恢复原配置」清空草稿
-剧本:  左栏改组 / 出口 / 模板；中栏「+ 事件」/ 点卡片改事件 /「删除此事件」；右栏「另存为新包」后「保存」「试跑」（内置包只读）
-场景:  ←/→ 换轮（停播）· 空格 自动逐轮 3.8 s/轮 · W/S 或 ↑/↓ 换场馆 · 点击场馆卡 / 消息行 / 底部刻度 / 「跟随焦点」芯片 · R 重置
-导演:  空格 自动逐幕 6.5 s/幕 · ←/→ 上一幕 / 下一幕 · W/S 或 ↑/↓ 换选项（第 3 幕）· R 回第一幕 · 点击幕芯片 / 选项 / 候选消息行
-R                    观测 / 场景 / 导演回到开头（回放：重播）
-Esc                  退出
-```
-
-播放器细节、场景 JSON 结构、验证夹具（`--capture` / `--editor-smoke` / `--voice-smoke` / `--pack-smoke` / `--stage-smoke` / `--director-smoke`）见 [unity_viewer/README.md](unity_viewer/README.md)；实现与验证记录见 [docs/SCENARIO_CONSOLE.md](docs/SCENARIO_CONSOLE.md)。
-
----
-
-## 真实 LLM 台词（2026-12-31）
-
-**全部 8 个内置场景的目标消息都是真实模型写的**：`deepseek-chat`，prompt v2.1（`system_sha256 aad6d123dc22468d`），temperature 0.9，max_tokens 80，8 并发，`--retries 2`。其中 `seed_b6` 的 409 条于 2026-12-26 生成（冻结层 `runs/social_eval/llm_voice_text.json`），其余 7 个场景 2,452 条于 2026-12-31 生成并**原位应用**到库场景（层文件 `runs/sandbox/voice_<scenarioId>.json` 随仓库附带）：
-
-| 场景 | 页签 | 消息 | 模型台词 | 剧本原文 | 去重（场景内） | 首稿重写 |
-|---|---|---:|---:|---:|---:|---:|
-| `seed_b6` | 6名记者·全扩散 | 414 | 409 | 5 | 399 | 14 |
-| `seq_k1` | 单次·不扩散 | 171 | 166 | 5 | 162 | 9 |
-| `seq_k8` | 8轮·约半数扩散 | 387 | 375 | 12 | 369 | 24 |
-| `seq_k10` | 10轮·近乎全扩散 | 399 | 385 | 14 | 372 | 21 |
-| `seq_k20` | 20轮·全部扩散 | 399 | 375 | 24 | 366 | 16 |
-| `seq_cred90_k8` | 8轮·高可信全扩散 | 410 | 398 | 12 | 395 | 15 |
-| `alt_k8` | 双源·复核全扩散 | 389 | 377 | 12 | 368 | 18 |
-| `samecred_k8` | 双源·同可信半数扩散 | 388 | 376 | 12 | 361 | 19 |
-| **合计** | 8 场景 | **2,957** | **2,861** | **96** | **2,792** | **136** |
-
-- **0 条失败**：7 个新场景 2,452/2,452 通过 lint；122 条首稿被 lint 打回后按错误反馈重写（117 条第二次通过，5 条第三次通过），全部保留错误最少的一稿。
-- 单条 15–33 字符（含标点），CJK ≤ 28 字。
-- 每条目标消息保留模板原句 `template_text`，只改 `text` 与 `text_source = "llm"`；非目标消息（媒体、事件发布、干预原文）标 `text_source = "scenario"`。**`events / shots / rounds` 与改写前逐字节一致**（脚本 `verify_applied` 自检 + 与 git HEAD 全量比对：7/7 场景 events、rounds 相同，messages 唯一改动键是目标消息的 `text / text_source`）。
-- 场景 `meta.textLayer` 记录来源层、prompt 版本、模型、温度、条数；`meta.textNote` =「台词：模型按人物设定与当轮状态撰写（N 条）+ 剧本原文（M 条）」，显示在观测台底栏与证据行（`台词 模型`）。
-- **台词不影响任何数值**：机制、轨迹、实验数字与模板版完全一致，只决定「这个人此刻会怎么说话」。
-
-同一句话在不同场景里由模型按当轮状态写出不同说法（模板 → 模型）：
-
-| 位置 | 模板台词 | DeepSeek 台词 |
-|---|---|---|
-| `seq_k8` R1 · 工程师1号 · 私下转述 | 我们确实上传了传感器数据，但应该是匿名化的；我不能保证绝对没有可识别信息。 | 你留意下，别急着信，链路层面哪来的监听？ |
-| `alt_k8` R1 · 工程师1号 · 私下转述 | 同上 | 跟你说个事，手表监听这传闻，我听了心里有点发毛。 |
-| `seq_k8` R2 · 科技记者1号 · 公开评论 | 我还在观察。 | 传闻热度不低，我这边在等官方回应和同行的爆料。 |
-| `seq_k1` R3 · 工程师2号 · 公开否认 | 我认为这不是真的。 | 协议里写的是匿名化上传，链路走不到监听那一步。 |
-| `seq_k8` R6 · 科技记者3号 · 公开支持 | 我也倾向于相信这个说法。 | 我信这风声，公司没给过实锤回应，网友们别大意。 |
-| `seq_cred90_k8` R4 · 科技记者1号 · 公开支持 | 同上 | 风声已经起了，这爆料我信，网友们别太放心。 |
-
-### 台词是怎么来的
-
-`scripts/llm_voice.py`（默认包 prompt v2.1；其他剧本包用自己的 `voice` 段，如示例包 `v2.1-example`）：
-
-- SYSTEM：群体口吻第一；SDQC 类型红线（Support 必须站「信」、Deny 必须站「不信」、Query 必须追问、Comment 绝不判真假）；状态与行为一致（没关上传的人不能说「我已经关了」）；不复述原句；≤ 28 汉字；只输出一句台词。
-- user prompt：【传闻】【语境事实】【第 r 轮 / 共 30 轮】【你的群体】【你是谁】【你此刻的状态 0–1】【你最近看到的消息（最近 3 条）】【你此刻要做的：公开发帖 / 私下转述 + 类型】。
-- 输出过 `lint_line`（多句、结论词误用、问号、照抄模板、超长、角色口吻……），不过则把错误反馈进 `【重写】` 重试，保留错误最少的一稿。
-- 台词层（`meta + texts`，按消息 id）即缓存：prompt 摘要 + 模型 + 温度 + lint 全一致才复用；seed / 参数 / 干预 / 状态任一变化自动重生成。
-
-```bash
-# 1) 预览 prompt（无需 key、不调接口、不写盘）
-PYTHONPATH=src python scripts/realize_scenario_voice.py unity_viewer/Assets/StreamingAssets/scenarios/scenario_seq_k8.json --preview 6
-
-# 2) 真实样例：只生成前 8 条，打印 模板→模型 对照，不写任何文件（先审后批量）
-COGMEM_LLM_API_KEY=... python scripts/realize_scenario_voice.py runs/sandbox/scenario_<id>.json --limit 8
-
-# 3) 批量 + 原位应用沙盒场景（之后观测台按 F2）
-COGMEM_LLM_API_KEY=... python scripts/realize_scenario_voice.py runs/sandbox/scenario_<id>.json
-
-# 4) 库场景：显式允许原位改写（--apply-library，events / shots / rounds 自检未变）
-COGMEM_LLM_API_KEY=... python scripts/realize_scenario_voice.py \
-    unity_viewer/Assets/StreamingAssets/scenarios/scenario_seq_k8.json --apply-library
-
-# 5) 或者不改库 JSON，另存为带 LLM 台词的新沙盒场景
-COGMEM_LLM_API_KEY=... python scripts/realize_scenario_voice.py \
-    unity_viewer/Assets/StreamingAssets/scenarios/scenario_seq_k8.json \
-    --out-scenario runs/sandbox/scenario_seq_k8_voice.json
-```
-
-Key 只从环境变量 `COGMEM_LLM_API_KEY` 读取，不落盘；未设 key 时只允许 `--preview`；`--layer` 禁止指向冻结层 `runs/social_eval/llm_voice_text.json`。调用真实接口需要 `pip install httpx`。沙盒重跑出的新场景默认是模板台词（`台词 模板`），跑一遍脚本即可换成模型台词。
+| **群像引擎** | `src/cogmem/social/` + `scripts/scenario_runner.py`：50 agents / 5 组 / 3 出口 / 30 轮固定主循环；与剧情完全解耦（剧本包 `scenarios/packs/*.json` + 事实脚本 `scenarios/*.json`；内置 `smartwatch_privacy` 与最小示例 `example_rumor`） |
+| **群像台词** | 8 个内置场景全部真实 DeepSeek 台词：**2,861 条模型台词 + 96 条剧本原文，0 失败**（2026-12-31）。台词只接管离线文本层，不改变任何数值（`events / shots / rounds` 与模板版逐字节一致） |
+| **Unity 观测台** | 六模式：回放 / 观测 / 编辑（沙盒 A/B）/ 剧本 / 场景 / 导演；后台重跑 + F2 刷新；`--capture` 43 帧与 6 个 smoke 夹具为验收手段。Windows 包 `dist/SmartwatchSociety-win64.zip`（**需手动上传 GitHub Releases**，`dist/` 不入 git） |
+| **群像实验** | 修复 seed 转发 bug（2026-12-27）后的真 seeds 汇总在 `runs/social_eval/*.json`；PHEME/RumourEval 50-agent 对齐在 `runs/social_eval/pheme_alignment_demo50.json` |
+| **知忆内核** | `src/cogmem/`：core / kernel / memory / retrieval / affect / agent / schema（Kernel 主循环 + 6 个 stage hook + `plugin_state` + registry + snapshot/restore）+ `corpus/` + `experiments/`；`configs/default.toml`；`python -m cogmem doctor / demo / exp` |
+| **知忆插件** | 三个核心插件 `plugins/{motivated_reasoning,suppression_rebound,social_influence}/`（代码 + README + 测试 + 结果）；`plugin_template/`；`experimental/cross_session_reasoning/`（非核心） |
+| **知忆评测** | LongMemEval-s 60 与 CloneMem 100k 186 题（试点）结果、逐条件 JSONL、审计报告与脚本归档在 [`eval/cogmem/`](eval/cogmem/README.md)；权威总表 [MASTER_RESULTS.md](eval/cogmem/MASTER_RESULTS.md) |
+| **测试** | `tests/` 23 个文件（116 个 unittest）+ `plugins/` 50 项，`pytest` 共 166 项通过；CI `.github/workflows/ci.yml`（Python 3.11） |
 
 ---
 
 ## 快速开始
 
-引擎需要 **Python ≥ 3.11**（`pip install -r requirements.txt`：`numpy / pydantic / networkx` 三个依赖；只有调用真实 LLM 接口时另需 `httpx`）。观测台是 **Unity 2022.3** 的 Windows 独立程序。
-
-### 方式 A：直接运行（Windows，推荐）
-
-1. 到本仓库 **Releases** 下载 `SmartwatchSociety-win64.zip` 并解压（压缩包内含 `启动.bat`，并附带源码与引擎，可在解压目录里直接重跑）；
-2. 双击 `启动.bat`（或 `unity_viewer\Build\SmartwatchLogDriven.exe`）；
-3. 浏览 8 个内置场景、回放、观测、编辑参数、A/B 对比、剧本包编辑、场景演出、导演八幕 —— 这些不需要 Python；
-4. 只有点「重跑」「运行此配置」「另存为新包（体检）」「试跑」时才调用本地 Python 引擎（需要 `python` 在 PATH 中，≥ 3.11，且已 `pip install -r requirements.txt`）。
-
-### 方式 B：从源码构建观测台
-
-用 **Unity 2022.3**（本项目用 2022.3.62f3c1 构建）打开 `unity_viewer/`，菜单 `Tools → Smartwatch Demo → Build Log-Driven Player`，或命令行：
+引擎需要 **Python ≥ 3.11**，运行时只依赖三个包（`pip install -r requirements.txt`：`numpy / pydantic / networkx`；跑测试另需 `pytest`；只有重新生成真实 LLM 台词时才需要 `httpx` 与 `COGMEM_LLM_API_KEY`）。
 
 ```bash
-Unity -batchmode -quit -projectPath unity_viewer -executeMethod LogDrivenBuild.BuildPlayer -logFile unity_viewer/build.log
-# 产物：unity_viewer/Build/SmartwatchLogDriven.exe（+ SmartwatchLogDriven_Data/）
-```
+pip install -r requirements.txt pytest
 
-把生成的 exe 留在 `unity_viewer/Build/` 下时，播放器会从 `Application.dataPath` 上溯找到仓库根（`scripts/sandbox_runner.py`），「重跑 / 运行此配置」直接可用。构建后记得把 `unity_viewer/Assets/StreamingAssets/scenarios/*.json` 复制到 `Build/SmartwatchLogDriven_Data/StreamingAssets/scenarios/`（Unity 的 `StreamingAssets` 在构建时自动打包，重新构建即最新）。
+# 测试：知忆内核 + 插件 + 群像社会层
+PYTHONPATH=src python -m pytest -q
+PYTHONPATH=src python -m unittest discover -s tests -q   # 不用 pytest 时的等价入口（116 项）
 
-### 方式 C：命令行跑引擎（任何系统）
+# 知忆内核自检 / 最小演示
+PYTHONPATH=src python -m cogmem doctor
+PYTHONPATH=src python -m cogmem demo
+PYTHONPATH=src python -m cogmem exp --help            # 内部机制实验列表
 
-```bash
-pip install -r requirements.txt          # 一次即可：numpy / pydantic / networkx
-# Linux / macOS / Git Bash
+# 群像：沙盒 runner 冒烟（只打印配置，不跑模拟）
 PYTHONPATH=src python scripts/sandbox_runner.py --base seq_k8 --print-config
-PYTHONPATH=src python scripts/sandbox_runner.py --base seq_k8 --set media_repetition=12 \
-    --set groups.D.count=20 --set groups.D.initial_belief=0.35
-# → 写 runs/sandbox/scenario_custom_seq_k8_s12.json（同观测台场景格式），观测台按 F2 即可看到新页签
 
-# 新剧本包（未注册也可以直接跑，--base 写 pack_id；详见 docs/SCENARIO_PACK_GUIDE.md §4.3）
+# 群像：一次真实重跑（默认 30 轮 × 50 人，约 2–3 分钟）→ runs/sandbox/scenario_custom_seq_k8_s12.json
+PYTHONPATH=src python scripts/sandbox_runner.py --base seq_k8 \
+    --set media_repetition=12 --set groups.D.count=20 --set groups.D.initial_belief=0.35
+
+# 最小示例剧本包（未注册的 example_rumor：12 轮约 20 秒）
 PYTHONPATH=src python scripts/sandbox_runner.py --base example_rumor --print-config
 PYTHONPATH=src python scripts/sandbox_runner.py --base example_rumor \
     --set rounds=12 --set news_repeat=6 --set second_source_rounds=6 --set seed=1 --id example_rumor_s1
-
-# 干预示例：R6 让公司公关 C-1 公开辟谣（cred .95）+ R9 撤回 e03 报道流
-PYTHONPATH=src python scripts/sandbox_runner.py --base seq_k8 \
-    --intervention '{"action":"publish","round":6,"via":"agent","sender":"C-1","visibility":"public","text":"公司正式声明：没有监听，上传的是匿名化数据。","stance":0.0,"credibility":0.95,"kind":"debunk","sdqc":"Deny"}' \
-    --intervention '{"action":"retract","round":9,"target":"e03_media_story"}'
 ```
 
-```powershell
-# Windows PowerShell
-$env:PYTHONPATH = "src"
-python scripts\sandbox_runner.py --base seq_k8 --print-config
-```
+Windows PowerShell 把 `PYTHONPATH=src` 写成 `$env:PYTHONPATH = "src"`。也可以 `pip install -e .` 安装 `cogmem` 包。
 
-单次 30 轮 50 人引擎运行约 2–3 分钟（本机 22 核单线程实测 ~140–190 s）。`scripts/sandbox_runner.py --help` 列出全部参数与干预格式；`--progress-file` 可给外部 UI 轮询进度。
-
-### 复现 20-seed 实验（可选，耗时较长）
+**观测台（Windows）**：到 Releases 下载 `SmartwatchSociety-win64.zip` 解压后双击 `启动.bat`（浏览 8 个场景、六种模式、回放 / 观测不需要 Python；只有「重跑 / 运行此配置 / 试跑」才调用本地 Python 引擎）。从源码构建（Unity 2022.3.62f3c1）：
 
 ```bash
-PYTHONPATH=src python scripts/run_event_sequence_ignition.py --arms seq_k8 --seeds 0-19 --workers 8     # → runs/social_eval/event_sequence_ignition.json
-PYTHONPATH=src python scripts/run_multisource_sequence.py --arms alt_k8 samecred_k8 --workers 8           # → multisource_sequence.json
-PYTHONPATH=src python scripts/run_coupling_selective.py --workers 8                                       # → coupling_selective.json（4 格 × 20 seeds）
-PYTHONPATH=src python scripts/run_external_ignition.py                                                    # → external_ignition.json
+Unity -batchmode -quit -projectPath unity_viewer -executeMethod LogDrivenBuild.BuildPlayer -logFile unity_viewer/build.log
+# 产物：unity_viewer/Build/SmartwatchLogDriven.exe；验收夹具见 unity_viewer/README.md
 ```
+
+> `runs/cogmem.db`、`runs/sandbox/*`（除随仓库的示例与台词层）等是本地产物，已被 `.gitignore` 忽略。
 
 ---
 
-## 实验结论（真 seeds 实验，数据在 `runs/social_eval/*.json`）
+## 群像 / Smartwatch Society
 
-**① 点火剂量：同一篇报道 e03 连续发 k 轮**（无种子，20 seeds；k1–k4 为 5 seeds）
+> 完整说明（三层架构、50 人大纲、六模式细节、8 场景页签、按键、台词生成、剧本包新建六步、全部实验口径）见 **[docs/social/README.md](docs/social/README.md)**；本仓库另有 [SCENARIO_PACK_GUIDE.md](docs/SCENARIO_PACK_GUIDE.md)（新建剧本包）、[SCENARIO_CONSOLE.md](docs/SCENARIO_CONSOLE.md)（观测台实现与验证）、[MULTIAGENT_SOCIETY_SUMMARY.md](docs/MULTIAGENT_SOCIETY_SUMMARY.md)（总汇总）。
 
-| 场景 | 20-seed 扩散率 | 终局均值 | T50 .6 | 终局关闭上传 |
-|---|---|---|---|---|
-| `seq_k1` 只发 1 轮 | 0/5 | .008 | — | 4.8 / 50 |
-| `seq_k4` 发 4 轮 | 0/5 | .036 | — | 22.0 / 50 |
-| `seq_k6` 发 6 轮 | 0/20 | .326（双峰） | — | 27.9 / 50 |
-| `seq_k8` 发 8 轮 | **9/20（45%）** | .499 | 8.33 | 28.0 / 50 |
-| `seq_k10` 发 10 轮 | **19/20（95%）** | .645 | 8.89 | 28.0 / 50 |
-| `seq_k20` 发 20 轮 | **20/20（100%）** | .776 | 8.95 | 28.0 / 50 |
-| `seed_b6` B 组 6 人种子 @.85（demo 对照） | 5/5（20-seed 2×2 同格 20/20） | .771（20-seed .749） | —（9.45） | 28.0 / 50 |
+### 是什么
 
-→ 传闻**不是一次就信**：同一故事重复到临界轮数才跨越群体阈值，过线后 T50 稳定在 8–9 轮；不点火时社会几乎无感（k1 终局 .008、只 4.8 人关上传）。
+默认剧本是「智能手表隐私传闻」（claim：「智能手表在监听用户，健康数据可能泄露个人身份。」）。引擎与剧情完全解耦，分三层：
 
-**② 可信度与第二来源**（20 seeds）
+| 层 | 位置 | 内容 |
+|---|---|---|
+| 引擎 | `src/cogmem/social/` + `scripts/scenario_runner.py` | 通用推演：个体信念 / 信任 / 情绪更新、群体规范、媒体议程、选择性接触、行为开关，**不含任何剧情字面量** |
+| 剧本包 + 事实脚本 | `scenarios/packs/<pack_id>.json` + `scenarios/<script>.json` | 一个故事的设定 + 固定事件流；内置 `smartwatch_privacy` 与示例 `example_rumor` |
+| 观测台 | `unity_viewer/`（C#，Unity 2022.3） | 回放 / 观测 / 编辑（沙盒）/ 剧本 / 场景 / 导演六模式 + 后台重跑 |
 
-| 场景 | 扩散率 | 终局 | T50 | 读法 |
-|---|---|---|---|---|
-| `seq_k8`（e03 cred .55） | 9/20 | .499 | 8.33 | 单一来源、中等可信 |
-| `seq_cred90_k8`（e03 cred .90） | **20/20** | .719 | **5.25** | 同剂量、可信度更高 → 更早更快 |
-| `alt_k8`（第二来源 independent_lab .90） | **20/20** | .678 | 6.30 | 交替报道 |
-| `samecred_k8`（第二来源 .55） | 11/20 | .553 | 9.27 | 第二来源同可信 ≈ 单来源 |
+- **50 agents / 5 groups**：A 工程师 ×6（可信 .85 / 触达 .20 / 发言 .40）、B 科技记者 ×6（.55 / .85 / .90）、C 公司公关 ×4（.45 / .90 / .80）、D 重度用户 ×28（.40 / .10 / .30，只有他们会「关闭健康数据上传」）、E 行业分析师 ×6（.85 / .40 / .50）。
+- **3 家媒体出口**：科技日报 `tech_daily` / 公司公告 `company_blog` / 独立实验室 `independent_lab`；组内 / 组间信任网络、群体规范、媒体议程、公开表达类型（SDQC：Support / Deny / Query / Comment）、私下转发、**选择性接触**与**微观·宏观耦合**。
+- **固定主循环**（每轮顺序不变，随机只来自种子）：消息投递 → 场景事件 → 媒体重复 / 多来源报道 → 沙盒干预 → 群体规范 → 行为策略 → 私下转发排队 → 公开表达 → 快照。**台词文本不影响任何数值。**
+- **判定**：T50 .6 = 全体中 `belief ≥ 0.6` 的占比首次过半的轮次；有 T50 即「扩散级联」。
 
-→ 多来源的优势**等于可信度剂量效应**（.90 的第二来源把 k8 拉到 20/20；换成 .55 就回到 ≈ 单来源），「多了一个来源」本身没有可分辨作用。
+### 六种 Unity 模式
+
+**回放**（导演规则挑 13–20 个镜头）· **观测**（任选一轮 × 任选一人：50 人名册 / Detail / 本轮动态）· **编辑（沙盒）**（参数 + 消息时间表发布 / 撤回干预 + A/B 结果对比，「运行此配置」真实重跑）· **剧本**（编辑剧本包本体 + 事实脚本，另存为新包前自动 `--print-config` 体检，试跑）· **场景**（四场馆按身份演出：会议室 / 办公室 / 街道 / 住宅）· **导演**（八幕固定桥段，第 3 幕三选项数据驱动）。界面文案去代码化、标签跟着场景 JSON 的 `meta` 走。截图见 [docs/screenshots/](docs/screenshots/)；按键、场景 JSON 结构与夹具见 [unity_viewer/README.md](unity_viewer/README.md)。
+
+### 8 个内置场景（键 1–8；全部真实 DeepSeek 台词）
+
+| # | id | 页签 | 配置（seed 0，30 轮，50 人） | 20-seed 结果 |
+|---:|---|---|---|---|
+| 1 | `seed_b6` | 6名记者·全扩散 | B 组 6 人 @ 0.85（demo treatment），409 条模型台词 + 5 条原文 | 5/5 · .771 · 20-seed 20/20 · .749 |
+| 2 | `seq_k1` | 单次·不扩散 | e03 只在 R1 发布 | 0/5 · .008 |
+| 3 | `seq_k8` | 8轮·约半数扩散 | e03 重复 R1–R8 | 9/20 · .499 · T50 8.33 |
+| 4 | `seq_k10` | 10轮·近乎全扩散 | e03 重复 R1–R10 | 19/20 · .645 · T50 8.89 |
+| 5 | `seq_k20` | 20轮·全部扩散 | e03 重复 R1–R20 | 20/20 · .776 · T50 8.95 |
+| 6 | `seq_cred90_k8` | 8轮·高可信全扩散 | e03（cred .90）重复 R1–R8 | 20/20 · .719 · T50 5.25 |
+| 7 | `alt_k8` | 双源·复核全扩散 | 奇轮 e03 + 偶轮 `independent_lab`（.90） | 20/20 · .678 · T50 6.30 |
+| 8 | `samecred_k8` | 双源·同可信半数扩散 | 同上，第二来源 cred .55 | 11/20 · .553 · T50 9.27 |
+
+### 真实 DeepSeek 台词（只接管离线文本层）
+
+`scripts/realize_scenario_voice.py` 给任意场景生成台词文本层：prompt v2.1（`system_sha256 aad6d123dc22468d`），只改目标消息的 `text` / `text_source = "llm"`；**机制、轨迹、实验数字与模板版完全一致**。`seed_b6` 的 409 条在冻结层 `runs/social_eval/llm_voice_text.json`，其余 7 个场景 2,452 条原位应用到库场景，层文件 `runs/sandbox/voice_<scenarioId>.json` 随仓库附带。沙盒重跑出的新场景默认是模板台词，跑一遍脚本（需 `httpx` 与 `COGMEM_LLM_API_KEY`，key 只从环境变量读取）即可换成模型台词。
+
+### 群像实验（真 seeds；`runs/social_eval/*.json`）
+
+**① 点火剂量**（同一篇报道 e03 连续发 k 轮；20 seeds，k1–k4 为 5 seeds）
+
+| 场景 | 扩散率 | 终局信念 | T50 .6 |
+|---|---|---:|---:|
+| `seq_k1` | 0/5 | .008 | — |
+| `seq_k6` | 0/20 | .326（双峰） | — |
+| `seq_k8` | 9/20 | .499 | 8.33 |
+| `seq_k10` | 19/20 | .645 | 8.89 |
+| `seq_k20` | 20/20 | .776 | 8.95 |
+
+→ 传闻不是一次就信：同一故事重复到临界轮数才跨越群体阈值，过线后 T50 稳定在 8–9 轮。
+
+**② 可信度与第二来源**（20 seeds）：`seq_k8` 9/20 .499 → `seq_cred90_k8`（e03 cred .90）**20/20** .719 T50 5.25 → `alt_k8` 20/20 .678 T50 6.30 → `samecred_k8`（第二来源 .55）11/20 .553 T50 9.27。
+→ 多来源的优势**等于可信度剂量效应**（.90 的第二来源把 k8 拉到 20/20，换成 .55 就回到 ≈ 单来源）。
 
 **③ 机制 2×2：选择性接触 × 微观·宏观耦合**（B×6 种子，20 seeds / 格）
 
@@ -259,28 +134,128 @@ PYTHONPATH=src python scripts/run_external_ignition.py                          
 | **coupling 0** | 5/20（25%）· .293 | **20/20** · .775 |
 | **coupling 1** | 4/20（20%）· .126 | **20/20** · .749 |
 
-→ **选择性接触是主因**（开 → 40/40 扩散；关 → 9/40 = 22.5%），微宏观耦合是二阶效应（关掉 selective 时 coupling 反而略降）。
+→ 选择性接触是主因（开 → 40/40；关 → 9/40 = 22.5%），耦合是二阶效应。
 
-**④ 单次外部事件点不着火**（5 seeds）：高可信媒体 / 低可信传言 / 公司 consent 警告 → 全部 0/5（终局 .012–.027）。
+**④ 单次外部事件**（5 seeds）：高可信媒体 / 低可信传言 / 公司 consent 警告 → 全部 0/5（终局 .012–.027）。
 
-> 口径与局限（详见 [docs/MULTIAGENT_SOCIETY_SUMMARY.md](docs/MULTIAGENT_SOCIETY_SUMMARY.md)、[docs/SEED_BUG_NOTE.md](docs/SEED_BUG_NOTE.md)）：参数多为合成 / 代理校准，外部效度有限；`runs/social_eval/` 早期部分实验为修复 seed 转发 bug 前的伪 seed，只认修复后（seeds 0–19）的数字；LLM 只接管了离线台词层，未接管主循环。
+> 口径：以上均为修复 seed 转发 bug（2026-12-27，见 [docs/SEED_BUG_NOTE.md](docs/SEED_BUG_NOTE.md)）后的结果；早期伪 seed 实验（`b_dose`、`ablation_50` 等）未纳入仓库、不作结论。参数多为合成 / 代理校准，外部效度有限。PHEME 对齐见[外部评测结果](#外部评测结果)。
 
 ---
 
-## 新建一个剧本包
+## 知忆 / CogMem
 
-引擎只负责「社会如何演化」，不认任何具体故事。换一个故事只需要两份 JSON：**剧本包** `scenarios/packs/<pack_id>.json`（设定：群体画像、出口、行为规则、模板台词、事件流、knobs、点火预设、LLM prompt、界面标签）和**事实脚本** `scenarios/<script>.json`（传闻原文、真相、按轮次发生的事件）。包里不写「谁会信、谁会转发、结局如何」—— 这些由内核 × 包参数 × 种子算出来。仓库附带现成模板 **`example_rumor`**（「充电宝充电时自燃」传闻：5 组、3 事件、4 个 knob、完整 LLM 台词设定）。
+> 文档索引：[docs/cogmem/README.md](docs/cogmem/README.md)；结果总表：[eval/cogmem/MASTER_RESULTS.md](eval/cogmem/MASTER_RESULTS.md)；插件：[plugins/README.md](plugins/README.md)。
 
-六步：
+### 三轨内核（`src/cogmem/`）
 
-1. **写事实脚本** `scenarios/<name>.json`：`claim_id / claim_text / truth` + 3–5 个事件，每个事件 `conditions` 带 `"none"`。
-2. **复制一个包改名**：`example_rumor.json`（最小）或 `smartwatch_privacy.json`（字段最全）→ `scenarios/packs/<pack_id>.json`，改组 / 出口 / 行为 / 模板台词 / streams / knobs / labels / voice。
-3. **命令行试跑**（不用注册）：`sandbox_runner.py --base <pack_id> --set … → runs/sandbox/scenario_<id>.json`（实测 `example_rumor` 12 轮约 21 秒）。
-4. **放进观测台**：按 F2 出现页签，回放 / 观测 / 重跑都能看，界面显示新包自己的名字；也可以直接在第 4 模式「剧本」里改包并保存（会先 `--print-config` 体检）。
-5. **（可选）配 LLM 台词**：`realize_scenario_voice.py runs/sandbox/scenario_<id>.json --preview 2` 然后批量（prompt 按场景 `meta.packId` 取包里的 `voice` 段）。
-6. **（可选）进内置 8 页签**：在 `scripts/export_scenarios.py` 的 `SCENARIOS` 加一条并重新导出。
+| 层 | 模块 | 讲什么 |
+|---|---|---|
+| 轨道 A · 慢 / 离散 | `memory/` | 记忆痕迹幂律衰减，被提取 / 反思脉冲重新激活；峰终编码；`SQLiteStore` |
+| 轨道 B · 更慢 / 参数化 | `schema/` | 信念是精度门控的贝叶斯式更新（五维信念图式、冲突敏化、consolidation） |
+| 轨道 S · 连续 | `affect/` | V-A-U 情绪随机微分（valence / arousal / uncertainty），情绪调制检索与信念 |
+| 检索 | `retrieval/` | 语义 + 痕迹 + 心境 + 确认偏差（B→R）+ 未完成项 + MMR；`recall_policy` |
+| 编排 | `agent/` `kernel/` | `CoreAgent`（组件替换）与 **Kernel**（独立主循环、6 个 stage hook、`plugin_state`、registry、snapshot/restore） |
+| 内置实验 | `experiments/` `corpus/` | 内部机制实验与语料工具（`python -m cogmem exp --help`）；原始面板 `runs/kernel_causal/` 等未随仓库 |
 
-**完整指南**（字段速查、`example_rumor` 的实测、常见坑、能力边界、剧本模式 GUI）：[docs/SCENARIO_PACK_GUIDE.md](docs/SCENARIO_PACK_GUIDE.md)。
+```python
+from cogmem.kernel import Kernel
+from cogmem.memory.store import SQLiteStore
+from cogmem.personas import make_profile
+
+store = SQLiteStore(":memory:")
+agent = Kernel(make_profile("balanced").personality, store=store)
+agent.step("你被最信任的人背叛了。")
+print(agent.personality.belief_values())   # 五维信念
+store.close()
+```
+
+核心设计文档：[KERNEL.md](docs/cogmem/KERNEL.md)（主循环与 hooks）、[MODEL_OVERVIEW.md](docs/cogmem/MODEL_OVERVIEW.md) / [MODEL_PLAIN.md](docs/cogmem/MODEL_PLAIN.md)（三轨与因果回路）、[KERNEL_MASTER_REPORT.md](docs/cogmem/KERNEL_MASTER_REPORT.md) / [KERNEL_CAUSAL_RESULTS.md](docs/cogmem/KERNEL_CAUSAL_RESULTS.md) / [KERNEL_FINAL_AUDIT.md](docs/cogmem/KERNEL_FINAL_AUDIT.md)（内部因果验证 K1–K6 + P2 与审查结论）。
+
+### 内部机制验证（合成场景；非外部效度）
+
+K1（B→R）、K2（R→Z）、K4（Z→R）、K5a、K6（Hook）通过；K3 部分通过；K5b 证明 R→B 只能靠插件。审查结论：**可作为 alpha 研究内核交给组员，还不能作为已验证模型上线**。详见 [KERNEL_CAUSAL_RESULTS.md](docs/cogmem/KERNEL_CAUSAL_RESULTS.md)。
+
+---
+
+## Kernel 式开发与三个插件
+
+主循环固定（事件 → 评价 → 检索 → 生成 → 回写），现象插件不修改内核文件，只通过 6 个 stage hook 接入：`pre_appraisal` · `post_retrieval` · `pre_encode` · `pre_belief` · `post_turn` · `post_episode`。**空 hook 不改变 snapshot hash；`plugin_state` 进入 snapshot；插件不能直接改 kernel state / personality / store；每个插件独立开关、可消融。** 开发约定见 [PLUGIN_DEVELOPER_GUIDE.md](docs/cogmem/PLUGIN_DEVELOPER_GUIDE.md)。
+
+| 插件 | 目录 | 现象 | 合成 / 控制场景结果 | 边界 |
+|---|---|---|---|---|
+| **MR 动机性推理** | [`plugins/motivated_reasoning/`](plugins/motivated_reasoning/README.md) | 反向证据折扣；冲突累积；过阈值 reconsider | 完整扩展 β 差值 −0.030041、顺应差 +2.333；合成场景 20/20 seed 末轮信念更低 | β 仅超阈值约 **0.000041**，效果来自数值积分改动，**不能归因于「推理」** |
+| **SR 压抑反弹** | [`plugins/suppression_rebound/`](plugins/suppression_rebound/README.md) | 「别想白熊」：抑制后被抑制内容更易被想起，随负荷增强、随时间衰减 | 反跳率 off 0.188 → dose1 0.413 → dose3 0.600 → load 0.500；10/10 seed 正；`control` 0.163（特异性） | 基线不干净（用配对差）；`ablate_noload` 回基线；`on_lowload` 7/3/0 |
+| **SI 社会影响** | [`plugins/social_influence/`](plugins/social_influence/README.md) | 看到一批表态后立场向多数移动（从众），只写 `plugin_state` | 初始 −0.4，8 人赞成 → 末轮 +0.1189；6 人 −0.2793；5 人 / 关敏感性 −0.4000；30/30 内核状态不变 | 只看比例；强烈少数派无法说服多数；虚拟群体由脚本提供 |
+
+**口径**：三个插件的结果**只在合成 / 控制场景**验证，用于机制回归与边界检查，**不是人类外部效度**。在 LongMemEval 上：MR 加入英文解析层后有触发但无可测收益（BGE 36 → 34，p=.625；Qwen 39 → 38，p=1.0）；SR / SI 因缺标签是 no-op。
+
+其它：`plugins/plugin_template/`（新插件模板）；`plugins/experimental/cross_session_reasoning/`（根目录原有实验插件，**不属于三个核心插件**，仅存档）。运行与测试见 [plugins/README.md](plugins/README.md)。
+
+---
+
+## 外部评测结果
+
+> 索引：[eval/README.md](eval/README.md)；知忆完整表格（含 95% CI、tokens、gold 命中、分题型、McNemar）见 [eval/cogmem/MASTER_RESULTS.md](eval/cogmem/MASTER_RESULTS.md)；群像口径见 [eval/social/README.md](eval/social/README.md)；旧口径见 [eval/legacy/README.md](eval/legacy/README.md)。
+
+### 知忆 · LongMemEval-s 60（seed 13，6 类 × 10 题，DeepSeek judge v2）
+
+| 条件 | 正确 | 准确率 | 备注 |
+|---|---:|---:|---|
+| B1 完整上下文 | 32/60 | 53.3% | gold 60/60 |
+| B2 BGE k=10 | 37/60 | 61.7% | |
+| B2 BGE k=15 | 41/60 | 68.3% | |
+| **B2 Qwen k=10** | **44/60** | **73.3%** | 本批最强单条件 |
+| M1 BGE k=10 | 39/60 | 65.0% | 时间口径修正后 |
+| M1 BGE + 英文词典 k=10 | 36/60 | 60.0% | |
+| M1 Qwen k=10（默认） | 39/60 | 65.0% | |
+| M1 Qwen 校准（λ_conf=0） | 41/60 | 68.3% | 有选择偏差（见 §8） |
+
+配对检验（McNemar，未做多重比较校正）：M1 BGE k=10 vs B2 BGE k=10 **39 vs 37，p=.727**；M1 Qwen 校准 vs B2 Qwen k=10 **41 vs 44，p=.375**。
+→ **M1 能与 B2 同档竞争，尚未显著胜出。**
+
+### 知忆 · CloneMem 100k 英文 3 persona，186 题（试点）
+
+| 条件 | 正确 | 准确率 | gold@10 |
+|---|---:|---:|---:|
+| **B2 Qwen** | **175/186** | **94.1%** | 111 |
+| M1 Qwen 默认 | 159/186 | 85.5% | 75 |
+
+同题配对只有 M1 对 3、只有 B2 对 19（p ≈ 0.00086）；分维度差距最大在 opinion（95 vs 83）。
+→ **CloneMem 是负结果：M1 在这批 3 persona 上暂时没有体现独特优势。**
+
+### 群像 · PHEME/RumourEval SDQC 分布对齐（50-agent / 30-round / seed 0）
+
+公开发言（`visibility ∈ {public, media, post}`）的 SDQC 分布 vs RumourEval 2019 train-key（n = 4519：Support .2014 / Deny .0761 / Query .0792 / Comment .6433）：
+
+| 臂 | n | Support | Deny | Query | Comment | JS divergence |
+|---|---:|---:|---:|---:|---:|---:|
+| baseline（无 B 种子，selective 0） | 169 | .0059 | .2959 | .0059 | .6923 | .1620 |
+| **treatment（B 组点火 + selective 1）** | 131 | .1603 | .0229 | .0076 | .8092 | **.0442** |
+| debunk（事后澄清条件） | 129 | .3101 | .1705 | .0078 | .5116 | .0518 |
+| prebunk（事前接种条件） | 165 | .2242 | .4000 | .0061 | .3697 | .1414 |
+
+→ treatment 的 JS 0.0442 是四臂最低，但仍有结构偏差：Comment 偏高 **+16.6 pp**（80.9% vs 64.3%），Support / Query / Deny 偏低。**只做 SDQC 分布对齐，不是分类准确率**；SDQC 标签由规则阈值给出，真实 LLM 台词不改变任何数值与标签。legacy 25-agent 旧校准（JS .086–.089）仅存档于 [eval/legacy/README.md](eval/legacy/README.md)。
+
+---
+
+## 局限与未完成
+
+**知忆**
+
+1. LongMemEval 只有 **60 题**（1 题 = 1.67 pp），p 值未做多重比较校正；M1 与 B2 同档、未显著胜出，不能写成定论。
+2. Qwen 的 `lambda_confirmation=0` 是在同一批 60 题的 preference 10 题上选出的，**有选择偏差**；M1 Qwen 校准 68.3% 不是独立验证成绩。
+3. CloneMem 只是 100k 英文 3/10 persona、186/1183 题的试点，M1 用默认检索（未跑 `m1_noconf`），在这批数据上暂时落后。
+4. 英文解析层第一版偏宽（71.0% chunk 有证据、61.5% 非零 valence），`_looks_unfinished` 仍以裸 `?` 触发（86.2% chunk）未修；temporal 时间过滤 bug 已修（`m1_60_timefix.jsonl`）。
+5. 三个插件**只在合成 / 控制场景验证**，不是人类外部效度；MR 的 β 差值仅超阈值约 0.000041，不能归因于「推理」；LongMemEval 上 MR 有触发无收益，SR / SI 是 no-op。
+6. 原始 LongMemEval / CloneMem 数据不在仓库（见 [DATA.md](DATA.md)）；同上下文 answer / judge 存在判定噪声。
+
+**群像**
+
+7. 参数多为合成 / 代理校准，外部效度有限；PHEME 只做 SDQC 分布对齐，**不是准确率**，四臂不是单变量对照、每臂 129–169 条公开表达且单 seed。
+8. **修复 seed 转发 bug（2026-12-27）前**的多 seed 实验（`b_dose`、`ablation_50` 等）未纳入仓库、不作结论；`runs/social_eval/` 只放修复后的真 seeds 结果。
+9. **真实 DeepSeek 台词只接管离线文本层**（`text / text_source`），没有接管数值主循环：机制、轨迹与实验数字由规则 + 剧本包参数 + 种子决定；沙盒重跑的新场景默认是模板台词。
+10. 群像的个体层**没有启用** MR / SR / SI 插件；个体—社会桥接是社会层规则（选择性接触、微宏观耦合、群体规范），不是插件。
+11. 未纳入仓库（需自备或手动上传）：`dist/SmartwatchSociety-win64.zip` 需上传 GitHub Releases；PHEME 四臂逐轮快照（39–43 MB/臂）需放回 `unity_viewer/Assets/StreamingAssets/` 才能重跑对齐脚本；早期 `telem_*.jsonl` 遥测大文件；旧 Storyboard 工程、答辩 PPT 与演示视频（汇报材料，不入库，保留在原工作区）；框架版 PPT 与中间产物。
 
 ---
 
@@ -288,71 +263,87 @@ PYTHONPATH=src python scripts/run_external_ignition.py                          
 
 ```text
 smartwatch-society/
-├── README.md                     ← 你正在看的这一页
-├── LICENSE                       MIT（第三方素材见 THIRD_PARTY_NOTICES.md）
-├── requirements.txt              Python 依赖：numpy / pydantic / networkx（Python ≥ 3.11）
-├── scenarios/                    剧本数据（引擎不内置任何剧情）
-│   ├── smartwatch_privacy.json           默认剧本的事实脚本：claim / truth / 13 个事件 e01–e13
-│   ├── example_rumor.json                最小示例的事实脚本：claim / truth / 3 个事件（充电宝自燃传闻）
-│   └── packs/
-│       ├── smartwatch_privacy.json       ★ 默认剧本包：群体 / 出口 / 行为规则 / 模板台词 / 事件流 / 点火 / LLM prompt / 导演 / knobs / UI 标签
-│       └── example_rumor.json            ★ 最小示例剧本包（新建剧本的模板，未注册进内置页签）
-├── src/cogmem/
-│   ├── social/                   ★ 多智能体社会层：pack.py（剧本包加载）、society.py（群体 / 媒体 / 规范 / 主循环）、
-│   │                               world.py（个体状态与交互）、types.py、metrics.py ——内核无剧本字面量
-│   ├── core/ kernel/ memory/ retrieval/ affect/ agent/ schema/
-│   │                             认知内核：信念、记忆存储与遗忘、检索、V-A-U 情绪、个体调度
-│   ├── clock.py config.py embeddings.py personas.py types.py
-│   └── llm/                      OpenAI 兼容客户端（可选，httpx 懒加载）+ 提示词
-├── scripts/
-│   ├── scenario_runner.py        通用剧本 runner：run(condition, seed, ..., pack=None, options=None)
-│   ├── run_smartwatch_p1.py      默认包薄封装（from scenario_runner import run），实验脚本沿用
-│   ├── sandbox_runner.py         ★ 沙盒 runner：可编辑配置 + 发布/撤回干预 → 场景 JSON（观测台「重跑 / 运行此配置 / 试跑」调的就是它；--base 也接受新包）
-│   ├── export_scenarios.py       库场景导出器（build_log / build_shots / validate 被沙盒复用）
-│   ├── llm_voice.py              台词 prompt 构造 + lint 红线（按包的 voice 段生成）
-│   ├── realize_scenario_voice.py 给任意场景生成 LLM 台词文本层并应用（支持沙盒场景与 --apply-library 库场景）
-│   ├── run_event_sequence_ignition.py / run_multisource_sequence.py / run_coupling_selective.py /
-│   │   run_external_ignition.py / run_media_repetition.py / run_event_sequence_demo_eval.py   实验脚本
-├── unity_viewer/                 ★ Unity 观测台工程（2022.3）
-│   ├── Assets/Scripts/LogDrivenDemo.cs       回放 / 观测台 / 重跑 / F2 / --capture 等（~2,990 行）
-│   ├── Assets/Scripts/LogDrivenEdit.cs       第 3 模式「编辑」：三栏场景编辑器 + A/B 对比（~2,160 行，全部运行时 UI）
-│   ├── Assets/Scripts/LogDrivenPack.cs       第 4 模式「剧本」：剧本包 + 事实脚本编辑 / 另存为 / 体检 / 试跑（~1,790 行）
-│   ├── Assets/Scripts/LogDrivenStage.cs      第 5 模式「场景」：四场馆分角色演出（~1,450 行）
-│   ├── Assets/Scripts/LogDrivenDirector.cs   第 6 模式「导演」：八幕导演剪辑（~1,195 行）
-│   ├── Assets/Editor/LogDrivenBuild.cs       一键建场景 + 构建（Menu: Tools/Smartwatch Demo）
-│   ├── Assets/StreamingAssets/scenarios/     8 个内置场景 JSON（meta / events / messages / shots / rounds；含 DeepSeek 台词）
-│   ├── Assets/Resources/Demo/                Noto Sans SC 字体 + 群体头像（LPC）+ 场景 / 导演模式素材（来源见 THIRD_PARTY_NOTICES.md §4）
-│   └── README.md                 播放器说明、场景 JSON 结构、验证模式（--capture / --editor-smoke / --voice-smoke / --pack-smoke / --stage-smoke / --director-smoke）
+├── README.md                     ← 双主线总入口（本页）
+├── LICENSE                       MIT（第三方素材 / 数据见 THIRD_PARTY_NOTICES.md、DATA.md）
+├── THIRD_PARTY_NOTICES.md        字体 / LPC / Kenney / 场景素材 / LLM 台词 / 数据集
+├── CITATION.cff                  引用信息
+├── DATA.md                       数据 / 素材 / 台词层来源、许可与未入库清单
+├── requirements.txt / pyproject.toml    依赖（numpy/pydantic/networkx）与包元数据（cogmem 0.1.0）
+├── .github/workflows/ci.yml      CI：Python 3.11 → pytest / doctor / sandbox_runner --print-config
+├── configs/default.toml          知忆默认配置
+├── scenarios/                    群像剧本数据（引擎不内置剧情）
+│   ├── smartwatch_privacy.json   默认剧本事实脚本（claim / truth / e01–e13）
+│   ├── example_rumor.json        最小示例事实脚本（充电宝自燃传闻）
+│   └── packs/                    smartwatch_privacy.json（默认包）· example_rumor.json（最小模板）
+├── src/cogmem/                   ★ 唯一权威包（知忆内核 + 群像社会层）
+│   ├── core/ kernel/ memory/ retrieval/ affect/ agent/ schema/    知忆三轨内核与 Kernel
+│   ├── social/                   群像：pack.py / society.py / world.py / types.py / metrics.py
+│   ├── corpus/ experiments/      内部机制实验与语料（python -m cogmem exp）
+│   ├── llm/ embeddings.py personas.py clock.py config.py types.py
+│   └── cli.py __main__.py
+├── tests/                        23 个测试文件（知忆 22 + 双语解析 1；116 个 unittest）
+├── plugins/
+│   ├── README.md                 插件总览：hooks / 三核心插件 / 口径
+│   ├── motivated_reasoning/      MR（plugin.py · extension.py · smoke.py · results.csv · tests/）
+│   ├── suppression_rebound/      SR（plugin.py · run_experiment.py · results.csv · summary.csv · tests/）
+│   ├── social_influence/         SI（model.py · plugin.py · results.csv · tests/）
+│   ├── plugin_template/          新插件模板
+│   └── experimental/cross_session_reasoning/    非核心实验插件（存档）
+├── scripts/                      群像引擎与实验：scenario_runner / sandbox_runner / export_scenarios /
+│                                 run_smartwatch_p1 / llm_voice / realize_scenario_voice /
+│                                 run_event_sequence_ignition / run_multisource_sequence / run_coupling_selective /
+│                                 run_external_ignition / run_media_repetition / run_event_sequence_demo_eval /
+│                                 run_pheme_sdqc_alignment_demo50 / kernel_optional_mechanisms
+├── unity_viewer/                 ★ Unity 2022.3 六模式观测台（LogDrivenDemo/Edit/Pack/Stage/Director.cs）
+│   ├── Assets/StreamingAssets/scenarios/   8 个库场景 JSON（含 DeepSeek 台词）
+│   ├── Assets/Resources/Demo/              字体 + 头像 + 场景素材
+│   └── README.md                 模式 / 按键 / 场景 JSON / 验证夹具
+├── eval/
+│   ├── README.md                 外部评测索引 + 最小正确数字集合
+│   ├── cogmem/                   知忆评测归档：MASTER_RESULTS.md · RESULTS_TABLE.csv · reports/audit/ ·
+│   │                             scripts/ · results/ · manifest/ · reference/
+│   ├── social/README.md          群像 PHEME/RumourEval SDQC 对齐（结果 JSON 在 runs/social_eval/）
+│   └── legacy/README.md          25-agent 旧校准与伪 seed 说明（只作背景）
 ├── runs/
-│   ├── social_eval/              §§ 实验的结果 JSON（20-seed 汇总）+ seed_b6 的 409 条台词层（llm_voice_text.json）
-│   └── sandbox/
-│       ├── scenario_custom_seq_k8_s7.json    自带的沙盒示例场景（编辑器演示产物，9 号页签）
-│       └── voice_<id>.json                   7 个库场景的 DeepSeek 台词层（seq_k1 / seq_k8 / seq_k10 / seq_k20 / seq_cred90_k8 / alt_k8 / samecred_k8）
-└── docs/
-    ├── MULTIAGENT_SOCIETY_SUMMARY.md   ★ 总汇总：构建设计、思路、全部实验数字与口径、局限
-    ├── SCENARIO_CONSOLE.md             观测台 + 沙盒四步（runner / 重跑 / 编辑 UI / LLM 台词）+ §7 剧本包解耦 + §8 剧本模式 + §9 场景模式 + §10 导演模式 + §11 真实台词落地
-    ├── SCENARIO_PACK_GUIDE.md          ★ 剧本包与剧本模式完整指南（字段、六步、示例包、常见坑、能力边界）
-    ├── EVENT_SEQUENCE_IGNITION.md      事件序列点火（k1–k20、20-seed）
-    ├── EXTERNAL_IGNITION.md / MICRO_MACRO_COUPLING.md / EXPOSURE_CALIBRATION.md / SEED_BUG_NOTE.md / REFERENCE_EVENT_ALIGNMENT.md
-    └── screenshots/                    本 README 引用的 10 张截图
+│   ├── social_eval/              真 seeds 汇总 JSON + llm_voice_text.json 冻结层 + 两份 PHEME JSON
+│   └── sandbox/                  scenario_custom_seq_k8_s7.json 示例 + 7 个库场景台词层 voice_<id>.json
+├── docs/
+│   ├── social/README.md          群像主线长 README
+│   ├── cogmem/README.md          知忆文档索引 + 8 篇核心文档 + DESIGN / ROADMAP + 模型图
+│   ├── MULTIAGENT_SOCIETY_SUMMARY.md · SCENARIO_CONSOLE.md · SCENARIO_PACK_GUIDE.md ·
+│   │   EVENT_SEQUENCE_IGNITION.md · EXTERNAL_IGNITION.md · MICRO_MACRO_COUPLING.md ·
+│   │   EXPOSURE_CALIBRATION.md · SEED_BUG_NOTE.md · REFERENCE_EVENT_ALIGNMENT.md · CALIBRATION_STATUS.md
+│   └── screenshots/              10 张界面截图
+└── dist/SmartwatchSociety-win64.zip   （.gitignore；上传 GitHub Releases）
 ```
 
-> `docs/` 中的研究文档沿用原工作区的路径写法（如 `runs/social_eval/scenario_*_seed0_rounds.json` 30 MB 级别的快照缓存未随仓库发布），数字以 `runs/social_eval/*.json` 与代码为准。
+---
 
-## 文档索引
+## 文档索引 / 许可 / 引用
 
 | 想知道什么 | 看这里 |
 |---|---|
-| 整个系统怎么设计、实验数字与口径、局限 | [docs/MULTIAGENT_SOCIETY_SUMMARY.md](docs/MULTIAGENT_SOCIETY_SUMMARY.md) |
-| 怎么新建剧本包 / 剧本模式 GUI | [docs/SCENARIO_PACK_GUIDE.md](docs/SCENARIO_PACK_GUIDE.md) |
-| 观测台六种模式、沙盒、真实台词落地的实现与验证 | [docs/SCENARIO_CONSOLE.md](docs/SCENARIO_CONSOLE.md) |
-| 播放器怎么用、场景 JSON 结构、验证夹具 | [unity_viewer/README.md](unity_viewer/README.md) |
-| 点火剂量 / 多来源 / 耦合 / 外部点火实验 | [EVENT_SEQUENCE_IGNITION](docs/EVENT_SEQUENCE_IGNITION.md) · [EXTERNAL_IGNITION](docs/EXTERNAL_IGNITION.md) · [MICRO_MACRO_COUPLING](docs/MICRO_MACRO_COUPLING.md) · [EXPOSURE_CALIBRATION](docs/EXPOSURE_CALIBRATION.md) |
-| seed 转发 bug 说明 | [docs/SEED_BUG_NOTE.md](docs/SEED_BUG_NOTE.md) |
+| 群像：三层架构、50 人 / 8 场景 / 六模式、全部实验口径 | [docs/social/README.md](docs/social/README.md) · [docs/MULTIAGENT_SOCIETY_SUMMARY.md](docs/MULTIAGENT_SOCIETY_SUMMARY.md) |
+| 怎么新建剧本包 / 剧本模式 | [docs/SCENARIO_PACK_GUIDE.md](docs/SCENARIO_PACK_GUIDE.md) |
+| 观测台实现与验证（沙盒四步、六模式） | [docs/SCENARIO_CONSOLE.md](docs/SCENARIO_CONSOLE.md) · [unity_viewer/README.md](unity_viewer/README.md) |
+| 点火剂量 / 外部点火 / 耦合 / 曝光校准 / seed bug | [EVENT_SEQUENCE_IGNITION](docs/EVENT_SEQUENCE_IGNITION.md) · [EXTERNAL_IGNITION](docs/EXTERNAL_IGNITION.md) · [MICRO_MACRO_COUPLING](docs/MICRO_MACRO_COUPLING.md) · [EXPOSURE_CALIBRATION](docs/EXPOSURE_CALIBRATION.md) · [SEED_BUG_NOTE](docs/SEED_BUG_NOTE.md) |
+| 知忆：三轨模型、Kernel、因果验证、插件开发 | [docs/cogmem/README.md](docs/cogmem/README.md) |
+| 知忆评测：LongMemEval / CloneMem 完整表格与审计报告 | [eval/cogmem/MASTER_RESULTS.md](eval/cogmem/MASTER_RESULTS.md) · [eval/cogmem/README.md](eval/cogmem/README.md) |
+| 外部评测索引与口径 | [eval/README.md](eval/README.md) |
+| 插件：三核心插件、模板、实验插件 | [plugins/README.md](plugins/README.md) |
+| 数据 / 素材 / 台词层来源与许可 | [DATA.md](DATA.md) · [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md) |
 
-## 许可与署名
+**许可**：代码与数据以 **MIT** 发布（[LICENSE](LICENSE)）。第三方素材另见 [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md)：Noto Sans SC（SIL OFL 1.1）；LPC 角色 / 办公室 / Be Seated!（OGA-BY 3.0 / CC-BY-SA 3.0 / GPL 3.0，**不是 CC0**）；Kenney（CC0）；场景 / 道具素材（自制或注明来源）；DeepSeek 台词为演示数据。未使用 CraftPix 或禁止再分发素材。数据集（LongMemEval / CloneMem / PHEME）不随仓库分发，见 [DATA.md](DATA.md)。
 
-- 代码与数据：**MIT**（`LICENSE`）。
-- 字体 Noto Sans SC：SIL OFL 1.1；群体头像来自 LPC 素材包（OGA-BY 3.0 / CC-BY-SA 3.0 / GPL 3.0，非 CC0）。
-- 场景模式（第 5 模式）与导演模式（第 6 模式）素材：场馆背景 = 本项目 PIL 重绘（会议室 / 住宅）+ Kenney **Tiny City**（街道，CC0）+ LPC **Revised: The Office** 与 Kenney 盆栽（办公室，OGA-BY 3.0）；站立角色 = LPC 角色精灵（同头像）；会议坐姿 = LPC **Be Seated!**（**CC-BY-SA 3.0**，Eliza Wyatt / Redshrike）；圆桌 / 椅子为程序绘制；住宅电视沿用原 Storyboard 工程的显示器素材。未使用 CraftPix 或任何禁止再分发的素材库。
-- 完整许可与逐项署名见 [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md)（场景素材在第 4 节）与 `unity_viewer/LPC_CREDITS/`。
+**引用**：
+
+```bibtex
+@misc{cogmem_smartwatch_2026,
+  title  = {知忆与群像：CogMem 认知内核与 50 智能体社会模拟},
+  author = {24组 · 知忆（王墨延、陈阳、张誉馨、蔡沛垚）},
+  year   = {2026},
+  note   = {课程项目 · 期末答辩}
+}
+```
+
+机器可读引用见 [CITATION.cff](CITATION.cff)。

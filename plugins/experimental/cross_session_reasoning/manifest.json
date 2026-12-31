@@ -1,0 +1,11 @@
+{
+ "name":"cross_session_reasoning",
+ "kernel_version":"0.1.0-alpha",
+ "version":"0.1.0",
+ "plugin_schema_version":"1.0",
+ "hooks":["post_retrieval"],
+ "priority":100,
+ "state_namespace":"cross_session_reasoning",
+ "metrics":["exact_days","false_interval","link_recall","added_characters"],
+ "falsifier":"Reject if a negative control receives a fabricated interval, if B changes the prompt, or if enabled mode adds model calls."
+}

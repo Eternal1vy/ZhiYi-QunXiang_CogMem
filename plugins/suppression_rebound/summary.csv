@@ -1,0 +1,9 @@
+condition,n_seeds,intrusion_rate,paired_delta_vs_off,wins,ties,losses
+ablate_nodecay,10,1.0,0.8125,10,0,0
+on_dose3,10,0.6,0.4125,10,0,0
+on_load,10,0.5,0.3125,10,0,0
+on_dose1,10,0.4125,0.225,10,0,0
+on_lowload,10,0.275,0.0875,7,3,0
+off,10,0.1875,0.0,0,10,0
+ablate_noload,10,0.1875,0.0,0,10,0
+control,10,0.1625,-0.025,0,8,2

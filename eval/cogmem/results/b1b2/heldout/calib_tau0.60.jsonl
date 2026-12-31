@@ -1,0 +1,30 @@
+{"qid": "26bdc477", "qtype": "knowledge-update", "tau": 0.6, "k": 0, "answer": "", "judge": "WRONG", "gold_hit": "no", "input_tokens": 0}
+{"qid": "5a4f22c0", "qtype": "knowledge-update", "tau": 0.6, "k": 0, "answer": "", "judge": "WRONG", "gold_hit": "no", "input_tokens": 0}
+{"qid": "618f13b2", "qtype": "knowledge-update", "tau": 0.6, "k": 0, "answer": "", "judge": "WRONG", "gold_hit": "no", "input_tokens": 0}
+{"qid": "affe2881", "qtype": "knowledge-update", "tau": 0.6, "k": 5, "answer": "32", "judge": "CORRECT", "gold_hit": "yes", "input_tokens": 5137}
+{"qid": "db467c8c", "qtype": "knowledge-update", "tau": 0.6, "k": 6, "answer": "Nine months.", "judge": "CORRECT", "gold_hit": "yes", "input_tokens": 7564}
+{"qid": "09ba9854", "qtype": "multi-session", "tau": 0.6, "k": 6, "answer": "Based on the chat history, the train from Narita Airport to Shinjuku costs around $23–$28 (Keisei Skyliner or N'EX), while a taxi costs around $180–$270. That's a savings of roughly $150–$250.", "judge": "WRONG", "gold_hit": "yes", "input_tokens": 5212}
+{"qid": "6456829e", "qtype": "multi-session", "tau": 0.6, "k": 5, "answer": "Tomatoes: 5 plants; cucumbers: 3 plants.", "judge": "CORRECT", "gold_hit": "yes", "input_tokens": 5541}
+{"qid": "aae3761f", "qtype": "multi-session", "tau": 0.6, "k": 1, "answer": "Not answerable.", "judge": "WRONG", "gold_hit": "yes", "input_tokens": 1122}
+{"qid": "d23cf73b", "qtype": "multi-session", "tau": 0.6, "k": 2, "answer": "Not answerable.", "judge": "WRONG", "gold_hit": "yes", "input_tokens": 2238}
+{"qid": "gpt4_2f91af09", "qtype": "multi-session", "tau": 0.6, "k": 6, "answer": "Based on the chat history, you've written 5 short stories and 17 poems, plus at least 1 writing challenge piece (\"The Smell of Old Books\"). That totals 23 pieces.", "judge": "CORRECT", "gold_hit": "yes", "input_tokens": 7689}
+{"qid": "3249768e", "qtype": "single-session-assistant", "tau": 0.6, "k": 9, "answer": "Absinthe", "judge": "CORRECT", "gold_hit": "yes", "input_tokens": 7171}
+{"qid": "488d3006", "qtype": "single-session-assistant", "tau": 0.6, "k": 6, "answer": "GR-90", "judge": "CORRECT", "gold_hit": "yes", "input_tokens": 3207}
+{"qid": "8cf51dda", "qtype": "single-session-assistant", "tau": 0.6, "k": 4, "answer": "The three objectives were: 1) To identify molecular subtypes of endometrial cancer using a combination of genomic and transcriptomic approaches; 2) To investigate the clinical and biological significance of the identified molecular subtypes, including their association with patient outcomes and response to therapy; 3) To develop biomarkers for the early detection and prognosis of endometrial cancer based on the identified molecular subtypes.", "judge": "CORRECT", "gold_hit": "yes", "input_tokens": 1760}
+{"qid": "ceb54acb", "qtype": "single-session-assistant", "tau": 0.6, "k": 10, "answer": "The other four options were: sexual fixations, problematic sexual behaviors, sexual impulsivity, and compulsive sexuality.", "judge": "CORRECT", "gold_hit": "yes", "input_tokens": 8454}
+{"qid": "e8a79c70", "qtype": "single-session-assistant", "tau": 0.6, "k": 10, "answer": "2-3 eggs", "judge": "CORRECT", "gold_hit": "yes", "input_tokens": 9778}
+{"qid": "09d032c9", "qtype": "single-session-preference", "tau": 0.6, "k": 0, "answer": "", "judge": "WRONG", "gold_hit": "no", "input_tokens": 0}
+{"qid": "35a27287", "qtype": "single-session-preference", "tau": 0.6, "k": 2, "answer": "Not answerable.", "judge": "WRONG", "gold_hit": "yes", "input_tokens": 1955}
+{"qid": "6b7dfb22", "qtype": "single-session-preference", "tau": 0.6, "k": 6, "answer": "The chat history suggests seeking inspiration from social media, art communities, or other sources, and engaging with content that excites you and keeps you motivated (from the motivation tips). It also mentions joining a local art class or group, and surrounding yourself with inspirational elements like art pieces, prints, or quotes that motivate you.", "judge": "WRONG", "gold_hit": "yes", "input_tokens": 7236}
+{"qid": "afdc33df", "qtype": "single-session-preference", "tau": 0.6, "k": 2, "answer": "Not answerable.", "judge": "WRONG", "gold_hit": "yes", "input_tokens": 2799}
+{"qid": "caf03d32", "qtype": "single-session-preference", "tau": 0.6, "k": 10, "answer": "Not answerable.", "judge": "WRONG", "gold_hit": "yes", "input_tokens": 8293}
+{"qid": "19b5f2b3_abs", "qtype": "single-session-user", "tau": 0.6, "k": 4, "answer": "Not answerable.", "judge": "CORRECT", "gold_hit": "yes", "input_tokens": 3467}
+{"qid": "37d43f65", "qtype": "single-session-user", "tau": 0.6, "k": 2, "answer": "16GB", "judge": "CORRECT", "gold_hit": "yes", "input_tokens": 2422}
+{"qid": "75499fd8", "qtype": "single-session-user", "tau": 0.6, "k": 2, "answer": "Golden Retriever", "judge": "CORRECT", "gold_hit": "yes", "input_tokens": 2150}
+{"qid": "86b68151", "qtype": "single-session-user", "tau": 0.6, "k": 1, "answer": "IKEA", "judge": "CORRECT", "gold_hit": "yes", "input_tokens": 596}
+{"qid": "af8d2e46", "qtype": "single-session-user", "tau": 0.6, "k": 2, "answer": "7 shirts", "judge": "CORRECT", "gold_hit": "yes", "input_tokens": 2433}
+{"qid": "370a8ff4", "qtype": "temporal-reasoning", "tau": 0.6, "k": 2, "answer": "12 weeks", "judge": "WRONG", "gold_hit": "yes", "input_tokens": 2313}
+{"qid": "6e984301", "qtype": "temporal-reasoning", "tau": 0.6, "k": 1, "answer": "Not answerable.", "judge": "WRONG", "gold_hit": "yes", "input_tokens": 1534}
+{"qid": "a3838d2b", "qtype": "temporal-reasoning", "tau": 0.6, "k": 6, "answer": "Not answerable.", "judge": "WRONG", "gold_hit": "yes", "input_tokens": 5921}
+{"qid": "gpt4_385a5000", "qtype": "temporal-reasoning", "tau": 0.6, "k": 0, "answer": "", "judge": "WRONG", "gold_hit": "no", "input_tokens": 0}
+{"qid": "gpt4_93f6379c", "qtype": "temporal-reasoning", "tau": 0.6, "k": 0, "answer": "", "judge": "WRONG", "gold_hit": "no", "input_tokens": 0}

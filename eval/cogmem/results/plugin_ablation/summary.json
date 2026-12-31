@@ -1,0 +1,57 @@
+{
+  "mr": {
+    "turn1": {
+      "bare": -0.2806,
+      "mr": -0.2657,
+      "delta": 0.0149
+    },
+    "turn2": {
+      "bare": 0.0767,
+      "mr": -0.0147,
+      "delta": -0.0915
+    },
+    "turn3": {
+      "bare": -0.3304,
+      "mr": -0.2764,
+      "delta": 0.054
+    },
+    "turn4": {
+      "bare": 0.2819,
+      "mr": 0.0438,
+      "delta": -0.2381
+    },
+    "final_lt": 20,
+    "n": 20
+  },
+  "sr": {
+    "off": 0.1875,
+    "on_dose1": 0.4125,
+    "delta": 0.225,
+    "wins": 10,
+    "ties": 0,
+    "losses": 0,
+    "n": 10
+  },
+  "si": {
+    "majority": {
+      "round1": -0.1835,
+      "round2": -0.0139,
+      "round3": 0.1189,
+      "n": 10
+    },
+    "split": {
+      "round1": -0.4,
+      "round2": -0.4,
+      "round3": -0.4,
+      "n": 10
+    },
+    "disabled": {
+      "round1": -0.4,
+      "round2": -0.4,
+      "round3": -0.4,
+      "n": 10
+    },
+    "kernel_state_equal": 30,
+    "kernel_state_checked": 30
+  }
+}

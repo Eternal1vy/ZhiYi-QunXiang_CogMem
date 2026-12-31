@@ -1,0 +1,2 @@
+{"question_id":"demo-1","question":"青禾项目从申请到获批经过几天？","question_time":"2026-03-17","selected":[{"id":"a","session_id":"s1","recorded_at":"2026-03-10","content":"昨天提交了青禾项目的申请。"},{"id":"b","session_id":"s2","recorded_at":"2026-03-12","content":"远山项目今天获批。"},{"id":"c","session_id":"s3","recorded_at":"2026-03-15","content":"青禾项目昨天获批。"}]}
+{"question_id":"demo-2","question":"Where did the package for Project Luna go?","selected":[{"id":"a","session_id":"s1","content":"Project Luna used parcel PK-284."},{"id":"b","session_id":"s2","content":"Parcel PK-284 went to Venice."}]}

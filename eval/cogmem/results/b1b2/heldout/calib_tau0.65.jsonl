@@ -1,0 +1,30 @@
+{"qid": "26bdc477", "qtype": "knowledge-update", "tau": 0.65, "k": 0, "answer": "", "judge": "WRONG", "gold_hit": "no", "input_tokens": 0}
+{"qid": "5a4f22c0", "qtype": "knowledge-update", "tau": 0.65, "k": 0, "answer": "", "judge": "WRONG", "gold_hit": "no", "input_tokens": 0}
+{"qid": "618f13b2", "qtype": "knowledge-update", "tau": 0.65, "k": 0, "answer": "", "judge": "WRONG", "gold_hit": "no", "input_tokens": 0}
+{"qid": "affe2881", "qtype": "knowledge-update", "tau": 0.65, "k": 3, "answer": "27", "judge": "WRONG", "gold_hit": "yes", "input_tokens": 2923}
+{"qid": "db467c8c", "qtype": "knowledge-update", "tau": 0.65, "k": 4, "answer": "Nine months.", "judge": "CORRECT", "gold_hit": "yes", "input_tokens": 4864}
+{"qid": "09ba9854", "qtype": "multi-session", "tau": 0.65, "k": 6, "answer": "Based on the chat history, the train costs around $23–$28 (N'EX or Skyliner) while a taxi costs around $180–$270, so you'd save roughly $150–$250. However, the history doesn't give a single definitive savings figure, and the user's claimed $10 train fare was disputed.", "judge": "WRONG", "gold_hit": "yes", "input_tokens": 5212}
+{"qid": "6456829e", "qtype": "multi-session", "tau": 0.65, "k": 2, "answer": "Tomatoes: 5 plants; cucumbers: 3 plants.", "judge": "CORRECT", "gold_hit": "yes", "input_tokens": 1898}
+{"qid": "aae3761f", "qtype": "multi-session", "tau": 0.65, "k": 1, "answer": "Not answerable.", "judge": "WRONG", "gold_hit": "yes", "input_tokens": 1122}
+{"qid": "d23cf73b", "qtype": "multi-session", "tau": 0.65, "k": 0, "answer": "", "judge": "WRONG", "gold_hit": "no", "input_tokens": 0}
+{"qid": "gpt4_2f91af09", "qtype": "multi-session", "tau": 0.65, "k": 2, "answer": "Not answerable.", "judge": "WRONG", "gold_hit": "yes", "input_tokens": 2775}
+{"qid": "3249768e", "qtype": "single-session-assistant", "tau": 0.65, "k": 3, "answer": "Absinthe", "judge": "CORRECT", "gold_hit": "yes", "input_tokens": 2594}
+{"qid": "488d3006", "qtype": "single-session-assistant", "tau": 0.65, "k": 5, "answer": "GR-90", "judge": "CORRECT", "gold_hit": "yes", "input_tokens": 2183}
+{"qid": "8cf51dda", "qtype": "single-session-assistant", "tau": 0.65, "k": 1, "answer": "1. To identify molecular subtypes of endometrial cancer using a combination of genomic and transcriptomic approaches.\n2. To investigate the clinical and biological significance of the identified molecular subtypes, including their association with patient outcomes and response to therapy.\n3. To develop biomarkers for the early detection and prognosis of endometrial cancer based on the identified molecular subtypes.", "judge": "CORRECT", "gold_hit": "yes", "input_tokens": 473}
+{"qid": "ceb54acb", "qtype": "single-session-assistant", "tau": 0.65, "k": 3, "answer": "The other four options were: sexual fixations, problematic sexual behaviors, sexual impulsivity, and compulsive sexuality.", "judge": "CORRECT", "gold_hit": "yes", "input_tokens": 2047}
+{"qid": "e8a79c70", "qtype": "single-session-assistant", "tau": 0.65, "k": 4, "answer": "2-3 eggs", "judge": "CORRECT", "gold_hit": "yes", "input_tokens": 3351}
+{"qid": "09d032c9", "qtype": "single-session-preference", "tau": 0.65, "k": 0, "answer": "", "judge": "WRONG", "gold_hit": "no", "input_tokens": 0}
+{"qid": "35a27287", "qtype": "single-session-preference", "tau": 0.65, "k": 0, "answer": "", "judge": "WRONG", "gold_hit": "no", "input_tokens": 0}
+{"qid": "6b7dfb22", "qtype": "single-session-preference", "tau": 0.65, "k": 3, "answer": "The chat history suggests seeking inspiration from social media, art communities, or other sources, and engaging with content that excites you and keeps you motivated. It also mentions joining a local art class or group, and exploring online communities or forums centered around your interests.", "judge": "WRONG", "gold_hit": "yes", "input_tokens": 3288}
+{"qid": "afdc33df", "qtype": "single-session-preference", "tau": 0.65, "k": 1, "answer": "Not answerable.", "judge": "WRONG", "gold_hit": "yes", "input_tokens": 1406}
+{"qid": "caf03d32", "qtype": "single-session-preference", "tau": 0.65, "k": 7, "answer": "Not answerable.", "judge": "WRONG", "gold_hit": "yes", "input_tokens": 5090}
+{"qid": "19b5f2b3_abs", "qtype": "single-session-user", "tau": 0.65, "k": 3, "answer": "Not answerable.", "judge": "CORRECT", "gold_hit": "yes", "input_tokens": 2785}
+{"qid": "37d43f65", "qtype": "single-session-user", "tau": 0.65, "k": 1, "answer": "16GB", "judge": "CORRECT", "gold_hit": "yes", "input_tokens": 1184}
+{"qid": "75499fd8", "qtype": "single-session-user", "tau": 0.65, "k": 0, "answer": "", "judge": "WRONG", "gold_hit": "no", "input_tokens": 0}
+{"qid": "86b68151", "qtype": "single-session-user", "tau": 0.65, "k": 1, "answer": "IKEA", "judge": "CORRECT", "gold_hit": "yes", "input_tokens": 596}
+{"qid": "af8d2e46", "qtype": "single-session-user", "tau": 0.65, "k": 1, "answer": "7 shirts", "judge": "CORRECT", "gold_hit": "yes", "input_tokens": 1278}
+{"qid": "370a8ff4", "qtype": "temporal-reasoning", "tau": 0.65, "k": 1, "answer": "Not answerable.", "judge": "WRONG", "gold_hit": "yes", "input_tokens": 1094}
+{"qid": "6e984301", "qtype": "temporal-reasoning", "tau": 0.65, "k": 0, "answer": "", "judge": "WRONG", "gold_hit": "no", "input_tokens": 0}
+{"qid": "a3838d2b", "qtype": "temporal-reasoning", "tau": 0.65, "k": 4, "answer": "Not answerable.", "judge": "WRONG", "gold_hit": "yes", "input_tokens": 4021}
+{"qid": "gpt4_385a5000", "qtype": "temporal-reasoning", "tau": 0.65, "k": 0, "answer": "", "judge": "WRONG", "gold_hit": "no", "input_tokens": 0}
+{"qid": "gpt4_93f6379c", "qtype": "temporal-reasoning", "tau": 0.65, "k": 0, "answer": "", "judge": "WRONG", "gold_hit": "no", "input_tokens": 0}
